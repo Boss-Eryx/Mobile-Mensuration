@@ -67,7 +67,7 @@ for n,l in enumerate(L,1):
             r.update({"Research Status":"COMPLETED","Fact Check Status":"IN PROGRESS" if need else "COMPLETED","Script Status":"COMPLETED","Storyboard Status":"COMPLETED","Approval Status":"WAITING FOR APPROVAL","Errors":"Blocked: ElevenLabs not connected"})
             put(b+"/production-log.md",f"# {k} production log\n\n- {T}: Research, script and storyboard written. Waiting for approval.")
         r["Errors"]=r["Errors"].replace("Zed-Dee design file missing; ","")
-        r["Voice Cost Estimate"]=f"{ch} characters"
+        r["Voice Cost Estimate"]=r["Voice Cost Estimate"] or f"{ch} characters"
     rows.append(r)
 with open("MASTER-MANIFEST.csv","w",newline="",encoding="utf-8") as f:
     w=csv.DictWriter(f,H);w.writeheader();w.writerows(rows)

@@ -1,0 +1,78 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:B;src:url(node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2)}
+@font-face{font-family:A;src:url(node_modules/@fontsource/archivo/files/archivo-latin-600-normal.woff2)}
+*{margin:0;box-sizing:border-box}body{width:720px;height:1280px;overflow:hidden;position:relative;color:#17211C}
+canvas,.x,.l{position:absolute}canvas{left:0;top:0}
+.l{font:30px/1.1 B;color:#D8321F;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;padding:6px 12px;border-radius:8px;text-align:center}
+#h{left:0;width:720px;top:105px;text-align:center;font:76px/1 B;letter-spacing:-.03em}
+#c{text-wrap:balance;left:60px;width:600px;top:985px;text-align:center;font:40px/1.22 A}
+#n{left:0;width:720px;top:187px;text-align:center;font:28px A}
+#end{inset:0;background:#FFC91F;font-family:B}#end div{position:absolute;width:720px;text-align:center}
+</style><div id=h class=x></div><div id=n class=x></div><div id=c class=x></div>
+<div id=end class=x><div id=e0 style="top:330px;font-size:142px;line-height:.92;letter-spacing:-.035em">Anong<br>Sukat</div><svg class=x style="left:0;top:640px" width=720 height=110 id=tape></svg><div id=e1 style="top:810px;font-size:50px">EXPLORE.</div><div id=e2 style="top:872px;font-size:50px">DISCOVER.</div><div id=e3 style="top:934px;font-size:50px;color:#D8321F">BE AMAZED!</div></div>
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+import * as T from 'three';
+const $=i=>document.getElementById(i),PI=Math.PI,V=(...a)=>new T.Vector3(...a);
+const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(720,1280);r.shadowMap.enabled=true;document.body.prepend(r.domElement);
+const s=new T.Scene(),cam=new T.PerspectiveCamera(32,720/1280,.1,100);
+s.add(new T.HemisphereLight(0xffffff,0xffe9b0,2.2));const d=new T.DirectionalLight(0xffffff,2.4);d.position.set(4,10,6);d.castShadow=true;d.shadow.mapSize.set(2048,2048);d.shadow.radius=5;Object.assign(d.shadow.camera,{left:-7,bottom:-7,right:7,top:7});s.add(d);
+const BL=0x2aa3f0,RED=0xD8321F,INK=0x3a4742;
+const M=(c,o=1)=>new T.MeshStandardMaterial({color:c,roughness:.35,transparent:o<1,opacity:o,depthWrite:o>.9});
+const me=(geo,m,p=[0,0,0],par)=>{const x=new T.Mesh(geo,m);x.position.set(...p);x.castShadow=m.opacity>.9;x.receiveShadow=true;par&&par.add(x);return x};
+const bx=(w,h,z)=>new T.BoxGeometry(w,h,z),cy=(a,b,h)=>new T.CylinderGeometry(a,b,h,64);
+const glass=()=>M(0xdff4ff,.3),line=(geo,par)=>{const l=new T.LineSegments(new T.EdgesGeometry(geo),new T.LineBasicMaterial({color:0x17211C,transparent:true,opacity:.55}));par.add(l);return l};
+const cl=x=>Math.min(1,Math.max(0,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)},bk=x=>{x=cl(x);return Math.max(.001,1+2.7*(x-1)**3+1.7*(x-1)**2)},mix=(a,b,k)=>a+(b-a)*k;
+const table=me(cy(1,1,.16),M(0xffffff),[0,-.09,0],s);table.castShadow=false;
+const pool=[...Array(8)].map(()=>{const e=document.createElement('div');e.className='l';document.body.insertBefore(e,$('end'));return e});let pi=0;
+const lab=(txt,p,k=1)=>{if(k<=0)return;const e=pool[pi++],q=p.clone().project(cam);e.style.display='';e.innerHTML=txt;e.style.left=(q.x+1)*360+'px';e.style.top=(1-q.y)*640+'px';e.style.transform=`translate(-50%,-50%) scale(${bk(k)})`};
+const view=(az,R,h,ly)=>{cam.position.set(Math.sin(az)*R,h,Math.cos(az)*R);cam.lookAt(0,ly,0);cam.updateMatrixWorld()};
+const G=()=>{const g=new T.Group();s.add(g);return g};
+// 1 unit = 5 cm. Open 10 cm box; water volume = 8 cubic units = 1 litre
+function openBox(par){const g=new T.Group();par.add(g);const m=glass();for(const[x,z,w,l]of[[1.02,0,.04,2.08],[-1.02,0,.04,2.08],[0,1.02,2,.04],[0,-1.02,2,.04]])me(bx(w,2,l),m,[x,1,z],g);line(bx(2.08,2,2.08),g).position.y=1;return g}
+// litre bottle: water radius .798 and height 4 => 8 cubic units
+function bottle(par){const g=new T.Group();par.add(g);const pts=[[0,0],[.84,0],[.86,.1],[.86,4.05],[.75,4.45],[.32,4.95],[.3,5.3]].map(p=>new T.Vector2(...p));const m=glass();m.side=T.DoubleSide;const w=me(cy(.798,.798,1),M(BL,.93),[0,.5,0],g);me(new T.LatheGeometry(pts,64),m,[0,0,0],g);me(cy(.36,.36,.36),M(RED),[0,5.42,0],g);const band=me(new T.CylinderGeometry(.875,.875,1.1,64,1,true),M(0xffffff),[0,2.2,0],g);
+ g.level=k=>{w.visible=k>.004;w.scale.y=Math.max(.001,4*k);w.position.y=2*k};g.level(1);return g}
+const S=[];
+// 1 HOOK
+{const g=G(),b=bottle(g),q=openBox(g);b.position.x=-1.45;q.position.set(1.5,0,.2);
+S.push({t:0,g,bg:'#FFC91F',tb:3.1,u(t){view(.2+.012*t,19.5,6.2,2);const j=.9+.1*ez(t/.3);b.scale.setScalar(j);b.position.y=.35*Math.abs(Math.sin(cl((t-.45)/.5)*PI))*(1-cl((t-.45)/.6));q.scale.setScalar(bk((t-2.55)/.5));q.visible=t>2.55;
+ b.rotation.z=.05*Math.sin((t-4)*9)*(t>4?1-ez((t-4)/1.6):0);lab('1 L',V(-1.28,2.2,.86),1);lab('?',V(1.5,2.9,0),(t-3.1)/.4)}})}
+// 2 VOLUME: any footprint, always 8 cubic units
+{const g=G(),w=me(bx(1,1,1),M(BL,.93),[0,0,0],g),o=me(bx(1,1,1),glass(),[0,0,0],g),e=line(bx(1,1,1),g);
+S.push({t:6,g,bg:'#BFE6FF',tb:2.9,u(t){view(.55+.05*t,17.5,6.4,1.45);const A=mix(mix(1.5,3,ez((t-3.2)/.9)),2,ez((t-5.6)/.9)),h=8/(A*A);w.scale.set(A,h,A);w.position.y=h/2;for(const x of[o,e]){x.scale.set(A+.07,h+.05,A+.07);x.position.y=h/2}g.scale.setScalar(bk(t/.45));
+ lab('1 L',V(0,h+.55,0),(t-.5)/.4);if(t>4.3&&t<5.6||t>6.7)lab('1 L pa rin!',V(Math.sin(.55+.05*t)*2.75,-.1,Math.cos(.55+.05*t)*2.75),(t<5.6?t-4.3:t-6.7)/.35)}})}
+// 3 POUR
+{const g=G(),q=openBox(g),w=me(bx(2,2,2),M(BL,.93),[0,1,0],g),st=me(cy(.11,.09,1),M(BL,.93),[0,0,0],g),tap=new T.Group(),tm=M(INK);g.add(tap);
+me(cy(.17,.17,.55),tm,[0,3.3,0],tap);for(const[a,h,z]of[[.17,1.3,-.6],[.3,.14,-1.25]])me(cy(a,a,h),tm,[0,3.62,z],tap).rotation.x=PI/2;me(new T.SphereGeometry(.2,32,16),tm,[0,3.6,0],tap);me(bx(.7,.1,.16),M(RED),[0,3.95,-.5],tap);me(bx(.1,.3,.1),tm,[0,3.8,-.5],tap);
+const im=new T.InstancedMesh(bx(.2,.2,.2),M(BL),1000);im.castShadow=im.receiveShadow=true;im.frustumCulled=false;g.add(im);const o=new T.Object3D();
+const rm=new T.MeshBasicMaterial({color:RED}),dm=[['haba',[-1,.03,1.3],[1,.03,1.3],1.8,[0,-.1,.62]],['lapad',[1.3,.03,1],[1.3,.03,-1],2.5,[.62,-.1,0]],['taas',[-1.25,0,1.25],[-1.25,2,1.25],3.4,[-.2,0,0]]].map(([n,a,b,t,f])=>{const A=V(...a),v=V(...b).sub(A),m=new T.Mesh(cy(.03,.03,1),rm);m.quaternion.setFromUnitVectors(V(0,1,0),v.clone().normalize());g.add(m);return{n,A,v,m,t,f:V(...f)}});
+const X=10.9;S.push({t:16,g,bg:'#FFC91F',tb:2.55,u(t){const sp=ez((t-X)/1.4),az=.62+.018*t;view(az,15.8+.6*sp,5.4+sp,1.3+.2*sp);q.scale.setScalar(bk(t/.45));q.visible=t<X;const f=ez((t-5.5)/3.5);w.visible=f>.002&&t<X;w.scale.y=Math.max(.001,f);w.position.y=f;
+ tap.position.y=3*(1-ez((t-4.3)/.6))+3*ez((t-9.7)/.7);tap.visible=t>4.3&&t<10.5;const top=t<8.95?3.05:3.05-(t-8.95)*9,bot=t<5.4?3.05-(t-5.1)*10.2:2*f;st.visible=t>5.1&&t<9.6&&top>bot;st.scale.y=Math.max(.01,top-bot);st.position.y=(top+bot)/2;
+ im.visible=t>=X;const k=1+.42*sp;for(let i=0;i<1000;i++){o.position.set((i%10-4.5)*.2*k,.1+((i/10|0)%10)*.2*k,((i/100|0)-4.5)*.2*k);o.updateMatrix();im.setMatrixAt(i,o.matrix)}im.instanceMatrix.needsUpdate=true;
+ for(const z of dm){const u=ez((t-z.t)/.45),on=u>0&&t<X;z.m.visible=on;z.m.scale.y=Math.max(.001,u*2);z.m.position.copy(z.A).addScaledVector(z.v,u/2);if(on)lab(z.n+'<br>10 cm',z.A.clone().addScaledVector(z.v,.5).add(z.f),(t-z.t-.2)/.35)}
+ if(t>X+1.5)lab('1 cm³ = 1 mL',V(0,3.55,0),(t-X-1.5)/.35)}})}
+// 4 BALANCE
+{const g=G(),tm=M(INK);me(cy(.9,1.1,.25),tm,[0,.12,0],g);me(cy(.1,.14,3.2),tm,[0,1.7,0],g);me(new T.SphereGeometry(.2,32,16),M(RED),[0,3.35,0],g);const beam=me(bx(4,.14,.2),tm,[0,3.35,0],g);
+const pan=()=>{const p=new T.Group();g.add(p);me(cy(1,.9,.1),M(0xffffff),[0,-2.25,0],p);for(let i=0;i<3;i++){const a=i*2*PI/3+.5,e=V(Math.cos(a)*.95,-2.2,Math.sin(a)*.95),m=me(cy(.018,.018,e.length()),tm,[e.x/2,e.y/2,e.z/2],p);m.quaternion.setFromUnitVectors(V(0,1,0),e.clone().normalize())}return p},L=pan(),R=pan();
+const wc=me(bx(1.1,1.1,1.1),M(BL,.93),[0,-1.65,0],L);line(bx(1.12,1.12,1.12),L).position.y=-1.65;const kg=new T.Group();R.add(kg);const br=new T.MeshStandardMaterial({color:0xe0a030,roughness:.3,metalness:.25});me(cy(.5,.55,.85),br,[0,-1.78,0],kg);me(cy(.13,.13,.2),br,[0,-1.28,0],kg);me(new T.SphereGeometry(.22,32,16),br,[0,-1.08,0],kg);
+S.push({t:30,g,bg:'#CDEFD3',tb:3,u(t){view(.22+.01*t,19.5,5.2,1.75);const z=t>=5.8,q=z?t-5.8:t,land=z?.55:2.6;kg.visible=q>land-.35;kg.position.y=2.2*(1-ez((q-land+.35)/.35));const sw=q-land,a=sw<0?.2*ez(q/.4):.2*Math.exp(-sw*1.9)*Math.cos(sw*5.5);beam.rotation.z=a;L.position.set(-1.9*Math.cos(a),3.35-1.9*Math.sin(a),0);R.position.set(1.9*Math.cos(a),3.35+1.9*Math.sin(a),0);g.scale.setScalar(bk(q/.4));
+ lab(z?'1 mL<br>tubig':'1 L<br>tubig',V(-1.95,-.35,1.2),(q-.3)/.35);if(kg.visible)lab(z?'1 g':'1 kg',V(1.95,-.35,1.2),(q-land)/.35)}})}
+// 5 JUG: 18.93 L beside nineteen 1 L cubes at the same scale (.4)
+{const g=G(),k=.4,j=new T.Group();g.add(j);j.position.set(-1.35,.35,0);j.scale.setScalar(k);const H=18.93*8/(PI*2.7*2.7);const jm=glass();jm.side=T.DoubleSide;me(cy(2.7,2.7,H),M(BL,.93),[0,H/2+.05,0],j);me(new T.LatheGeometry([[0,0],[2.85,0],[2.9,.2],[2.9,H+.3],[2.4,H+1.4],[.7,H+2.1],[.7,H+3]].map(p=>new T.Vector2(...p)),64),jm,[0,0,0],j);me(cy(.8,.8,.6),M(RED),[0,H+3.1,0],j);me(bx(2.7,.35,2.5),M(INK),[-1.35,.17,0],g);
+const cs=[...Array(19)].map((_,i)=>{const c=me(bx(.74,.74,.74),M(BL),[1.05+(i%2)*.8,.4+(i/4|0)*.8,.4-((i/2|0)%2)*.8],g);return c});
+S.push({t:41,g,bg:'#FFC91F',tb:3.1,u(t){view(.18+.012*t,20,6.4,1.85);const f=ez((t-.1)/.45);j.position.y=.35+3.2*(1-f)+(t>.55?.16*Math.abs(Math.sin((t-.55)*8))*Math.exp(-(t-.55)*4):0);const n=Math.round(19*ez((t-.9)/2.2));cs.forEach((c,i)=>{const u=(t-.95-i*.11)/.25;c.visible=u>0;c.scale.setScalar(bk(u))});lab(n+' kg',V(-1.35,.1,1.6),(t-.6)/.3);lab('19 na litro',V(1.45,-.15,1.7),(t-3)/.35)}})}
+// 6 GLASSES: four glasses of 2 cubic units (250 mL) each = 1 L
+{const g=G(),b=bottle(g);b.position.set(0,0,-1.5);const gl=[[-2.05,.5],[-.72,.66],[.72,.58],[2.05,.52]].map(([x,R])=>{const h=2/(PI*R*R),m=glass();m.side=T.DoubleSide;const w=me(cy(R,R,1),M(BL,.93),[x,0,.9],g);me(new T.CylinderGeometry(R+.06,R+.05,h+.35,64,1,true),m,[x,(h+.35)/2,.9],g);return{x,h,w}});
+S.push({t:49,g,bg:'#BFE6FF',tb:3.4,u(t){view(.12+.012*t,20.5,6.6,1.9);g.scale.setScalar(bk(t/.4));let sum=0;gl.forEach((q,i)=>{const f=ez((t-.7-i*.55)/.6);sum+=f/4;q.w.visible=f>.004;q.w.scale.y=Math.max(.001,q.h*f);q.w.position.y=q.h*f/2+.01;lab(String(i+1),V(q.x,-.1,1.9),f>.6?(t-1.05-i*.55)/.3:0)});b.level(1-sum);if(t<.9)lab('1 L',V(0,2.2,-.6),t/.4)}})}
+const HD=[[0,'Kasya kaya?'],[6,'Ano ang litro?'],[9.2,'Sukat ng volume'],[16,'Gaano kalaki?'],[20.6,'Ibuhos: 1 litro'],[25.2,'Saktong-sakto!'],[26.9,'1 L = 1,000 mL'],[30,'Gaano kabigat?'],[33.4,'1 L ≈ 1 kg'],[35.8,'1 mL ≈ 1 g'],[41,'5 galon ≈ 19 kg'],[49,'Ilang baso?']];
+const NT=[[0,''],[35.8,'Pinalaki para makita'],[41,'Tubig lang, hindi kasama ang lalagyan'],[49,'']];
+const CP=[[0,''],[.5,'Kasya kaya ang isang litrong tubig'],[2.55,'sa ganito kaliit na kahon?'],[5,''],[6.4,'Una, ano ang litro?'],[8.7,'Ito ay sukat ng volume:'],[10.75,'kung gaano kalaking espasyo ang sakop ng isang bagay.'],[14.7,''],[16.5,'Sampung sentimetro ang haba, lapad, at taas ng kahon.'],[20.9,'Ibuhos ang isang litro.'],[25.3,'Saktong-sakto!'],[26.9,'Isang libong mililitro iyan!'],[29.6,''],[30.6,'Mas nakakamangha:'],[32.25,'ang isang litrong tubig ay halos isang kilo!'],[35.6,'At ang isang mililitro?'],[37.3,'Halos isang gramo lang!'],[39.8,''],[41.5,'Kaya ang limang galong tubig ay mga labing-siyam na kilo!'],[45,'Kaya pala ang bigat buhatin!'],[48,''],[49.5,'Ilang baso ninyo ang isang litro?'],[51.7,'Subukan at i-comment!']];
+const at=(L,t)=>L.filter(x=>x[0]<=t).pop();
+{let q='<rect width=720 height=110 fill="#fff"/><rect width=720 height=4 fill="#17211C"/>';for(let i=0;i<=80;i++){const m=i%10==0;q+=`<rect x=${i*9-1} width=${m?4:2} height=${m?60:i%5?26:42} fill="#17211C"/>`;if(m&&i<80)q+=`<text x=${i*9+8} y=94 font-family=B font-size=36 fill="#D8321F">${i/10}</text>`}$('tape').innerHTML=q}
+window.draw=t=>{pi=0;const E=53.35,c=S.filter(x=>x.t<=t).pop();for(const x of S)x.g.visible=x===c;table.scale.set(c.tb,1,c.tb);document.body.style.background=c.bg;c.u(t-c.t);for(let i=pi;i<8;i++)pool[i].style.display='none';
+ const H=at(HD,t);$('h').textContent=H[1];$('h').style.transform=`scale(${.8+.2*bk((t-H[0])/.3+.001)})`;$('n').textContent=at(NT,t)[1];$('c').textContent=at(CP,t)[1];
+ $('end').style.display=t>=E?'':'none';if(t>=E){$('e0').style.transform=`scale(${.7+.3*bk((t-E)/.35)})`;$('tape').style.clipPath=`inset(0 ${100-100*ez((t-E-.1)/.6)}% 0 0)`;[[53.5],[54.46],[55.5]].forEach(([a],i)=>{const e=$('e'+(i+1));e.style.visibility=t>=a?'':'hidden';e.style.transform=`scale(${bk((t-a)/.25)})`})}
+ r.render(s,cam)};
+await document.fonts.load('20px B');await document.fonts.load('20px A');draw(0);window.ready=1;
+</script>

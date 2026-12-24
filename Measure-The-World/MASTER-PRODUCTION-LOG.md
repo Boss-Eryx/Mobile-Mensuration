@@ -20,3 +20,6 @@ FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Th
 - Branding now uses the page name, Anong Sukat.
 - Look test rendered: `renders/previews/EP03-scene3-look-test.mp4`, 14 s, 1440 x 2560, 30 fps, silent. Three.js in headless Chromium with FFmpeg works, at 278 ms per frame.
 - To render: `npm install` in `tools/render`, then `node render.js ep03-s3.html out.mp4 14 2`.
+
+### EP03 finished
+- First complete episode rendered. Waiting for the owner's final check before the same process is used for the other episodes.
