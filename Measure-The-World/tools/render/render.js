@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 const [,,page,out,sec,scale,stills,from='0']=process.argv,FPS=30;
 const mime={'.js':'text/javascript','.html':'text/html','.woff2':'font/woff2'};
-const srv=http.createServer((q,r)=>{const f=path.join(__dirname,path.normalize(decodeURI(q.url)));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});r.end(b)})}).listen(0,'127.0.0.1',async()=>{
+const srv=http.createServer((q,r)=>{const f=path.join(__dirname,path.normalize(decodeURI(q.url.split('?')[0])));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});r.end(b)})}).listen(0,'127.0.0.1',async()=>{
 const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});const p=await b.newPage({viewport:{width:720,height:1280},deviceScaleFactor:+scale});p.on('pageerror',e=>{console.error(e);process.exit(1)});
 await p.goto(`http://127.0.0.1:${srv.address().port}/${page}`);await p.waitForFunction('window.ready');
 if(stills&&stills!='-'){for(const t of stills.split(',')){await p.evaluate(t=>draw(t),+t);await p.screenshot({path:`${out}-${t}.png`})}}

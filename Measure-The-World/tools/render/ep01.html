@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf8><body><script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+import{T,PI,V,BL,RED,INK,YEL,BRASS,s,cam,M,me,bx,cy,sp,cap,cl,ez,bk,mix,G,lab,view,bar,person,strip,balance,weight,clock,stars,start}from"./core.js";
+const S=[];
+const u=.025; // world units per cm
+const chart=(g,len=200)=>strip(g,{len,u,w:.8,px:8,sub:.5,every:20,side:1,font:92});
+// 1 morning and evening
+{const g=G(),a=person(g),b=person(g),ln=bar(g,[-2.3,4,0],[2.3,4,0]);a.position.x=-1.2;b.position.x=1.2;a.scale.setScalar(4);const sun=me(sp(.42),new T.MeshBasicMaterial({color:0xff8a1f}),[-1.2,4.75,-.3],g),moon=me(sp(.36),new T.MeshBasicMaterial({color:0x6f86b8}),[1.2,4.75,-.3],g);
+S.push({g,bg:'#FFC91F',tb:2.7,u(t){view(.08*Math.sin(t*.4),19,4.4,2.35);const k=.9+.1*ez(t/.3);a.scale.setScalar(4*k);b.scale.set(4*k,4*k*(1-.06*ez((t-2)/.8)),4*k);ln.grow(ez((t-1.6)/.5));lab('Umaga',V(-1.2,-.35,1),1);lab('Gabi',V(1.2,-.35,1),1)}})}
+// 2 the scale
+{const g=G(),c=chart(g),p=person(g);c.position.x=-1.15;p.position.set(.75,0,0);const b=bar(g,[-.55,0,.1],[-.55,2.5,.1],RED,.06);
+S.push({g,bg:'#BFE6FF',tb:2.6,u(t){view(.1+.02*t,19,4.4,2.4);p.scale.setScalar(4*bk(t/.4));c.scale.y=Math.max(.001,ez((t-.8)/.6));b.grow(ez((t-5.4)/.7));lab('100 cm<br>= 1 m',V(.75,1.5,1),(t-5.9)/.35,36)}})}
+// 3 how to measure, side view: wall at left, figure faces right
+{const g=G(),p=person(g);p.rotation.y=PI/2;me(bx(.2,5.4,3),0xffffff,[-1.25,2.7,0],g);me(bx(5,.14,3),0xb9834f,[.6,-.07,0],g);
+const sh=[-.2,.2].map(z=>{const q=G(g);const m=me(cap(.17,.34),RED,[0,.16,0],q);m.rotation.z=PI/2;q.z0=z;return q}),eye=bar(g,[-.35,3.7,.35],[2.1,3.7,.35],RED,.035,.12),bk1=me(bx(1.1,.12,.8),BL,[-.62,4.06,0],g),mk=me(bx(.03,.06,.9),RED,[-1.13,4.0,.9],g),tp=bar(g,[-1.1,0,1.2],[-1.1,4,1.2],RED,.045);
+S.push({g,bg:'#CDEFD3',u(t){view(.38,20,4.3,2.25,.25);p.scale.setScalar(4*bk(t/.4));const w=ez((t-3.5)/.6);p.position.x=mix(.6,-.82,w);const f=cl((t-.5)/.6);sh.forEach((q,i)=>{q.position.set(p.position.x*(f<1?1:0)+(f<1?.12:0)+0,0,q.z0);const X=mix(.72,1.75,ez(f));q.position.set(X,.9*Math.sin(f*PI),q.z0*1.4)});
+ eye.grow(t<7?ez((t-5.3)/.4):1-ez((t-7)/.3));bk1.visible=t>6.9;bk1.position.y=4.06+1.6*(1-ez((t-7.1)/.5));mk.visible=t>9.6;tp.grow(ez((t-10.5)/.7));
+ if(t>.9&&t<3.6)lab('walang sapatos',V(1.75,.75,0),(t-.9)/.3);if(t>4&&t<6.9)lab('likod sa pader',V(.75,1.9,1),(t-4.1)/.3);if(t>5.4&&t<7)lab('diretso ang tingin',V(1.05,4.15,.3),(t-5.4)/.3);if(t>7.5)lab('patag na bagay',V(.75,4.5,.4),(t-7.6)/.3);if(t>9.6)lab('marka',V(-1.0,4.55,1.2),t<10.8?(t-9.7)/.3:0);if(t>10.9)lab('160 cm',V(.55,2,1.4),(t-11)/.3,40)}})}
+// 4 spine: discs flatten
+{const g=G(),bone=M(0xfff6e0),dm=M(BL),vs=[],ds=[],dr=[];for(let i=0;i<6;i++){const v=G(g);me(cy(.92,.92,.6),bone,[0,0,0],v);me(cap(.17,.55),bone,[0,0,-1.15],v).rotation.x=PI/2-.35;for(const x of[-1,1])me(cap(.14,.35),bone,[x*1.0,0,-.45],v).rotation.z=PI/2;vs.push(v);if(i<5)ds.push(me(cy(.98,.98,1),dm,[0,0,0],g))}for(let i=0;i<10;i++)dr.push(me(sp(.09),BL,[0,0,0],g));const top=bar(g,[1.0,5.3,0],[2.1,5.3,0]),now=bar(g,[1.0,0,0],[2.1,0,0]);
+S.push({g,bg:'#FFC91F',tb:2.2,u(t){view(.55+.015*t,20,4.6,2.7);g.scale.setScalar(bk(t/.4));const k=ez((t-6.2)/3.2),h=mix(.34,.17,k);let y=.02;vs.forEach((v,i)=>{v.position.y=y+.3;y+=.6;if(i<5){ds[i].position.y=y+h/2;ds[i].scale.set(1+.05*k,h,1+.05*k);y+=h}});dr.forEach((q,i)=>{const z=((t-6.2)/1.1+i*.37)%1,on=t>6.2&&t<9.4;q.visible=on;const a=i*2.4;q.position.set(Math.cos(a)*(1+z*.9),ds[i%5].position.y-.25*z,Math.sin(a)*(1+z*.9));q.scale.setScalar(Math.max(.01,1-z))});
+ top.position.y=5.32;top.grow(ez((t-6)/.4));now.position.y=y;now.grow(ez((t-9.4)/.4));if(t>2.7&&t<9.9)lab('disc',V(Math.sin(.6)*1.4,ds[2].position.y,Math.cos(.6)*1.4),(t-2.8)/.3);if(t>4.1&&t<9.9)lab('buto',V(Math.sin(.6)*1.4,vs[4].position.y,Math.cos(.6)*1.4),(t-4.2)/.3);if(t>10)lab('hanggang halos 2 cm',V(-.95,5.45,0),(t-10.1)/.3,30)}})}
+// 5 sleep, then same hour every time
+{const g=G(),a=G(g),b=G(g),p=person(a,BL);me(bx(4.6,.5,2),0xb9834f,[0,.6,0],a);me(bx(4.4,.4,1.9),0xffffff,[0,1.02,0],a);me(bx(.9,.28,1.2),YEL,[-1.75,1.32,0],a);me(bx(.25,1.7,2),0xb9834f,[-2.3,.9,0],a);p.scale.setScalar(3.6);p.rotation.set(-PI/2,0,PI/2);p.rotation.order='YXZ';p.rotation.set(-PI/2,PI/2,0);p.position.set(1.75,1.5,0);const mn=me(sp(.45),new T.MeshBasicMaterial({color:0xffe08a}),[1.4,4.6,-1],a);
+const q=[2.9,3.3,3.7].map((h,i)=>{const z=person(b,[RED,BL,0x2f9e5b][i]);z.position.x=(i-1)*1.65;z.h=h;return z});
+S.push({g,bg:'#BFE6FF',tb:2.9,u(t){const z=t>=3.1;a.visible=!z;b.visible=z;view(z?.05:.35,19.5,4.6,2.1);if(!z){a.scale.setScalar(bk(t/.35));lab('bumabalik ang tangkad',V(0,3,0),(t-1.5)/.3,34)}q.forEach((x,i)=>{const k=(t-3.15-i*.8)/.35;x.visible=k>0;x.scale.setScalar(x.h*bk(k));if(z)lab('7 AM',V(x.position.x,-.35,1),k)})}})}
+// 6 question
+{const g=G(),c=chart(g),p=person(g,BL);c.position.x=-1.15;p.position.x=.75;
+S.push({g,bg:'#CDEFD3',tb:2.6,u(t){view(.12+.02*t,19,4.4,2.4);p.scale.setScalar(4*bk(t/.4));lab('? cm',V(.75,4.65,0),(t-.8)/.3,50)}})}
+start({ep:1,S,tag:[50.7,51.6,52.55],HD:[[0,'Mas matangkad ka<br>sa umaga?'],[5.2,'Sukatin natin!'],[10.7,'100 cm = 1 m'],[13.8,'Paano sumukat?'],[26,'Bakit lumiliit?'],[36.0,'Halos 2 cm'],[38.4,'Pagtulog mo'],[41.5,'Parehong oras'],[46.2,'Ikaw, ilang cm ka?']],
+NT:[[0,''],[24.8,'Halimbawa lang'],[26,'Pinalaki para makita'],[38.4,'']],
+text:['Alam mo bang mas matangkad ka sa umaga kaysa sa gabi?','Totoo iyan!','Tara, sukatin natin ang tunay mong tangkad!','Sentimetro ang gamit natin: |isandaang sentimetro sa isang metro.','Hubarin ang sapatos.','Tumayo sa matigas na sahig, |likod sa pader, |diretso ang tingin.','Ilapat ang patag na bagay sa ulo, |markahan, saka sukatin.','Bakit lumiliit sa gabi?','May mga disc sa pagitan ng buto ng gulugod.','Buong araw, nababawasan sila ng likido.','Puwedeng umabot sa halos dalawang sentimetro!','Pagtulog mo, bumabalik ito!','Kaya sa pagbantay ng paglaki, |sumukat sa parehong oras.','Ikaw, ilang sentimetro ka?','I-comment na!']});
+</script>
