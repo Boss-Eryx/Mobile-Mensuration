@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf8><body><script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+import{T,PI,V,BL,RED,INK,s,M,me,bx,cy,sp,G,strip,weight,clock}from"./core.js";
+document.body.innerHTML='';s.children.find(x=>x.isMesh).visible=false;
+document.head.insertAdjacentHTML('beforeend','<style>body{width:1640px;height:720px;background:#FFC91F}canvas{left:815px;top:-34px;z-index:1}.t{position:absolute;left:200px;top:105px;font:158px/.95 B;letter-spacing:-.03em}.u{position:absolute;left:206px;top:436px;font:36px A}svg{position:absolute;left:0;top:540px}</style>');
+let q='<rect width=1640 height=180 fill="#fff"/><rect width=1640 height=5 fill="#17211C"/>';for(let i=0;i<=100;i++){const x=i*16.4,m=i%10==0;q+=`<rect x=${x-1.5} width=${m?5:3} height=${180*(m?.55:i%5?.24:.38)} fill="#17211C"/>`;if(m)q+=`<text x=${x+12} y=148 font-family=B font-size=65 fill="#D8321F">${i/10}</text>`}
+document.body.insertAdjacentHTML('beforeend',`<div class=t>Anong<br>Sukat</div><div class=u>Tuklasin ang mundo ng pagsusukat.</div><svg width=1640 height=180>${q}</svg>`);
+const W=690,H=620,r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(W,H);r.shadowMap.enabled=true;document.body.append(r.domElement);
+const cam=new T.PerspectiveCamera(26.5,W/H,.1,100);cam.position.set(0,3.3,15);cam.lookAt(0,2.62,0);
+const g=G(),c=clock(g);c.scale.setScalar(.88);c.position.set(.35,2.05,-1);c.rotation.y=-.15;c.set(35);
+const rl=strip(g,{len:10,u:.5,w:1,px:200,sub:10,every:1,side:1,font:125});rl.position.set(-2.6,0,-.6);rl.rotation.y=.25;
+const b=G(g);b.position.set(-1.0,0,1.1);b.rotation.y=.5;me(bx(1.3,1.1,1.3),M(BL),[0,.57,0],b);const gl=M(0xdff4ff,.16);me(bx(1.4,1.4,1.4),gl,[0,.7,0],b);const e=new T.LineSegments(new T.EdgesGeometry(bx(1.4,1.4,1.4)),new T.LineBasicMaterial({color:0x17211C}));e.position.y=.7;b.add(e);
+const w=weight(g,1.05);w.position.set(1.75,0,1.2);
+const m=me(sp(.62),0xc4532d,[2.45,4.55,-.5],g);for(let i=0;i<9;i++){const a=i*2.4,k=Math.sin(i*1.7)*.9,n=V(Math.cos(k)*Math.sin(a),Math.sin(k),Math.cos(k)*Math.cos(a)),z=.06+.018*(i%4),h=me(cy(z,z,.015),0xa8431f,n.clone().multiplyScalar(.617).toArray(),m);h.quaternion.setFromUnitVectors(V(0,1,0),n)}
+r.render(s,cam);window.ready=1;
+</script>
