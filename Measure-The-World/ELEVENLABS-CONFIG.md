@@ -14,3 +14,7 @@ Batch 1 narration: 2,936 characters for one take. Allowing for samples and retak
 | Date | Episode | Characters | Credits | Approved by |
 |---|---|---|---|---|
 | 2026-12-24 | EP03 | 565 | 283 quoted (balance moved by 279) | Owner, up to 600 |
+| 2026-12-24 | EP01 | one take | 316 quoted | Owner, up to 2,000 for EP01, EP02, EP04, EP05 |
+| 2026-12-24 | EP02 | one take | 302 quoted | Owner, up to 2,000 for EP01, EP02, EP04, EP05 |
+| 2026-12-24 | EP04 | one take | 301 quoted | Owner, up to 2,000 for EP01, EP02, EP04, EP05 |
+| 2026-12-24 | EP05 | one take | 289 quoted | Owner, up to 2,000 for EP01, EP02, EP04, EP05 |

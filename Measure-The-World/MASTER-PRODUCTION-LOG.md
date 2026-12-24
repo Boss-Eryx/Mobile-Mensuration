@@ -23,3 +23,8 @@ FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Th
 
 ### EP03 finished
 - First complete episode rendered. Waiting for the owner's final check before the same process is used for the other episodes.
+
+### Batch 1 rendered
+- EP01, EP02, EP04 and EP05 rendered; with EP03, all five Batch 1 videos exist. Waiting for the owner to listen to them.
+- Shared scene code is in `tools/render/core.js`; timing is in `cues.json`. To rebuild: `full.sh EP SECONDS`, then `audio2.py`, then join with FFmpeg.
+- EP04's mass-versus-weight fact now cites NASA. EP02's 1959 agreement still rests on a secondary source.
