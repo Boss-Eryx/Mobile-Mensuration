@@ -22,9 +22,9 @@ Estimated speech 4.6 s of 6 s.
 
 ## Scene 2: INTRODUCTION (6–17 s)
 
-> Ako si Zed-Dee! Lipad tayo sa sinaunang Mesopotamia! Animnapu ang batayan ng bilang ng mga Sumerian at Babylonian.
+> Lipad tayo sa sinaunang Mesopotamia! Animnapu ang batayan ng bilang ng mga Sumerian at Babylonian.
 
-Estimated speech 8.1 s of 11 s.
+Estimated speech 6.8 s of 11 s.
 
 ## Scene 3: EXPLORATION (17–31 s)
 
@@ -51,4 +51,4 @@ Estimated speech 4.7 s of 9 s.
 Estimated speech 6.2 s of 7 s.
 
 ---
-Narration: 584 characters. Timing assumes 5.6 syllables per second and must be rechecked with the real voice.
+Narration: 568 characters. Timing assumes 5.6 syllables per second and must be rechecked with the real voice.

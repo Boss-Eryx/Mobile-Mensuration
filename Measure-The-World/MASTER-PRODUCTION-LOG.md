@@ -14,3 +14,9 @@
 
 ### Tools here
 FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Three.js in headless Chromium, assembled with FFmpeg. Not yet tested.
+
+### Update: no avatar
+- Owner removed Zed-Dee. Batch 1 scripts and storyboards were rewritten as explainers without a host. The character blocker is closed.
+- Branding now uses the page name, Anong Sukat.
+- Look test rendered: `renders/previews/EP03-scene3-look-test.mp4`, 14 s, 1440 x 2560, 30 fps, silent. Three.js in headless Chromium with FFmpeg works, at 278 ms per frame.
+- To render: `npm install` in `tools/render`, then `node render.js ep03-s3.html out.mp4 14 2`.

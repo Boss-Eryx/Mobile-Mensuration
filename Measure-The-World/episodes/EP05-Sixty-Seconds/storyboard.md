@@ -1,6 +1,6 @@
 # EP05 storyboard: Why Does One Minute Have 60 Seconds?
 
-9:16, 1440 x 2560, 30 fps, 1,800 frames. Flat 2D characters in a 3D world. Keep faces and text in the central safe area. End card: ZED-DEE EXPLORER / EXPLORE. DISCOVER. BE AMAZED!
+9:16, 1440 x 2560, 30 fps, 1,800 frames. No host, avatar or characters: objects, labels and narration only. Keep text in the central safe area. End card: ANONG SUKAT / EXPLORE. DISCOVER. BE AMAZED!
 
 ## Scene 1: HOOK (0–6 s)
 
@@ -11,10 +11,10 @@
 
 ## Scene 2: INTRODUCTION (6–17 s)
 
-- **Setting and action:** Clock hands spin into a time portal. Zed-Dee lands by a ziggurat; clay tablets show cuneiform numerals.
+- **Setting and action:** Clock hands spin into a time portal. Camera lands by a ziggurat; clay tablets show cuneiform numerals.
 - **On-screen text:** BASE 60
 - **Sound:** Time whoosh, sparkle
-- **Narration:** Ako si Zed-Dee! Lipad tayo sa sinaunang Mesopotamia! Animnapu ang batayan ng bilang ng mga Sumerian at Babylonian.
+- **Narration:** Lipad tayo sa sinaunang Mesopotamia! Animnapu ang batayan ng bilang ng mga Sumerian at Babylonian.
 
 ## Scene 3: EXPLORATION (17–31 s)
 
@@ -39,7 +39,7 @@
 
 ## Scene 6: ENGAGEMENT AND BRANDING (53–60 s)
 
-- **Setting and action:** Zed-Dee juggles as a 60-second timer ends. End card.
+- **Setting and action:** A 60-second timer runs down. End card.
 - **On-screen text:** 60 segundo: GO!
 - **Sound:** Brand signature
 - **Narration:** Ano ang kaya mong tapusin sa isang minuto? I-comment! Explore. Discover. Be amazed!

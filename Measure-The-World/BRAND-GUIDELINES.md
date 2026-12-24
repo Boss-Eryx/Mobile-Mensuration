@@ -1,9 +1,9 @@
 # Brand guidelines
 
-- **Series:** ZED-DEE EXPLORER: MEASURE THE WORLD
+- **Series:** ANONG SUKAT: MEASURE THE WORLD
 - **Tagline and end card:** EXPLORE. DISCOVER. BE AMAZED!
-- **Look:** flat 2D characters in vibrant 3D environments, a different setting per episode
+- **Look:** 3D objects on a bright yellow background, white table, red measurement lines. No host or avatar.
 - **Voice:** warm, playful Filipino adventure storyteller
 - **Accuracy:** label exaggerated visuals as illustrations; show units with every number
-- **Hashtags:** #ZedDeeExplorer #MeasureTheWorld #ExploreDiscoverBeAmazed #AmazingFacts #ScienceForEveryone #EducationalReels #LearnSomethingNew
-- **Logo, colors, fonts:** waiting for the approved brand files
+- **Hashtags:** #AnongSukat #MeasureTheWorld #ExploreDiscoverBeAmazed #AmazingFacts #ScienceForEveryone #EducationalReels #LearnSomethingNew
+- **Colors:** yellow #FFC91F, ink #17211C, red #D8321F, white. **Fonts:** Archivo Black, Archivo.

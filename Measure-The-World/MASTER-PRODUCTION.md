@@ -1,4 +1,4 @@
-# ZED-DEE EXPLORER: MEASURE THE WORLD
+# ANONG SUKAT: MEASURE THE WORLD
 
 25 Facebook Reels, about 60 s each, 9:16, 1440 x 2560, 30 fps, MP4 (H.264, AAC), Tagalog narration.
 

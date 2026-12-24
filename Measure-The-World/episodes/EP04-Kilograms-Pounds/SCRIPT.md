@@ -22,9 +22,9 @@ Estimated speech 3.6 s of 6 s.
 
 ## Scene 2: INTRODUCTION (6–17 s)
 
-> Ako si Zed-Dee! Ang mass ay dami ng matter sa iyo. Ang weight ay hila ng gravity. Magkaiba sila!
+> Paano nangyari iyon? Ang mass ay dami ng matter sa iyo. Ang weight ay hila ng gravity. Magkaiba sila!
 
-Estimated speech 6.4 s of 11 s.
+Estimated speech 6.7 s of 11 s.
 
 ## Scene 3: EXPLORATION (17–31 s)
 
@@ -51,4 +51,4 @@ Estimated speech 5.3 s of 9 s.
 Estimated speech 5.5 s of 7 s.
 
 ---
-Narration: 587 characters. Timing assumes 5.6 syllables per second and must be rechecked with the real voice.
+Narration: 592 characters. Timing assumes 5.6 syllables per second and must be rechecked with the real voice.

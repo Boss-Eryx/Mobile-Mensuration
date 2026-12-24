@@ -1,20 +1,20 @@
 # EP03 storyboard: How Much Water Is One Liter?
 
-9:16, 1440 x 2560, 30 fps, 1,800 frames. Flat 2D characters in a 3D world. Keep faces and text in the central safe area. End card: ZED-DEE EXPLORER / EXPLORE. DISCOVER. BE AMAZED!
+9:16, 1440 x 2560, 30 fps, 1,800 frames. No host, avatar or characters: objects, labels and narration only. Keep text in the central safe area. End card: ANONG SUKAT / EXPLORE. DISCOVER. BE AMAZED!
 
 ## Scene 1: HOOK (0–6 s)
 
-- **Setting and action:** Kitchen laboratory. Tall 1 L bottle beside a small clear cube. Characters shake heads.
+- **Setting and action:** Kitchen laboratory. Tall 1 L bottle beside a small clear cube.
 - **On-screen text:** 1 LITRO?
 - **Sound:** Water slosh, drum hit
 - **Narration:** Kasya kaya ang isang litrong tubig sa ganito kaliit na kahon?
 
 ## Scene 2: INTRODUCTION (6–17 s)
 
-- **Setting and action:** Zed-Dee surfs a wave out of the tap. Water changes shape between containers at a constant level of 1 L.
+- **Setting and action:** Water pours from the tap and changes shape between containers at a constant level of 1 L.
 - **On-screen text:** VOLUME = espasyong sakop
 - **Sound:** Splash, sparkle
-- **Narration:** Ako si Zed-Dee! Ang litro ay sukat ng volume: kung gaano kalaking espasyo ang sakop ng isang bagay.
+- **Narration:** Una, ano ang litro? Ito ay sukat ng volume: kung gaano kalaking espasyo ang sakop ng isang bagay.
 
 ## Scene 3: EXPLORATION (17–31 s)
 
@@ -32,14 +32,14 @@
 
 ## Scene 5: REAL-WORLD APPLICATION (44–53 s)
 
-- **Setting and action:** Filipino home. A character struggles comically with a water jug (container weight not included).
+- **Setting and action:** Filipino home. A water jug lands on a scale and the needle swings to 19 kg (container weight not included).
 - **On-screen text:** 5 US gal ≈ 19 L ≈ 19 kg
 - **Sound:** Strain, wobble
 - **Narration:** Kaya ang limang galong tubig ay mga labing-siyam na kilo! Kaya pala ang bigat buhatin!
 
 ## Scene 6: ENGAGEMENT AND BRANDING (53–60 s)
 
-- **Setting and action:** Zed-Dee lines up mismatched glasses. End card.
+- **Setting and action:** Mismatched glasses line up beside a 1 L bottle. End card.
 - **On-screen text:** Ilang baso?
 - **Sound:** Brand signature
 - **Narration:** Ilang baso ninyo ang isang litro? Subukan at i-comment! Explore. Discover. Be amazed!

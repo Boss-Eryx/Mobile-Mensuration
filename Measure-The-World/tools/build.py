@@ -61,11 +61,12 @@ for n,l in enumerate(L,1):
             body+=f"\n## Scene {i}: {nm} ({a}–{z} s)\n\n> {s[0]}\n\nEstimated speech {t:.1f} s of {z-a} s.\n"
             sb+=f"\n## Scene {i}: {nm} ({a}–{z} s)\n\n- **Setting and action:** {s[1]}\n- **On-screen text:** {s[2]}\n- **Sound:** {s[3]}\n- **Narration:** {s[0]}\n"
         put(b+"/SCRIPT.md",f"# {k}: {title}\n\n**Angle:** {e['topic']}  \n**Status:** WAITING FOR APPROVAL\n\n## FACT CHECK\n\n{tab}\n**Watch out:** {e['myth']}\n{body}\n---\nNarration: {ch} characters. Timing assumes {RATE} syllables per second and must be rechecked with the real voice.")
-        put(b+"/storyboard.md",f"# {k} storyboard: {title}\n\n9:16, 1440 x 2560, 30 fps, 1,800 frames. Flat 2D characters in a 3D world. Keep faces and text in the central safe area. End card: ZED-DEE EXPLORER / EXPLORE. DISCOVER. BE AMAZED!\n{sb}")
+        put(b+"/storyboard.md",f"# {k} storyboard: {title}\n\n9:16, 1440 x 2560, 30 fps, 1,800 frames. No host, avatar or characters: objects, labels and narration only. Keep text in the central safe area. End card: ANONG SUKAT / EXPLORE. DISCOVER. BE AMAZED!\n{sb}")
         put(b+"/FACT-CHECK.md",f"# {k} fact check\n\nChecked {T} through web search extracts of the pages below. The full pages were not opened, so a person should click through before publishing.\n\n{tab}\n**Misconception to avoid:** {e['myth']}")
         if k not in old:
-            r.update({"Research Status":"COMPLETED","Fact Check Status":"IN PROGRESS" if need else "COMPLETED","Script Status":"COMPLETED","Storyboard Status":"COMPLETED","Approval Status":"WAITING FOR APPROVAL","Errors":"Blocked: Zed-Dee design file missing; ElevenLabs not connected"})
+            r.update({"Research Status":"COMPLETED","Fact Check Status":"IN PROGRESS" if need else "COMPLETED","Script Status":"COMPLETED","Storyboard Status":"COMPLETED","Approval Status":"WAITING FOR APPROVAL","Errors":"Blocked: ElevenLabs not connected"})
             put(b+"/production-log.md",f"# {k} production log\n\n- {T}: Research, script and storyboard written. Waiting for approval.")
+        r["Errors"]=r["Errors"].replace("Zed-Dee design file missing; ","")
         r["Voice Cost Estimate"]=f"{ch} characters"
     rows.append(r)
 with open("MASTER-MANIFEST.csv","w",newline="",encoding="utf-8") as f:

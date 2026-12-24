@@ -22,9 +22,9 @@ Estimated speech 4.6 s of 6 s.
 
 ## Scene 2: INTRODUCTION (6–17 s)
 
-> Ako si Zed-Dee! Tara, sukatin natin ang tunay mong tangkad! Sentimetro ang gamit natin: isandaang sentimetro sa isang metro.
+> Tara, sukatin natin ang tunay mong tangkad! Sentimetro ang gamit natin: isandaang sentimetro sa isang metro.
 
-Estimated speech 8.1 s of 11 s.
+Estimated speech 6.8 s of 11 s.
 
 ## Scene 3: EXPLORATION (17–31 s)
 
@@ -51,4 +51,4 @@ Estimated speech 5.5 s of 9 s.
 Estimated speech 5.4 s of 7 s.
 
 ---
-Narration: 637 characters. Timing assumes 5.6 syllables per second and must be rechecked with the real voice.
+Narration: 621 characters. Timing assumes 5.6 syllables per second and must be rechecked with the real voice.

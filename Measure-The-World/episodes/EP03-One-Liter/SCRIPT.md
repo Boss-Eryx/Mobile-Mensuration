@@ -21,7 +21,7 @@ Estimated speech 4.0 s of 6 s.
 
 ## Scene 2: INTRODUCTION (6–17 s)
 
-> Ako si Zed-Dee! Ang litro ay sukat ng volume: kung gaano kalaking espasyo ang sakop ng isang bagay.
+> Una, ano ang litro? Ito ay sukat ng volume: kung gaano kalaking espasyo ang sakop ng isang bagay.
 
 Estimated speech 6.2 s of 11 s.
 
@@ -50,4 +50,4 @@ Estimated speech 5.5 s of 9 s.
 Estimated speech 6.2 s of 7 s.
 
 ---
-Narration: 562 characters. Timing assumes 5.6 syllables per second and must be rechecked with the real voice.
+Narration: 560 characters. Timing assumes 5.6 syllables per second and must be rechecked with the real voice.

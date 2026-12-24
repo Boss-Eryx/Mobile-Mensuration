@@ -22,9 +22,9 @@ Estimated speech 4.0 s of 6 s.
 
 ## Scene 2: INTRODUCTION (6–17 s)
 
-> Ako si Zed-Dee! Bakit nga ba may sentimetro at may inches? Dalawang sistema iyan: metric at imperial!
+> Pero bakit nga ba may sentimetro at may inches? Dalawang sistema iyan: metric at imperial!
 
-Estimated speech 6.8 s of 11 s.
+Estimated speech 5.9 s of 11 s.
 
 ## Scene 3: EXPLORATION (17–31 s)
 
@@ -51,4 +51,4 @@ Estimated speech 5.4 s of 9 s.
 Estimated speech 5.5 s of 7 s.
 
 ---
-Narration: 606 characters. Timing assumes 5.6 syllables per second and must be rechecked with the real voice.
+Narration: 595 characters. Timing assumes 5.6 syllables per second and must be rechecked with the real voice.
