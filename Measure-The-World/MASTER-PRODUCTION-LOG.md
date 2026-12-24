@@ -28,3 +28,4 @@ FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Th
 - EP01, EP02, EP04 and EP05 rendered; with EP03, all five Batch 1 videos exist. Waiting for the owner to listen to them.
 - Shared scene code is in `tools/render/core.js`; timing is in `cues.json`. To rebuild: `full.sh EP SECONDS`, then `audio2.py`, then join with FFmpeg.
 - EP04's mass-versus-weight fact now cites NASA. EP02's 1959 agreement still rests on a secondary source.
+- 2026-12-24: Batch 2 (EP06-EP10) research, scripts, storyboards and fact checks written. Facts checked from search extracts, not full pages. Waiting for creative approval and a credit limit. Free estimate: EP06 311.5 credits for 623 characters; the batch is 3,073 characters, about 1,537 credits for one take. No credits spent.

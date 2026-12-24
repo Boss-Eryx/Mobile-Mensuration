@@ -1,7 +1,7 @@
 # EP05: Why Does One Minute Have 60 Seconds?
 
 **Angle:** Ang lihim ng numerong 60  
-**Status:** WAITING FOR APPROVAL
+**Status:** APPROVED
 
 ## FACT CHECK
 

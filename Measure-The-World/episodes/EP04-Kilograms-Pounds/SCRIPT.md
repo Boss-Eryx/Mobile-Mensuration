@@ -1,7 +1,7 @@
 # EP04: Kilograms vs. Pounds
 
 **Angle:** Gumaan ka ba talaga sa Buwan?  
-**Status:** WAITING FOR APPROVAL
+**Status:** APPROVED
 
 ## FACT CHECK
 

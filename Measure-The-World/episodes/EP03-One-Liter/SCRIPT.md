@@ -1,7 +1,7 @@
 # EP03: How Much Water Is One Liter?
 
 **Angle:** Ang litrong kasya sa maliit na kahon  
-**Status:** WAITING FOR APPROVAL
+**Status:** APPROVED
 
 ## FACT CHECK
 

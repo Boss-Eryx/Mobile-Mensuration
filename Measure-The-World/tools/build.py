@@ -1,10 +1,13 @@
 """Builds batch documents and the manifest. Approvals and later stages already in the manifest are kept.
 Run from Measure-The-World: python3 tools/build.py"""
 import csv,os,re,datetime
-from batch1 import EPS
+import batch1,batch2
+EPS={**batch1.EPS,**batch2.EPS}
 T=datetime.date.today().isoformat()
 assert 60%2==60%3==60%4==60%5==60%6==0 and 100%3 and 100%6
 assert abs(12*2.54-30.48)<1e-9 and round(5*3.785411784)==19 and round(10/.45359237)==22 and round(50*.45359237)==23
+assert 30*3<116 and 330000*.45359237//1000==149 and 150000/60==2500 and round(400*.45359237)==181 and 110*.3048>28
+assert (10210-4207)/10210>.5 and 10935-8849==2086 and abs(2*10935/1500-14.58)<1e-9 and 1500*14.6/2==10950 and round(1e3*1*.001)==1
 L="""Human-Height|How Tall Are You Really?
 Centimeters-Inches|Centimeters vs. Inches
 One-Liter|How Much Water Is One Liter?
@@ -60,11 +63,11 @@ for n,l in enumerate(L,1):
             print(f"{k} S{i} {t:5.1f}/{z-a}s {'OK' if ok else 'OVER'}")
             body+=f"\n## Scene {i}: {nm} ({a}–{z} s)\n\n> {s[0]}\n\nEstimated speech {t:.1f} s of {z-a} s.\n"
             sb+=f"\n## Scene {i}: {nm} ({a}–{z} s)\n\n- **Setting and action:** {s[1]}\n- **On-screen text:** {s[2]}\n- **Sound:** {s[3]}\n- **Narration:** {s[0]}\n"
-        put(b+"/SCRIPT.md",f"# {k}: {title}\n\n**Angle:** {e['topic']}  \n**Status:** WAITING FOR APPROVAL\n\n## FACT CHECK\n\n{tab}\n**Watch out:** {e['myth']}\n{body}\n---\nNarration: {ch} characters. Timing assumes {RATE} syllables per second and must be rechecked with the real voice.")
+        put(b+"/SCRIPT.md",f"# {k}: {title}\n\n**Angle:** {e['topic']}  \n**Status:** {r['Approval Status'] if k in old and r['Approval Status']!='NOT STARTED' else 'WAITING FOR APPROVAL'}\n\n## FACT CHECK\n\n{tab}\n**Watch out:** {e['myth']}\n{body}\n---\nNarration: {ch} characters. Timing assumes {RATE} syllables per second and must be rechecked with the real voice.")
         put(b+"/storyboard.md",f"# {k} storyboard: {title}\n\n9:16, 1440 x 2560, 30 fps, 1,800 frames. No host, avatar or characters: objects, labels and narration only. Keep text in the central safe area. End card: ANONG SUKAT / EXPLORE. DISCOVER. BE AMAZED!\n{sb}")
         put(b+"/FACT-CHECK.md",f"# {k} fact check\n\nChecked {T} through web search extracts of the pages below. The full pages were not opened, so a person should click through before publishing.\n\n{tab}\n**Misconception to avoid:** {e['myth']}")
-        if k not in old:
-            r.update({"Research Status":"COMPLETED","Fact Check Status":"IN PROGRESS" if need else "COMPLETED","Script Status":"COMPLETED","Storyboard Status":"COMPLETED","Approval Status":"WAITING FOR APPROVAL","Errors":"Blocked: ElevenLabs not connected"})
+        if r['Script Status']=='NOT STARTED':
+            r.update({"Research Status":"COMPLETED","Fact Check Status":"IN PROGRESS" if need else "COMPLETED","Script Status":"COMPLETED","Storyboard Status":"COMPLETED","Approval Status":"WAITING FOR APPROVAL","Last Updated":T})
             put(b+"/production-log.md",f"# {k} production log\n\n- {T}: Research, script and storyboard written. Waiting for approval.")
         r["Errors"]=r["Errors"].replace("Zed-Dee design file missing; ","")
         r["Voice Cost Estimate"]=r["Voice Cost Estimate"] or f"{ch} characters"

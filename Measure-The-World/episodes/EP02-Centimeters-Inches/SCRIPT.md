@@ -1,7 +1,7 @@
 # EP02: Centimeters vs. Inches
 
 **Angle:** Ang mamahaling pagkakamali sa unit  
-**Status:** WAITING FOR APPROVAL
+**Status:** APPROVED
 
 ## FACT CHECK
 

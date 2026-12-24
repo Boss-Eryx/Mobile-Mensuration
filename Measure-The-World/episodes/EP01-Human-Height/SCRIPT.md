@@ -1,7 +1,7 @@
 # EP01: How Tall Are You Really?
 
 **Angle:** Mas matangkad ka sa umaga  
-**Status:** WAITING FOR APPROVAL
+**Status:** APPROVED
 
 ## FACT CHECK
 
