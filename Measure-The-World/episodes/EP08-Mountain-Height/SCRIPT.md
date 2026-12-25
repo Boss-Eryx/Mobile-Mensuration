@@ -1,7 +1,7 @@
 # EP08: How Do We Measure Mountains?
 
 **Angle:** Everest nga ba ang pinakamataas?  
-**Status:** WAITING FOR APPROVAL
+**Status:** APPROVED
 
 ## FACT CHECK
 

@@ -1,6 +1,6 @@
 # EP04 fact check
 
-Checked 2026-12-24 through web search extracts of the pages below. The full pages were not opened, so a person should click through before publishing.
+Checked 2026-12-25 through web search extracts of the pages below. The full pages were not opened, so a person should click through before publishing.
 
 | Claim | Status | Source |
 |---|---|---|

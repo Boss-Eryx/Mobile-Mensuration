@@ -18,3 +18,10 @@ Batch 1 narration: 2,936 characters for one take. Allowing for samples and retak
 | 2026-12-24 | EP02 | one take | 302 quoted | Owner, up to 2,000 for EP01, EP02, EP04, EP05 |
 | 2026-12-24 | EP04 | one take | 301 quoted | Owner, up to 2,000 for EP01, EP02, EP04, EP05 |
 | 2026-12-24 | EP05 | one take | 289 quoted | Owner, up to 2,000 for EP01, EP02, EP04, EP05 |
+| 2026-12-24 | EP06 | one take | 312 quoted | Owner, up to 2,000 for EP06 to EP10 |
+| 2026-12-24 | EP07 | one take | 280 quoted | Owner, up to 2,000 for EP06 to EP10 |
+| 2026-12-24 | EP08 | one take | 320 quoted | Owner, up to 2,000 for EP06 to EP10 |
+| 2026-12-24 | EP09 | one take | 304 quoted | Owner, up to 2,000 for EP06 to EP10 |
+| 2026-12-24 | EP10 | one take | 320 quoted | Owner, up to 2,000 for EP06 to EP10 |
+
+Batch 2 moved the balance by 1,536 credits (7,600 of 31,790 used).

@@ -1,7 +1,7 @@
 # EP07: How Big Is the World's Largest Animal?
 
 **Angle:** Mas mahaba pa sa basketball court  
-**Status:** WAITING FOR APPROVAL
+**Status:** APPROVED
 
 ## FACT CHECK
 
