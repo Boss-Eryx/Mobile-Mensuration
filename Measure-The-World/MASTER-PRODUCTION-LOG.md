@@ -29,3 +29,9 @@ FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Th
 - Shared scene code is in `tools/render/core.js`; timing is in `cues.json`. To rebuild: `full.sh EP SECONDS`, then `audio2.py`, then join with FFmpeg.
 - EP04's mass-versus-weight fact now cites NASA. EP02's 1959 agreement still rests on a secondary source.
 - 2026-12-24: Batch 2 (EP06-EP10) research, scripts, storyboards and fact checks written. Facts checked from search extracts, not full pages. Waiting for creative approval and a credit limit. Free estimate: EP06 311.5 credits for 623 characters; the batch is 3,073 characters, about 1,537 credits for one take. No credits spent.
+
+### Batch 2 rendered
+- EP06 to EP10 rendered at 1440 x 2560, 30 fps. Format, black frames, loudness and sampled frames checked. Waiting for the owner to listen.
+- Narration used 1,536 credits; 24,190 of 31,790 left.
+- Timing comes from `tools/render/timing2.py`; captions and packages from `tools/publish2.py`.
+- Weaker sources: Challenger Deep depth, Mount Apo height and PAGASA warning levels rest on secondary pages.
