@@ -1,0 +1,436 @@
+﻿ANONG SUKAT: SCRIPTS FOR APPROVAL, EPISODES 11 TO 20
+
+==================================================
+EPISODE 11: Celsius vs. Fahrenheit
+==================================================
+
+HOOK
+Narration: Thirty-two degrees. Mainit ba o nagyeyelo? Depende!
+Visual: A big 32° stands between a blazing sun and an ice block.
+Text on screen: 32°: MAINIT O MALAMIG?
+
+INTRODUCTION
+Narration: Sa Celsius, mainit na araw iyan sa Pilipinas. Sa Fahrenheit, diyan nagyeyelo ang tubig!
+Visual: Two thermometers side by side. The Celsius one glows over a beach; the Fahrenheit one frosts over an ice cube.
+Text on screen: 32°C ≠ 32°F
+
+EXPLORATION
+Narration: Zero Celsius, yelo. Isandaan, kumukulo. Sa Fahrenheit: thirty-two at two hundred twelve. Para mag-convert: Celsius times one point eight, plus thirty-two!
+Visual: The same glass freezes, then boils, between both scales. The formula builds piece by piece.
+Text on screen: °F = (°C × 1.8) + 32
+
+DISCOVERY
+Narration: May isang temperaturang pareho sila: negative forty! Negative forty Celsius ay negative forty Fahrenheit din. Doon lang sila nagtatagpo!
+Visual: Both columns drop past zero and meet at one line.
+Text on screen: −40°C = −40°F
+
+REAL WORLD
+Narration: Kaya laging tingnan ang unit! Ang one hundred Fahrenheit, halos lagnat. Ang one hundred Celsius, kumukulong tubig!
+Visual: A clinical thermometer beside a boiling kettle, both reading 100.
+Text on screen: 100°F ≈ 37.8°C
+
+ENDING
+Narration: Ilang degrees sa inyo ngayon? I-comment! Explore. Discover. Be amazed!
+Visual: A thermometer with a question mark. End card.
+Text on screen: Ilang °C?
+
+SOURCES
+- F = C x 1.8 + 32, exact: NIST, SI Units - Temperature https://www.nist.gov/pml/weights-and-measures/si-units-temperature [VERIFIED]
+- Water freezes at 0 C / 32 F and boils at 100 C / 212 F: Lumen Learning, Temperature Scales https://courses.lumenlearning.com/esc-mathforliberalartscorequisite/chapter/temperature-scales/ [VERIFIED (at sea level pressure)]
+- The scales meet only at -40: Wikipedia, Fahrenheit (secondary) https://wikipedia.com/wiki/DegF [VERIFIED (also recomputed)]
+- 100 F = 37.8 C: Arithmetic, recomputed by tools/build.py [VERIFIED]
+- Fever is usually 100.4 F (38 C) or higher, so 100 F is just under it: Cleveland Clinic, Fever https://my.clevelandclinic.org/health/articles/10880-fever [VERIFIED]
+- Average normal body temperature is about 37 C, with a range: MedlinePlus, Body temperature norms https://medlineplus.gov/ency/article/001982.htm [VERIFIED]
+Watch out: 100 F is slightly below the usual fever line, so the script says 'halos lagnat'. This is not medical advice.
+
+
+==================================================
+EPISODE 12: How Fast Is 100 Kilometers per Hour?
+==================================================
+
+HOOK
+Narration: Isang segundo lang! Gaano kalayo ang takbo ng kotseng one hundred kilometers per hour?
+Visual: A toy-like car waits at a line. A one-second timer flashes.
+Text on screen: 1 SEGUNDO = ? METRO
+
+INTRODUCTION
+Narration: Mga dalawampu't walong metro! Halos isang buong basketball court, bawat segundo!
+Visual: The car crosses a full court as the timer counts one second.
+Text on screen: 100 km/h ≈ 28 m/s
+
+EXPLORATION
+Narration: Ang speed ay layo na hinati sa oras. Si Usain Bolt? Halos forty-five kilometers per hour sa pinakamabilis niya. Wala pang kalahati!
+Visual: The formula appears. Two lanes: a plain runner marker and the car. The car pulls far ahead.
+Text on screen: SPEED = LAYO ÷ ORAS
+
+DISCOVERY
+Narration: Biglang preno! Bago ka pa makatapak, mga apatnapu't dalawang metro na ang natakbo. Bago huminto: halos isandaang metro!
+Visual: Road seen from the side. A yellow bar grows to 42 m, then a red bar to 98 m.
+Text on screen: 42 m + 56 m = 98 m
+
+REAL WORLD
+Narration: Kaya one hundred ang limit ng kotse sa expressway. Dumistansya, lalo na kung basa ang daan!
+Visual: Expressway with a 100 sign. The gap between two cars widens; rain starts.
+Text on screen: LIMIT: 100 km/h
+
+ENDING
+Narration: Anong pinakamabilis na nasakyan mo? I-comment! Explore. Discover. Be amazed!
+Visual: Jeepney, bus and plane shapes with question marks. End card.
+Text on screen: Ilang km/h?
+
+SOURCES
+- 100 km/h = 27.8 m/s; a FIBA court is 28 m: FIBA Venue Guide (28 m court = 32 m total less 2 m at each end) https://venueguide.fiba.basketball/vanue-design [VERIFIED (recomputed)]
+- Usain Bolt averaged 44.72 km/h between 60 and 80 m in Berlin, 2009: Wikipedia, Footspeed (secondary) https://www.wikipedia.org/wiki/Footspeed [VERIFIED (secondary; peak estimates differ slightly)]
+- At 100 km/h on a dry road: about 42 m reaction + 56 m braking = 98 m: Driving Tests NZ, quoting Queensland Government (secondary) https://www.drivingtests.co.nz/resources/?p=952 [VERIFIED (secondary; figures differ between agencies)]
+- A wet road needs more distance (about 122 m): Driving Tests NZ, quoting Queensland Government (secondary) https://www.drivingtests.co.nz/resources/?p=952 [VERIFIED (secondary)]
+- The limit for cars on NLEX and SLEX is 100 km/h: Toll Regulatory Board, Speed limit FAQ https://trb.gov.ph/index.php/faqs/speed-limit [VERIFIED (some expressways are lower, such as NAIAX at 60)]
+Watch out: Stopping distance changes with the driver, car and road, so the script says 'mga' and 'halos'.
+
+
+==================================================
+EPISODE 13: How Loud Is a Sound?
+==================================================
+
+HOOK
+Narration: Doble ba ng thirty decibels ang sixty? Hindi! Isang libong beses!
+Visual: Two speakers, 30 and 60. The second one's bar bursts out of the frame.
+Text on screen: 60 dB = 2 × 30 dB?
+
+INTRODUCTION
+Narration: Ang tunog ay panginginig ng hangin. Decibel ang sukat ng lakas nito. Bulong: mga thirty. Usapan: mga sixty.
+Visual: A speaker cone pushes rings of air dots. A meter needle moves from 30 to 60.
+Text on screen: BULONG 30 · USAPAN 60
+
+EXPLORATION
+Narration: Bawat dagdag na ten decibels, sampung beses ang intensity! Sampu, isandaan, isang libo! Pero sa tainga mo, parang dumodoble lang.
+Visual: Blocks multiply by ten three times. A small ear icon shows only a step up.
+Text on screen: +10 dB = ×10
+
+DISCOVERY
+Narration: Kailan delikado? Sa eighty-five decibels, hanggang walong oras lang. Sa one hundred, mga labinlimang minuto na lang!
+Visual: A clock ring shrinks from 8 hours to 15 minutes as the meter climbs into red.
+Text on screen: 85 dB: 8 ORAS · 100 dB: 15 MIN
+
+REAL WORLD
+Narration: Kaya hinaan ang earphones at videoke! Ang nasirang pandinig, hindi na bumabalik.
+Visual: Volume knob turns down; the red meter returns to green.
+Text on screen: HINAAN ANG VOLUME
+
+ENDING
+Narration: Anong pinakamaingay sa lugar ninyo? I-comment! Explore. Discover. Be amazed!
+Visual: Tricycle, videoke and rooster shapes with a meter. End card.
+Text on screen: Ilang dB?
+
+SOURCES
+- A whisper is about 30 dBA and conversation about 60 to 70 dBA: NIDCD, How Loud Is Too Loud? https://www.nidcd.nih.gov/health/how-loud-too-loud [VERIFIED]
+- Each 10 dB is 10 times the intensity but sounds about twice as loud: NIDCD Noisy Planet, Alexander Graham Bell's Contributions https://www.noisyplanet.nidcd.nih.gov/have-you-heard/alexander-graham-bell-contributions-science-of-hearing [VERIFIED]
+- 30 dB more is 1,000 times the intensity: ASHA, Noise and apps https://www.asha.org/siteassets/ais/ais-noise-and-apps.pdf [VERIFIED]
+- NIOSH limit is 85 dBA over 8 hours, halved for each 3 dBA: NIOSH, Understand Noise Exposure https://www.cdc.gov/niosh/noise/prevent/understand.html [VERIFIED (workplace limit)]
+- 85 + 15 dB: 8 hours halved 5 times = 15 minutes at 100 dBA: Arithmetic, recomputed by tools/build.py [VERIFIED (NIDCD says about 14 minutes)]
+- Noise-induced hearing loss can be permanent: NIDCD Noisy Planet, What Is Noise-Induced Hearing Loss? https://www.noisyplanet.nidcd.nih.gov/parents/what-is-noise-induced-hearing-loss [VERIFIED]
+Watch out: 1,000 times is intensity, not loudness to the ear. Scene 3 says so.
+
+
+==================================================
+EPISODE 14: How Fast Does Light Travel?
+==================================================
+
+HOOK
+Narration: Sa isang segundo, kaya nitong umikot sa mundo nang mahigit pitong beses! Ano ito?
+Visual: A glowing dot races round the globe; a counter reaches 7.
+Text on screen: 7 IKOT SA 1 SEGUNDO?
+
+INTRODUCTION
+Narration: Liwanag! Halos three hundred thousand kilometers bawat segundo!
+Visual: The dot becomes a beam. The number rolls up beside it.
+Text on screen: ≈ 300,000 km/s
+
+EXPLORATION
+Narration: At eksakto ang bilang na iyan! Bakit? Dahil ang metro mismo, nakabatay na sa liwanag: ang layong natatakbo nito sa napakaliit na bahagi ng isang segundo.
+Visual: A metre bar appears. Light crosses it once while a second splits into tiny slices.
+Text on screen: 299,792,458 m/s
+
+DISCOVERY
+Narration: Kahit ganoon kabilis, mahigit walong minuto bago umabot sa atin ang sikat ng Araw! Ang nakikita mong liwanag, umalis pa kanina.
+Visual: Light leaves the Sun; a clock counts to 8:20 as it reaches Earth. Labelled not to scale.
+Text on screen: 8 MIN 20 SEG
+
+REAL WORLD
+Narration: Gamit mo rin ito! Sa GPS, oras ng signal ang sinusukat, para malaman kung nasaan ka.
+Visual: Four satellites send rings to a phone; a map pin drops.
+Text on screen: ORAS × BILIS = LAYO
+
+ENDING
+Narration: Kung kasimbilis ka ng liwanag, saan ka pupunta? I-comment! Explore. Discover. Be amazed!
+Visual: A beam splits toward the Moon, a beach and a star. End card.
+Text on screen: Saan ka pupunta?
+
+SOURCES
+- Light travels at exactly 299,792,458 m/s in vacuum, and the metre is defined from it: BIPM, SI base unit: metre https://bipm.org/en/si-base-units/metre [VERIFIED]
+- 299,792 km/s / 40,075 km = 7.5 trips round the equator: Arithmetic, recomputed by tools/build.py [VERIFIED (illustration; light does not curve around Earth)]
+- Earth's equatorial radius is 6,378.137 km: NASA NSSDC, Earth Fact Sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html [VERIFIED]
+- Sunlight takes about 8 minutes 20 seconds to reach Earth: NASA Science, What is a light-year? https://science.nasa.gov/exoplanets/what-is-a-light-year/ [VERIFIED (average)]
+- GPS receivers turn signal travel time into distance using the speed of light: GPS.gov, Trilateration https://www.gps.gov/trilateration [VERIFIED]
+- Four satellites are needed for a position: NIST, How Do You Measure Your Location Using GPS? https://www.nist.gov/how-do-you-measure-it/how-do-you-measure-your-location-using-gps [VERIFIED]
+Watch out: The round-the-world image only shows scale. Do not show anyone looking straight at the Sun.
+
+
+==================================================
+EPISODE 15: What Is the Smallest Thing We Can Measure?
+==================================================
+
+HOOK
+Narration: Mas maliit pa sa atom, kaya nating sukatin! Paano?
+Visual: A ruler zooms in and in until its lines vanish.
+Text on screen: GAANO KALIIT?
+
+INTRODUCTION
+Narration: Hatiin ang isang milimetro sa isang libo: isang micrometer! Ganyan ang sukat ng bacteria.
+Visual: One millimetre splits into slices. A rod-shaped bacterium fits beside one slice.
+Text on screen: 1 mm = 1,000 µm
+
+EXPLORATION
+Narration: Hatiin ulit sa isang libo: isang nanometer! Ang hibla ng buhok, mga eighty thousand hanggang one hundred thousand nanometers ang kapal!
+Visual: Zoom again. A hair stands like a giant trunk beside a tiny nanometre mark.
+Text on screen: 1 µm = 1,000 nm
+
+DISCOVERY
+Narration: Mas maliit pa! Ang LIGO, dinisenyong makadama ng galaw na one ten-thousandth ng lapad ng proton! Laser ang gamit.
+Visual: Two long laser arms meet. A proton sphere is cut to a sliver.
+Text on screen: 1/10,000 NG PROTON
+
+REAL WORLD
+Narration: Bakit mahalaga? Ang mga chip ng cellphone mo, may mga bahaging nanometers lang ang laki!
+Visual: A phone opens; the chip zooms into tiny blocks.
+Text on screen: NANOMETERS SA CHIP
+
+ENDING
+Narration: Ano ang pinakamaliit na nakita mo? I-comment! Explore. Discover. Be amazed!
+Visual: Ant, sand and dust shapes under a lens. End card.
+Text on screen: Gaano kaliit?
+
+SOURCES
+- E. coli is about 1 to 2 micrometres long: NCBI Bookshelf, Size Limits of Very Small Microorganisms https://www.ncbi.nlm.nih.gov/books/NBK224751/ [VERIFIED (bacteria vary widely)]
+- A human hair is about 80,000 to 100,000 nanometres wide: Congressional Research Service, Nanotechnology: A Policy Primer https://sgp.fas.org/crs/misc/RL34511.pdf [VERIFIED]
+- A gold atom is about a third of a nanometre across: National Nanotechnology Initiative, Just How Small Is Nano? https://www.nano.gov/about-nanotechnology/just-how-small-is-nano/ [VERIFIED]
+- At its most sensitive, LIGO is designed to detect a change of 1/10,000 the width of a proton: LIGO Caltech, Facts https://ligo.caltech.edu/page/facts [VERIFIED (design figure; the first detection was about 1/1,000)]
+- Transistor gates in commercial chips are about 20 nanometres long: US Department of Energy, Smallest Transistor Ever https://www.energy.gov/science/bes/articles/smallest-transistor-ever [VERIFIED (older page; sizes keep shrinking)]
+Watch out: LIGO measures a change in distance, not the size of an object, and no single 'smallest thing' record is claimed.
+
+
+==================================================
+EPISODE 16: How Far Away Is the Moon?
+==================================================
+
+HOOK
+Narration: Ilang Earth ang kasya sa pagitan natin at ng Buwan? Tatlo? Sampu?
+Visual: Earth and Moon with an empty gap. Question marks hop across.
+Text on screen: ILANG EARTH?
+
+INTRODUCTION
+Narration: Mga tatlumpu! Karaniwang three hundred eighty-four thousand kilometers ang layo ng Buwan.
+Visual: Thirty small Earths line up to the Moon, at true scale.
+Text on screen: ≈ 384,400 km = 30 EARTH
+
+EXPLORATION
+Narration: Paano nasukat? Nag-iwan ng mga reflector doon ang Apollo astronauts! Tinatamaan ng laser, at bumabalik ang liwanag. Mga dalawa't kalahating segundo, balikan!
+Visual: A laser leaves Earth, hits a reflector panel and returns. A timer stops at 2.5 s.
+Text on screen: BALIKAN ≈ 2.5 SEGUNDO
+
+DISCOVERY
+Narration: At may natuklasan tayo: lumalayo ang Buwan! Mga three point eight centimeters bawat taon. Napakabagal, pero nasusukat!
+Visual: The Moon edges outward beside a ruler marked 3.8 cm. Labelled not to scale.
+Text on screen: LUMALAYO: ≈ 3.8 cm/TAON
+
+REAL WORLD
+Narration: Kung may daan papunta roon, sa one hundred kilometers per hour, mga isandaan at animnapung araw ang biyahe!
+Visual: A tiny car drives a ribbon road to the Moon; calendar pages fly.
+Text on screen: ≈ 160 ARAW
+
+ENDING
+Narration: Sino ang isasama mo sa Buwan? I-comment! Explore. Discover. Be amazed!
+Visual: Two empty seats in a small rocket. End card.
+Text on screen: Sino?
+
+SOURCES
+- The Moon averages 384,400 km away, about 30 Earths: NASA Space Place, How Far Away Is the Moon? https://spaceplace.nasa.gov/moon-distance/en/ [VERIFIED (28 to 32 Earths over its orbit)]
+- Apollo astronauts left retroreflectors used for laser ranging: NASA JPL, Apollo 11 Experiment Continues to Return Valuable Data https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/ [VERIFIED]
+- Round trip is about 2.5 seconds: NASA, Laser Beams Reflected Between Earth and Moon Boost Science https://www.nasa.gov/missions/lro/laser-beams-reflected-between-earth-and-moon-boost-science/ [VERIFIED (recomputed: 2.56 s)]
+- The Moon recedes about 3.8 cm a year: NASA JPL, Apollo 11 Experiment Continues to Return Valuable Data https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/ [VERIFIED (one JPL page says 3.7)]
+- 384,400 km / 100 km/h = 160 days non-stop: Arithmetic, recomputed by tools/build.py [VERIFIED (imaginary road)]
+Watch out: Distance is centre to centre and changes through the month, so the script says 'karaniwang' and 'mga'.
+
+
+==================================================
+EPISODE 17: How Far Is Earth from the Sun?
+==================================================
+
+HOOK
+Narration: Pinakamalapit tayo sa Araw tuwing Enero! E bakit mas malamig?
+Visual: Calendar on January. Earth slides near the Sun while a scarf shape shivers.
+Text on screen: ENERO: PINAKAMALAPIT?
+
+INTRODUCTION
+Narration: Karaniwan, mga one hundred fifty million kilometers ang layo natin sa Araw. Ang tawag diyan: one astronomical unit!
+Visual: A line joins Sun and Earth. A label AU snaps on.
+Text on screen: 1 AU ≈ 150 MILYON km
+
+EXPLORATION
+Narration: Pero hindi perpektong bilog ang ikot ng Earth. Sa Enero, mga one hundred forty-seven million kilometers. Sa Hulyo, mga one hundred fifty-two million!
+Visual: The orbit draws itself from above. Two distance bars compare January and July.
+Text on screen: 147 vs. 152 MILYON km
+
+DISCOVERY
+Narration: Hindi layo ang dahilan ng seasons, kundi ang tagilid na axis ng Earth! Sa Enero, nakahilig palayo sa Araw ang hilaga, kaya mas malamig.
+Visual: Earth tilts 23.4°. The north leans away and turns bluish.
+Text on screen: TILT ≈ 23.4°
+
+REAL WORLD
+Narration: Gamit ang AU, madali ang layo ng iba: Mars, one point five. Jupiter, five point two. Neptune, mga tatlumpu!
+Visual: Planets stand on a ruler marked in AU.
+Text on screen: MARS 1.5 · JUPITER 5.2 · NEPTUNE 30
+
+ENDING
+Narration: Malapit ba sa Araw ang birthday mo? I-comment ang buwan! Explore. Discover. Be amazed!
+Visual: Orbit with twelve month dots. End card.
+Text on screen: Anong buwan?
+
+SOURCES
+- 1 au = 149,597,870.7 km exactly, about the average Earth-Sun distance: NASA JPL, Glossary: astronomical unit https://ssd.jpl.nasa.gov/glossary/au.html [VERIFIED]
+- Perihelion 147.1 million km, aphelion 152.1 million km: NASA NSSDC, Earth Fact Sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html [VERIFIED]
+- Earth is closest to the Sun in early January: NASA StarChild, When is Earth closest to the Sun? https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question53.html [VERIFIED]
+- Seasons come from the tilt, not distance: NOAA NESDIS, Why does Earth have Seasons? https://www.nesdis.noaa.gov/about/k-12-education/understanding-our-planet/why-does-earth-have-seasons [VERIFIED]
+- Axial tilt is 23.44 degrees: NASA NSSDC, Earth Fact Sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html [VERIFIED]
+- Mars is about 1.5 AU, Jupiter 5.2 AU and Neptune 30 AU from the Sun: NASA Science, Planet Sizes and Locations https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/ [VERIFIED (averages)]
+Watch out: January is cooler in the northern half only; the southern half has summer. The scene shows both halves.
+
+
+==================================================
+EPISODE 18: Which Planet Is the Biggest?
+==================================================
+
+HOOK
+Narration: Kung holen ang Earth, gaano kalaki ang pinakamalaking planeta?
+Visual: A blue marble rolls to a stop beside a covered object.
+Text on screen: KUNG HOLEN ANG EARTH...
+
+INTRODUCTION
+Narration: Parang basketball! Iyan ang Jupiter. Labing-isang Earth ang kasya sa lapad nito!
+Visual: The cover lifts: Jupiter at ball size. Eleven marbles line up across it.
+Text on screen: JUPITER = 11 EARTH ANG LAPAD
+
+EXPLORATION
+Narration: Ihanay natin, mula pinakamaliit: Mercury, Mars, Venus, Earth, Neptune, Uranus, Saturn, at Jupiter!
+Visual: The planets roll in one by one, at true relative size.
+Text on screen: MULA MALIIT HANGGANG MALAKI
+
+DISCOVERY
+Narration: Kung hungkag ang Jupiter, mga isang libong Earth ang kasya! At mahigit doble ang mass nito sa lahat ng ibang planeta, pinagsama!
+Visual: Marbles pour into a clear Jupiter. Then a balance tips against the other seven.
+Text on screen: ≈ 1,000 EARTH SA LOOB
+
+REAL WORLD
+Narration: Pero hindi planeta ang pinakamalaki sa solar system. Ang Araw! Mga one hundred nine na Earth ang lapad!
+Visual: The camera pulls back; the Sun's edge fills the screen behind Jupiter.
+Text on screen: ARAW = 109 EARTH ANG LAPAD
+
+ENDING
+Narration: Anong paborito mong planeta? I-comment! Explore. Discover. Be amazed!
+Visual: Eight planets with a question mark. End card.
+Text on screen: Alin sa walo?
+
+SOURCES
+- Jupiter's equatorial diameter is 142,984 km, 11 times Earth's: ESA, Facts about Jupiter https://www.esa.int/Science_Exploration/Space_Science/Juice/Facts_about_Jupiter [VERIFIED]
+- About 1,000 Earths would fit in a hollow Jupiter: NASA Science, Jupiter Facts https://science.nasa.gov/jupiter/jupiter-facts/ [VERIFIED (older NASA pages say more than 1,300)]
+- Jupiter has more than twice the mass of the other planets combined: NASA Science, Jupiter Facts https://science.nasa.gov/jupiter/jupiter-facts/ [VERIFIED]
+- Size order: Mercury, Mars, Venus, Earth, Neptune, Uranus, Saturn, Jupiter: NASA Science, Planet Sizes and Locations https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/ [VERIFIED (by diameter)]
+- The Sun is about 109 Earths across: ESA, Space Weather (Sun diameter = 109 Earths) https://sci.esa.int/web/cluster/-/33273-space-weather?fbodylongid=1176 [VERIFIED]
+- A 24 cm ball / 11.2 = a 2.1 cm marble: Arithmetic, recomputed by tools/build.py [VERIFIED (a large marble; illustration)]
+Watch out: Eleven is the width; a thousand is the volume. The labels must say which one.
+
+
+==================================================
+EPISODE 19: How Big Is the Milky Way?
+==================================================
+
+HOOK
+Narration: Kahit kasimbilis ka ng liwanag, isandaang libong taon bago mo ito matawid!
+Visual: A beam enters a dark disc and crawls. A year counter spins.
+Text on screen: 100,000 TAON?
+
+INTRODUCTION
+Narration: Ito ang Milky Way, ang galaxy natin! Mga one hundred thousand light-years ang lapad!
+Visual: The disc lights up into a spiral; a ruler spans it.
+Text on screen: ≈ 100,000 LIGHT-YEARS
+
+EXPLORATION
+Narration: Layo ang light-year, hindi oras! Ito ang layong natatakbo ng liwanag sa isang taon: mga nine point five trillion kilometers!
+Visual: A beam runs along a road of twelve month markers, then turns into one ruler.
+Text on screen: 1 LIGHT-YEAR ≈ 9.5 TRILYON km
+
+DISCOVERY
+Narration: Ilan ang bituin? Tinatayang isandaang bilyon, o higit pa! Kung isa bawat segundo ang bilang mo, mahigit tatlong libong taon!
+Visual: Star dots pour in while a counter ticks one by one.
+Text on screen: ≥ 100 BILYONG BITUIN
+
+REAL WORLD
+Narration: Nasaan tayo? Wala sa gitna! Mga twenty-six thousand light-years mula sa sentro.
+Visual: A pin drops on a spiral arm; a line runs to the glowing centre.
+Text on screen: NANDITO TAYO
+
+ENDING
+Narration: Nakita mo na ba ang Milky Way sa langit? Saan? I-comment! Explore. Discover. Be amazed!
+Visual: Night sky with a pale band over hills. End card.
+Text on screen: Saan mo nakita?
+
+SOURCES
+- The Milky Way is about 100,000 light-years across: NASA Imagine the Universe, The Milky Way https://imagine.gsfc.nasa.gov/features/cosmic/milkyway_info.html [VERIFIED (estimates vary)]
+- It holds about 100 billion stars; other estimates go higher: NASA Imagine the Universe, Milky Way Galaxy https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html [VERIFIED (estimate)]
+- A light-year is about 9.46 trillion km and measures distance: NASA Science, What is a light-year? https://science.nasa.gov/exoplanets/what-is-a-light-year/ [VERIFIED]
+- The Sun is about 8 kpc, or 26,000 light-years, from the centre: NASA Imagine the Universe, The Milky Way https://imagine.gsfc.nasa.gov/features/cosmic/milkyway_info.html [VERIFIED (estimates run from 25,000 to 28,000)]
+- 100 billion seconds = about 3,170 years: Arithmetic, recomputed by tools/build.py [VERIFIED]
+Watch out: No photo shows our galaxy from outside, so the spiral is labelled as an illustration.
+
+
+==================================================
+EPISODE 20: How Do Scientists Measure Distances in Space?
+==================================================
+
+HOOK
+Narration: Walang ruler na aabot sa bituin. Paano natin nasusukat ang layo?
+Visual: A ruler stretches toward a star, runs out and droops.
+Text on screen: PAANO SUSUKATIN?
+
+INTRODUCTION
+Narration: Itaas ang hinlalaki. Ipikit ang isang mata, tapos ang kabila. Parang gumalaw! Parallax ang tawag diyan.
+Visual: A simple thumb shape in front of a wall of dots. It jumps left and right as the view switches.
+Text on screen: PARALLAX
+
+EXPLORATION
+Narration: Ganyan din sa bituin! Tingnan ngayon, tapos ulit makalipas ang anim na buwan, sa kabilang dulo ng ikot ng Earth. Mas maliit ang galaw, mas malayo!
+Visual: Earth on two sides of its orbit. Two sight lines cross at a near star and a triangle appears.
+Text on screen: MALIIT NA GALAW = MALAYO
+
+DISCOVERY
+Narration: Paano kung sobrang layo? May mga bituing Cepheid! Sa bilis ng pagkurap, alam ang tunay na liwanag. Kapag mas malabo ang dating, mas malayo!
+Visual: Two stars pulse at the same speed. The far one looks dimmer; a distance bar grows.
+Text on screen: CEPHEID: BITUING PUMIPINTIG
+
+REAL WORLD
+Narration: Sa malapit, radar at laser. Baitang-baitang ang paraan: ang cosmic distance ladder!
+Visual: A ladder rises: radar and laser, parallax, Cepheids.
+Text on screen: COSMIC DISTANCE LADDER
+
+ENDING
+Narration: Sinubukan mo ba ang hinlalaki? Gumalaw ba? I-comment! Explore. Discover. Be amazed!
+Visual: The thumb jumps between two dots. End card.
+Text on screen: Gumalaw ba?
+
+SOURCES
+- Parallax can be shown with a thumb and two eyes: ESA, How does Gaia study the Milky Way? https://www.esa.int/Science_Exploration/Space_Science/Gaia/How_does_Gaia_study_the_Milky_Way [VERIFIED]
+- Star parallax uses Earth's orbit and simple trigonometry; nearest stars shift under one arcsecond: ESA, Measuring stellar distances by parallax https://sci.esa.int/web/gaia/-/53278-measuring-stellar-distances-by-parallax [VERIFIED]
+- A Cepheid's pulsation rate shows its true brightness, so its apparent brightness shows distance: NASA JPL, Cosmology Standard Candle Not So Standard After All https://www.jpl.nasa.gov/news/cosmology-standard-candle-not-so-standard-after-all/ [VERIFIED]
+- Radar is the first rung of the distance ladder: University of Maryland, ASTR121 class 17: distance ladder https://www.astro.umd.edu/~miller/teaching/astr121s18/class17.pdf [VERIFIED (course slides)]
+- Lasers measure the Moon's distance: NASA JPL, Apollo 11 Experiment Continues to Return Valuable Data https://www.jpl.nasa.gov/news/apollo-11-experiment-continues-to-return-valuable-data/ [VERIFIED]
+Watch out: Real star shifts are far too small to see by eye, so the animation is labelled exaggerated.
+

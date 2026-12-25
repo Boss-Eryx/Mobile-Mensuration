@@ -1,13 +1,16 @@
 """Builds batch documents and the manifest. Approvals and later stages already in the manifest are kept.
 Run from Measure-The-World: python3 tools/build.py"""
 import csv,os,re,datetime
-import batch1,batch2
-EPS={**batch1.EPS,**batch2.EPS}
+import batch1,batch2,batch3
+EPS={**batch1.EPS,**batch2.EPS,**batch3.EPS}
 T=datetime.date.today().isoformat()
 assert 60%2==60%3==60%4==60%5==60%6==0 and 100%3 and 100%6
 assert abs(12*2.54-30.48)<1e-9 and round(5*3.785411784)==19 and round(10/.45359237)==22 and round(50*.45359237)==23
 assert 30*3<116 and 330000*.45359237//1000==149 and 150000/60==2500 and round(400*.45359237)==181 and 110*.3048>28
 assert (10210-4207)/10210>.5 and 10935-8849==2086 and abs(2*10935/1500-14.58)<1e-9 and 1500*14.6/2==10950 and round(1e3*1*.001)==1
+assert -40*1.8+32==-40 and round((100-32)/1.8,1)==37.8 and round(100/3.6)==28 and 42+56==98 and 44.72<50 and 10**3==1000 and 8*60/2**5==15
+assert 7.4<299792.458/40075<7.6 and round(2*384400/299792.458,1)==2.6 and round(384400/2400)==160 and round(384400/12742)==30 and round(142984/12756)==11 and round(24/11.2,1)==2.1
+assert 3160<1e11/31557600<3175 and round(299792.458*31557600/1e12,1)==9.5
 L="""Human-Height|How Tall Are You Really?
 Centimeters-Inches|Centimeters vs. Inches
 One-Liter|How Much Water Is One Liter?

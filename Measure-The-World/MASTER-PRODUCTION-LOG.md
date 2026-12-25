@@ -35,3 +35,9 @@ FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Th
 - Narration used 1,536 credits; 24,190 of 31,790 left.
 - Timing comes from `tools/render/timing2.py`; captions and packages from `tools/publish2.py`.
 - Weaker sources: Challenger Deep depth, Mount Apo height and PAGASA warning levels rest on secondary pages.
+
+### Batches 3 and 4 written (EP11 to EP20)
+- 2026-12-25: Research, scripts, storyboards and fact checks written. Facts checked from search extracts, not full pages. Waiting for creative approval and a credit limit.
+- Free estimates: EP17 331.5 credits, EP18 275; all ten are 6,003 characters, about 3,002 credits for one take. No credits spent.
+- Balance read 8,408 of 31,790 used (23,382 left). That is 808 more than after Batch 2; no generation for this project was run in between.
+- Weaker sources: EP12 stopping distances and Usain Bolt's speed, EP11's minus 40 point (also recomputed).
