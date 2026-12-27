@@ -1,0 +1,107 @@
+<!doctype html><meta charset=utf8><body><script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+import{T,PI,V,RED,INK,YEL,r,s,cam,M,me,bx,cy,cl,ez,bk,mix,G,lab,start}from"./core.js";
+const EP=101,K=(await(await fetch('cues.json')).json())[EP],SC=K.scenes;
+// Voice time (seconds in the recording) to video time.
+const W=x=>{const q=K.cues.filter(q=>q[0]<=x+.001).pop();return q[2]+x-q[0]};
+document.head.insertAdjacentHTML('beforeend',`<style>.l svg{display:block}#pb{left:60px;width:600px;top:72px;display:flex;gap:8px}#pb i{flex:1;height:8px;border-radius:4px;background:#17211C2e;overflow:hidden}#pb b{display:block;height:100%;background:#17211C}
+#cd{left:50px;width:620px;top:205px;background:#fff;border-radius:22px;padding:20px 30px 14px;box-shadow:0 10px 0 #17211C1f}#cd h2{font:38px/1.1 B;text-align:center;margin-bottom:8px}#cd p{display:flex;justify-content:space-between;align-items:center;gap:14px;border-top:2px solid #17211C1a;height:62px;font:29px/1.1 A}#cd p span:last-child{font-family:B;color:#D8321F;text-align:right;white-space:nowrap}
+#pl{left:0;width:720px;top:975px;text-align:center}#pl span{display:inline-block;background:#D8321F;color:#fff;font:48px/1 B;padding:20px 28px;border-radius:14px;letter-spacing:-.02em}</style>`);
+document.body.insertAdjacentHTML('beforeend',`<div id=pb class=x>${SC.map(()=>'<i><b></b></i>').join('')}</div><div id=cd class=x><h2>Kuwartong 4 × 3 m</h2>${[['Sahig','12 m²'],['Tile na 40 × 40 cm','0.16 m²'],['Eksaktong bilang','75'],['May dagdag na 10%','83'],['Kahon (6 ang laman)','14'],['Kung 60 × 60 cm','37 tiles']].map(([a,b])=>`<p><span>${a}</span><span>${b}</span></p>`).join('')}</div><div id=pl class=x><span>KUWENTAHIN NATIN!</span></div>`);
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const mark=(ok,z=62)=>`<svg width=${z} height=${z} viewBox="0 0 60 60"><circle cx=30 cy=30 r=29 fill="${ok?'#1F9D55':'#D8321F'}"/><path d="${ok?'M16 31l10 10 19-21':'M19 19l22 22M41 19L19 41'}" fill=none stroke=#fff stroke-width=8 stroke-linecap=round stroke-linejoin=round /></svg>`;
+const AR='<svg width=54 height=40 viewBox="0 0 54 40" style="margin:0 12px"><path d="M2 20h42M30 5l16 15-16 15" fill=none stroke=#17211C stroke-width=8 /></svg>',row=(...a)=>`<div style="display:flex;align-items:center;justify-content:center;gap:10px">${a.join('')}</div>`,table=s.children[2];
+const pop=(o,k)=>{o.visible=k>0;o.scale.setScalar(bk(k))};
+r.localClippingEnabled=true;
+const TA=0x5bb4e6,TB=0x7cc6ef,Y0=.05,th=.03;
+// Room: 4 m along x, 3 m along z, floor surface at Y0.
+const room=G(),walls=G(room);
+const slab=me(bx(4,.06,3),0xb9bfc2,[0,Y0-.03,0],room);
+{const wl=0xfdfbf4,H=1.7;me(bx(4.1,H,.1),wl,[-.05,H/2,-1.55],walls);me(bx(.1,H,3.1),wl,[-2.05,H/2,-.05],walls);me(bx(4.2,.07,.14),INK,[-.05,H+.03,-1.55],walls);me(bx(.14,.07,3.2),INK,[-2.05,H+.03,-.05],walls);
+me(bx(1.3,.8,.05),INK,[.7,1.05,-1.49],walls);for(const x of[.39,1.01])me(bx(.56,.68,.06),0xbfe6ff,[x,1.05,-1.485],walls);
+me(bx(.05,1.45,.8),RED,[-1.99,.77,.55],walls);me(cy(.035,.035,.08,16),YEL,[-1.94,.75,.27],walls).rotation.z=PI/2}
+// Twelve one-metre squares.
+const SQ=[];for(let j=0;j<3;j++)for(let i=0;i<4;i++)SQ.push(me(bx(.97,.012,.97),(i+j)%2?0xffd95a:0xffc21a,[-1.5+i,Y0+.008,-1+j],room));
+// Straight layout: 70 full tiles and 10 halves along the front edge.
+const TL=[],half=M(TA),halfB=M(TB);for(let j=0;j<8;j++)for(let i=0;i<10;i++){const h=j==7,m=me(bx(.385,th,h?.185:.385),h?((i+j)%2?half:halfB):(i+j)%2?TA:TB,[-1.8+.4*i,Y0+th/2+.015,h?1.4:-1.3+.4*j],room);TL.push({m,i,j,h,n:j*10+i})}
+const OFF=[];for(let i=0;i<10;i++)OFF.push(me(bx(.385,th,.185),M(RED,.55),[-1.8+.4*i,Y0+th/2+.015,1.6],room));
+// Diagonal layout, clipped at the walls.
+const CP=[new T.Plane(V(1,0,0),2),new T.Plane(V(-1,0,0),2),new T.Plane(V(0,0,1),1.5),new T.Plane(V(0,0,-1),1.5)],DG=[],dg=G(room),dm=[TA,TB].map(c=>{const m=M(c);m.clippingPlanes=CP;m.clipShadows=true;m.side=T.DoubleSide;return m});dg.rotation.y=PI/4;
+for(let a=-7;a<=7;a++)for(let b=-7;b<=7;b++){const x=(a+b)*.4*Math.SQRT1_2,z=(b-a)*.4*Math.SQRT1_2;if(Math.abs(x)<2.28&&Math.abs(z)<1.78)DG.push({m:me(bx(.385,th,.385),dm[(a+b+20)%2],[a*.4,Y0+th/2+.015,b*.4],dg),d:x+2})}
+// Broken tile.
+const BR=G(room),bi=6,bj=3;{const q=.19,C=[[[-q,-q],[.02,-q],[-.03,.03],[-q,.06]],[[.02,-q],[q,-q],[q,-.02],[-.03,.03]],[[-q,.06],[-.03,.03],[.05,q],[-q,q]],[[-.03,.03],[q,-.02],[q,q],[.05,q]]];
+BR.p=C.map(c=>{const m=me(new T.ExtrudeGeometry(new T.Shape(c.map(p=>new T.Vector2(...p))),{depth:th,bevelEnabled:false}),RED,[0,0,0],BR);m.rotation.x=PI/2;m.c=c.reduce((a,p)=>[a[0]+p[0]/4,a[1]+p[1]/4],[0,0]);return m});BR.position.set(-1.8+.4*bi,Y0+th+.02,-1.3+.4*bj)}
+// Lay-flat tape: starts at the group origin and runs along +x.
+const tape=(len,rot,p)=>{const c=document.createElement('canvas'),u=220;c.width=len*u;c.height=62;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,62);for(let i=0;i<=len*10;i++){const b=i%10==0,h=i%5==0;x.fillStyle='#17211C';x.fillRect(i*u/10-(b?3:1.5),0,b?6:3,b?34:h?26:17);if(b&&i){x.fillStyle='#D8321F';x.font='38px B';x.textAlign='right';x.fillText(i/10,i*u/10-9,55)}}
+const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const g=G(room),geo=new T.PlaneGeometry(len,.28);geo.translate(len/2,0,0);const m=new T.Mesh(geo,new T.MeshBasicMaterial({map:t}));m.rotation.x=-PI/2;g.add(m);g.position.set(...p);g.rotation.y=rot;g.grow=k=>{k=cl(k);g.visible=k>.01;m.scale.x=Math.max(.001,k);t.repeat.x=k};return g};
+const t4=tape(4,0,[-2,.03,1.72]),t3=tape(3,PI/2,[2.22,.03,1.5]),t3b=tape(3,-PI/2,[2.2,.03,-1.5]);
+// Single tile for the close-up.
+const one=me(bx(.4,.03,.4),TA,[0,0,0],room);
+// Spare tiles.
+const ST=[...Array(12)].map((_,i)=>me(bx(.4,.055,.4),i%2?0xffe07a:YEL,[1.35,0,.75],room));
+// Boxes, at x=12.
+const BX=G();BX.position.x=12;me(cy(2.6,2.6,.16),0xffffff,[0,-.09,0],BX);
+const card=0xd9a066,BW=1.5,BH=.34,cvs=(txt,w=256,h=64,bg='#fff',fg='#17211C')=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);x.fillStyle=fg;x.font=`${h*.62}px B`;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,w/2,h*.54);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return new T.MeshBasicMaterial({map:t})};
+const six=cvs('6 PIRASO');
+const kahon=(par,p,m=card)=>{const g=G(par);g.position.set(...p);me(bx(BW,BH-.02,1.1),m,[0,BH/2,0],g);me(bx(.16,BH-.01,1.11),0xf3d9a8,[-.5,BH/2,0],g);const l=new T.Mesh(new T.PlaneGeometry(.8,.2),six);l.position.set(.17,BH/2,.556);g.add(l);return g};
+const KB=[];for(let n=0;n<13;n++)KB.push(kahon(BX,[n%2?.8:-.8,Math.floor(n/2)*BH,0]));
+// Box 14 is see-through so its five tiles and the empty slot show.
+const LB=G(BX);LB.position.set(.8,6*BH,0);me(bx(BW,.02,1.1),card,[0,.01,0],LB);for(const x of[-.74,.74])me(bx(.02,.32,1.1),card,[x,.16,0],LB);me(bx(BW,.32,.02),card,[0,.16,-.54],LB);for(let i=0;i<5;i++)me(bx(1.3,.032,.9),i%2?TA:TB,[0,.04+i*.045,.05],LB);
+const PK=[...Array(6)].map((_,i)=>me(bx(1.3,.045,.95),i%2?TA:TB,[-.8,0,0],BX));
+// Batch comparison, at x=22.
+const BT=G();BT.position.x=22;me(cy(2.6,2.6,.16),0xffffff,[0,-.09,0],BT);
+const DK=0x2f86bd,mB=M(DK),b07=cvs('BATCH 07',320,72),b12=cvs('BATCH 12',320,72,'#fff','#D8321F');
+const two=[-1.02,1.02].map((x,i)=>{const g=G(BT);g.position.x=x;me(bx(1.7,.95,1.1),card,[0,.475,0],g);me(bx(.2,.96,1.11),0xf3d9a8,[0,.475,0],g);const l=new T.Mesh(new T.PlaneGeometry(1.4,.315),i?b12:b07);l.position.set(0,.45,.57);g.add(l);const t=me(bx(1.3,1.3,.08),i?mB:TB,[0,1.62,.1],g);t.rotation.x=-.12;g.l=l;g.t=t;return g});
+// Camera: [start, move seconds, target x,y,z, azimuth, elevation, distance]
+const KF=[[-9,1,0,.45,0,.52,.62,19.5],[SC[1]-.1,1.2,.05,.3,.1,.5,.72,19.5],[SC[2]-.1,1.3,.5,.12,0,.42,.72,8.2],[SC[3]-.2,1.3,0,.45,0,.52,.62,19.5],[SC[4]+W(35.87)-W(33.48)-.5,1.4,.22,0,.05,-PI/2,1.42,16],[SC[5]-.2,1.4,0,.45,0,.52,.62,19.5],[SC[6]-.35,1.0,12,1.15,0,.3,.3,16.5],[SC[7]-.35,.9,22,1.05,0,.12,.22,17],[SC[8]-.35,1.0,0,3.75,0,.5,.62,30]];
+const BGS=[[0,'#FFC91F'],[SC[1],'#BFE6FF'],[SC[3],'#FFC91F'],[SC[4],'#CDEFD3'],[SC[5],'#BFE6FF'],[SC[6],'#CDEFD3'],[SC[7],'#FFC91F'],[SC[8],'#BFE6FF']],cA=new T.Color,cB=new T.Color;
+const p3=(x,y,z)=>V(x,y,z);
+function u(t){
+ // camera, background, progress
+ let c=KF[0].slice(2);for(const k of KF.slice(1)){const e=ez((t-k[0])/k[1]);c=c.map((v,i)=>mix(v,k[i+2],e))}
+ const[tx,ty,tz,a0,el,R]=c,top=el>1.1?0:1,az=a0+.035*Math.sin(t*.45)*top+(t>SC[8]?(t-SC[8])*.05:0);cam.position.set(tx+Math.sin(az)*Math.cos(el)*R,ty+Math.sin(el)*R,tz+Math.cos(az)*Math.cos(el)*R);cam.lookAt(tx,ty,tz);cam.updateMatrixWorld();
+ cA.setStyle(BGS[0][1],T.LinearSRGBColorSpace);for(const[b,h]of BGS.slice(1))cA.lerp(cB.setStyle(h,T.LinearSRGBColorSpace),ez((t-b+.2)/.5));document.body.style.background=`rgb(${[cA.r,cA.g,cA.b].map(v=>Math.round(v*255))})`;
+ $$('#pb b').forEach((e,i)=>e.style.width=100*cl((t-SC[i])/((SC[i+1]??K.dur-1.2)-SC[i]))+'%');
+ const inRoom=t<SC[6]+.7||t>SC[8]-.4;room.visible=inRoom;room.position.y=t<1?mix(1.1,0,ez(t/.5)):0;
+ const z3=ez((t-SC[2]+.1)/.7)*(1-ez((t-SC[3]+.2)/.6)),z5=ez((t-KF[4][0])/.8)-ez((t-SC[5]+.2)/.9);slab.scale.set(mix(1,.27,z3),1,mix(1,.36,z3));slab.position.x=.5*z3;{const q=Math.max(.001,mix(3,1.2,z3)*(1-z5));table.scale.set(q,1,q);table.position.x=.5*z3}
+ walls.scale.y=Math.max(.001,1-ez((t-SC[2]+.1)/.45)*(1-ez((t-SC[3]-.5)/.5))-ez((t-KF[4][0])/.8)+ez((t-SC[5])/1)-ez((t-SC[8]+.4)/.1));walls.visible=walls.scale.y>.01;
+ BX.visible=t>SC[6]-.5&&t<SC[7]+.6;BT.visible=t>SC[7]-.5&&t<SC[8]+.6;
+ // floor: 12 trial tiles, then the full sweep, then diagonal, then straight again
+ const h0=W(3.95),s0=W(27.5),s1=W(32.2),d0=W(47.2),dEnd=SC[7],full=t>=s0-.1;let cnt=0;
+ for(const o of TL){let k;if(t<SC[2]){const q=o.i+o.j*4;k=o.i<4&&o.j<3?(t-h0-q*.07)/.25:0;if(t>SC[1]-.1)k=Math.min(k,1-(t-SC[1]+.1)/.25)}else if(t<d0){k=(t-mix(s0,s1,(o.n+1)/80))/.22;if(t>=mix(s0,s1,(o.n+1)/80))cnt+=o.h?.5:1}else if(t<dEnd)k=1-(t-d0-o.i*.03)/.25;else k=1;
+  const q=cl(k);o.m.visible=k>0&&!(o.i==bi&&o.j==bj&&t>W(40.95)&&t<SC[5]);o.m.position.y=Y0+th/2+.015+(1-q)*.9;o.m.scale.setScalar(Math.max(.001,Math.min(1,q*1.5)))}
+ for(const o of DG){const k=(t<dEnd?(t-d0-.25-o.d*.16)/.25:0);o.m.visible=k>0;o.m.scale.setScalar(Math.max(.001,cl(k)))}
+ SQ.forEach((m,i)=>{const k=(t-W(13.0)-i*.13)/.25;pop(m,t>SC[3]+W(32.2)-W(27.27)?0:k);if(i!=6&&z3>0){m.scale.multiplyScalar(Math.max(.001,1-z3));m.visible=m.visible&&z3<.99}});
+ // section 1 labels
+ const nx=p3(0,1.5,0);
+ if(t<SC[1]){const v=W(5.68);lab('4 m',p3(0,.05,1.95),(t-.7)/.3,40);lab('3 m',p3(2.35,.05,0),(t-1.0)/.3,40);if(t>W(2.24)&&t<h0)lab('?',p3(0,.6,0),(t-W(2.3))/.3,110);if(t>h0)lab(t>v?row('12',mark(0,64)):'12',p3(-.75,1.12,-1.4),(t-(t>v?v:h0+.8))/.3,68);lab('kulang pa<br>ng 71!',p3(.45,.2,.45),(t-v-.35)/.3,46)}
+ // section 2: measuring the floor
+ const fade=k=>k*(1-ez((t-SC[2]+.1)/.3));t4.grow(fade(ez((t-W(9.4))/1.1)));t3.grow(fade(ez((t-W(11.35))/.9)));
+ if(t>SC[1]&&t<SC[2]){lab('4 m',p3(0,.05,2.42),(t-W(10.15))/.3,42);lab('3 m',p3(2.72,.05,.1),(t-W(12.1))/.3,42);const n=SQ.filter((m,i)=>t>W(13.0)+i*.13).length;if(n)lab(n<12?n:'12 m²',p3(-.55,1.12,-1.4),(t-(n<12?W(13.0):W(14.5)))/.25,n<12?64:76)}
+ // section 3: one tile on one square metre
+ {const a=SC[2]+.5,l=W(24.5),e=ez((t-l)/.6);one.visible=t>a&&t<SC[3]+.1;one.scale.setScalar(bk((t-a)/.35));one.position.set(mix(.5,.2,e),mix(.62,Y0+.035,e),mix(.05,.3,e));one.rotation.set(mix(.55,0,e),mix(.42,0,e)*1,0);
+ if(t>SC[2]&&t<SC[3]){const m=t>W(21.8),z=m?W(21.8):W(18.3),q=t<l;if(q){lab(m?'0.4 m':'40 cm',p3(.62,.42,.36),(t-z)/.25,40);lab(m?'0.4 m':'40 cm',p3(.92,.66,-.02),(t-z-(m?.9:.4))/.25,40)}else lab('0.16 m²',p3(.02,.42,-.05),(t-l-.5)/.3,54);lab('1 m',p3(.55,.06,.62),(t-l-.9)/.3,38);lab('1 m',p3(1.2,.06,.08),(t-l-1.1)/.3,38);lab('1 m²',p3(.68,.06,-.12),(t-l-1.4)/.3,40)}}
+ // section 4: count
+ if(t>s0+.25&&t<SC[4]){const z=W(32.36);lab(t<z?Math.floor(cnt):'75',p3(-.55,1.12,-1.4),t<z?1:(t-z)/.3,t<z?70:104)}
+ // section 5: cutting and breaking
+ const hk=ez((t-W(38.3))/.3)*(1-ez((t-SC[5])/.4));half.color.setHex(TA).lerp(cB.setHex(YEL),hk);halfB.color.setHex(TB).lerp(cB.setHex(0xffdb66),hk);
+ t3b.grow(ez((t-W(36.1))/.9)*(t<SC[5]?1:0));
+ const cu=W(39.85);OFF.forEach((m,i)=>{const e=ez((t-cu-i*.03)/.5);m.visible=t>W(38.3)&&t<SC[5]&&e<.99;m.position.z=1.6+e*.7;m.material.opacity=.55*(1-e)});
+ {const e=ez((t-W(40.95))/.25);BR.visible=t>W(40.95)&&t<SC[5];BR.p.forEach(m=>{m.position.set(m.c[0]*.35*e,0,m.c[1]*.35*e)})}
+ if(t>SC[4]&&t<SC[5]){if(t<W(35.8))lab(mark(0,92),p3(0,.7,0),(t-W(34.4))/.3);lab('3 m',p3(2.52,.1,0),(t-W(36.6))/.3,36);if(t<cu)for(let j=0;j<7;j++)lab(j+1,p3(-1.0,.1,-1.3+.4*j),(t-W(37.7)-j*.09)/.2,32);if(t<cu)lab('½',p3(-1.4,.1,1.42),(t-W(38.4))/.25,36);if(t<W(40.8))lab('putol',p3(-.2,.1,1.45),(t-cu)/.25,38);lab('basag!',p3(-1.8+.4*bi-.42,.1,-1.3+.4*bj),(t-W(41.5))/.25,42)}
+ // section 6: spare tiles
+ {const a=W(43.4),b=W(48.7);ST.forEach((m,i)=>{const z=i<8?a+i*.16:b+(i-8)*.18,e=cl((t-z)/.25);m.visible=t>z&&t<SC[6]+.7;m.position.y=Y0+.075+i*.058+(1-e*e)*1.6;m.rotation.y=.12*Math.sin(i*2.1)});
+ if(t>SC[5]&&t<SC[6]-.4){const n=ST.slice(0,8).filter((m,i)=>t>a+i*.16).length;if(t<W(45.2)){if(n)lab('+'+n,p3(1.35,1.05,.75),1,60)}else if(t<b){lab('75 + 8',p3(1.35,1.05,.75),(t-W(45.2))/.25,42);lab('83',p3(-.55,1.12,-1.4),(t-W(45.3))/.3,104)}else{lab('75 + 12',p3(1.2,1.3,.75),(t-b)/.25,42);lab('87',p3(-.55,1.12,-1.4),(t-b-.5)/.3,104)}}}
+ // section 7: boxes
+ {const a=SC[6]+.45,q=W(51.9),b=W(52.2),e=W(55.3);PK.forEach((m,i)=>{const z=a+i*.16;m.visible=t>z&&t<q+.05;m.position.y=.04+i*.05+(1-ez((t-z)/.25))*1.3});KB.forEach((g,i)=>{const z=i?mix(b,e,i/13):q;g.visible=t>z;g.scale.setScalar(bk((t-z)/.25))});pop(LB,(t-e)/.3);
+ if(t>SC[6]+.4&&t<SC[7]-.4){const n=KB.filter((_,i)=>t>(i?mix(b,e,i/13):q)).length;if(t<b)lab('6 tiles',p3(11.2,.95,0),(t-a-.9)/.3,48);else if(t<e)lab(n,p3(12,.75+Math.ceil(n/2)*BH,0),1,76);else{const q1=W(56.1),q2=W(57.0);lab(t<q1?'14 kahon':t<q2?row('13.8',AR,'14'):row('14 kahon',mark(1,62)),p3(12,3.25,0),(t-(t<q1?e:t<q2?q1:q2))/.3,64);lab('5 lang ang laman',p3(12.85,2.7,.6),(t-e-.5)/.3,28)}}}
+ // section 8: batches
+ {const a=SC[7]+.35,x=W(61.6),f=W(62.8),k=ez((t-f)/.55);two.forEach((g,i)=>{pop(g,(t-a-i*.35)/.35);g.rotation.y=i?k*2*PI:0});two[1].l.material=k<.5?b12:b07;mB.color.setHex(k<.5?DK:TB);if(t>SC[7]&&t<SC[8]-.4){if(t<f){lab('07',p3(20.98,2.85,0),(t-W(60.2))/.3,56);lab('12',p3(23.02,2.85,0),(t-W(60.6))/.3,56);lab(mark(0,96),p3(22,1.62,.6),(t-x)/.3)}else lab(mark(1,110),p3(22,1.62,.6),(t-f-.45)/.3)}}
+ // section 9: card
+ const cd=$('#cd'),z=SC[8]+.25,lst=K.cues.at(-1)[2];cd.style.display=t>z?'':'none';cd.style.transform=`scale(${.85+.15*bk((t-z)/.3)})`;$$('#cd p').forEach((e,i)=>{const k=ez((t-z-.35-i*.32)/.25);e.style.opacity=k});$('#pl').style.display=t>=lst?'':'none';$('#pl span').style.transform=`scale(${bk((t-lst)/.3)})`;
+}
+const S=[{g:G(),tb:3,u}];
+const HD=[[0,'Ilang tiles?'],[W(3.95),'12 tiles?'],[W(5.68),'Kulang iyan!'],[SC[1],'Sukatin ang sahig'],[W(12.98),'4 × 3 metro'],[SC[2],'Sukat ng tile'],[W(20.41),'Gawing metro'],[W(24.5),'0.16 m² bawat isa'],[SC[3],'12 ÷ 0.16'],[W(32.36),'= 75 tiles'],[SC[4],'Teka muna!'],[W(37.7),'7½ ang kasya'],[W(39.85),'May puputulin'],[W(40.95),'Baka mabasag'],[SC[5],'Dagdag na 10%'],[W(45.2),'83 tiles!'],[W(47.17),'Kung diagonal'],[W(48.7),'Dagdag na 15%'],[SC[6],'6 bawat kahon'],[W(52.2),'83 ÷ 6 = 13.8'],[W(54.3),'14 kahon!'],[W(56.12),'Laging pataas'],[SC[7],'Isang bilihan lang'],[W(59.4),'Parehong batch?'],[W(61.55),'Baka iba ang kulay!'],[W(62.8),'Parehong batch'],[SC[8],'I-save mo ito!'],[K.cues.at(-1)[2],'Anong Sukat']];
+start({ep:EP,S,tag:[1e3,1e3,1e3],HD,NT:[[0,'Tile na 40 × 40 cm'],[SC[1],''],[SC[4],'Halimbawa: 40 × 40 cm'],[SC[5],''],[SC[6],'Nag-iiba ang laman depende sa brand'],[SC[7],'Tingnan ang nakasulat sa kahon'],[SC[8],'']],
+text:['Four by three meters na kuwarto.','Ilang tiles ang kailangan?','Kung 12 ang sagot mo, |kulang ka ng 71!','Sukatin muna ang sahig.','Haba, 4 na metro.','Lapad, 3.','4 times 3: |12 square meters.','Ngayon, ang tile.','40 by 40 centimeters.','Gawin munang metro: |0.4 times 0.4.','0.16 square meter lang bawat isa!','Hatiin ang sahig sa sukat ng tile.','12 divided by 0.16: |75!','Pero huwag munang bumili ng 75!','Sa lapad na 3 metro, |pito’t kalahating tile ang kasya.','May puputulin,','at may puwedeng mabasag.','Kaya magdagdag ng mga 10%: |83 tiles!','Kung diagonal ang latag, |mga 15%.','Kung 6 ang laman ng kahon: |83 divided by 6.','14 na kahon!','Laging pataas ang bilang.','Bilhin nang sabay-sabay, |at tingnan kung pareho ang batch number.','Baka magkaiba ang kulay!','I-save mo ito bago pumunta sa tindahan.','Gaano kalaki ang kuwarto mo?','I-comment ang haba at lapad.']});
+</script>

@@ -14,7 +14,7 @@ document.body.innerHTML=`<div id=h class=x></div><div id=n class=x></div><div id
 <div id=end class=x><div id=e0 style="top:330px;font-size:142px;line-height:.92;letter-spacing:-.035em">Anong<br>Sukat</div><svg class=x style="left:0;top:640px" width=720 height=110 id=tape></svg><div id=e1 style="top:810px;font-size:50px">EXPLORE.</div><div id=e2 style="top:872px;font-size:50px">DISCOVER.</div><div id=e3 style="top:934px;font-size:50px;color:#D8321F">BE AMAZED!</div></div>`;
 const $=i=>document.getElementById(i);
 export const PI=Math.PI,V=(...a)=>new T.Vector3(...a),BL=0x2aa3f0,RED=0xD8321F,INK=0x3a4742,YEL=0xFFC91F,BRASS=0xe0a030;
-const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(720,1280);r.shadowMap.enabled=true;document.body.prepend(r.domElement);
+export const r=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(devicePixelRatio);r.setSize(720,1280);r.shadowMap.enabled=true;document.body.prepend(r.domElement);
 export const s=new T.Scene(),cam=new T.PerspectiveCamera(32,720/1280,.1,200);
 s.add(new T.HemisphereLight(0xffffff,0xffe9b0,2.2));const d=new T.DirectionalLight(0xffffff,2.4);d.position.set(4,10,6);d.castShadow=true;d.shadow.mapSize.set(2048,2048);d.shadow.radius=5;Object.assign(d.shadow.camera,{left:-7,bottom:-7,right:7,top:7});s.add(d);
 export const M=(c,o=1)=>new T.MeshStandardMaterial({color:c,roughness:.4,transparent:o<1,opacity:o,depthWrite:o>.9});

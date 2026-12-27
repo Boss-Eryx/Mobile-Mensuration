@@ -45,3 +45,7 @@ FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Th
 ### Practical test Reel (floor tiles)
 - 2026-12-27: At the owner's request, reviewed the public Reels tab of Sukat ni Ymat (home planning, 186,578 followers) for format ideas. Its figure, colours and tagline are not to be copied.
 - Script written: `episodes/PRACTICAL-01-Floor-Tiles/SCRIPT.txt`, from `tools/practical01.py`. Waiting for approval. No credits spent. EP11 to EP20 are still waiting for approval.
+- 2026-12-27: Owner approved the script and up to 1,100 credits. One take recorded (526 credits), no retake. Scene: `tools/render/p01.html`, timing key 101 in `cues.json`.
+- Final: `renders/finals/PRACTICAL-01-Floor-Tiles.mp4`, 95.4 s, 1440 x 2560, 30 fps, H.264 and AAC, -15.8 LUFS, peak -4.2 dBFS. No black frames, no freeze of 2 s or more. Frames sampled across the whole video and at every join were viewed. Nobody has listened to the audio yet.
+- Thumbnail in `renders/thumbnails`, upload text in `exports/captions/Anong-Sukat-Floor-Tiles-Reel.txt`.
+- EP11 to EP20 are still waiting for approval.
