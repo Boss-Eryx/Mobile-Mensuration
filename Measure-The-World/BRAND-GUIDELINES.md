@@ -13,7 +13,7 @@ Used so far for the floor tiles Reel. Episodes 1 to 10 still carry the Anong Suk
 
 - **Look:** near-black drawing space with a perspective grid, glowing CAD lines, dimension lines, a crosshair and a command line. The object is drawn first, then built, then shown as a realistic 3D render.
 - **Colors:** background #06080A, lines #E9F2F3, yellow #FFC82E for the brand and highlights, cyan #35D0FF for glass and tiles, green #4BE08A for correct answers and dimensions, red #FF5240 for mistakes. **Fonts:** Chakra Petch, JetBrains Mono.
-- **Music:** upbeat but serious (owner's request, 2026-12-27; sample waiting for the owner's OK): E minor, 112 beats a minute, steady drums, driving bass and plucks, a four-note piano hook, one silence before the reveal, then G major. `tools/arki/beat.py`. The first Reel uses the older slow thinking music at 84 beats a minute.
+- **Music:** quiet and serious, like a drop falling into the ocean (owner's latest request, 2026-12-27; version not chosen yet). Drops fall in the pauses between sentences and one lands on the reveal. `tools/arki/ocean.py`. Earlier upbeat options are kept in `tools/arki/beat.py` and `tools/arki/music_options.py`. The first Reel uses slow thinking music at 84 beats a minute.
 - **Language:** Taglish, with every number and unit in English ("four meters", "seventy-five tiles", "ten percent").
 - **Facts:** research-based. Open and read the source, list it with its limits in the script, and name trade advice as advice.
 - **Voice:** same narrator, firmer and more like a teacher.
