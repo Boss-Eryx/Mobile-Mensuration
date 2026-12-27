@@ -13,7 +13,7 @@ S=[
  "One tile beside a one-metre square. The labels change from 40 cm to 0.4 m.","0.4 m × 0.4 m = 0.16 m²","Calculation"),
 ("HOW MANY","ILANG TILES?","Hatiin ang floor area sa tile area. Twelve divided by zero point one six: seventy-five tiles.",
  "Tiles sweep across the floor, row by row, as the counter climbs to 75.","12 ÷ 0.16 = 75","Calculation. Grout lines are ignored; with a 3 mm line the exact figure is 73.9, so 75 is on the safe side"),
-("CUTS","MAY PUPUTULIN","[firmly] Pero HUWAG munang bumili ng seventy-five. Sa three-meter na lapad, seven and a half tiles ang kasya. May puputulin, at may puwedeng mabasag.",
+("CUTS","MAY PUPUTULIN","[firmly] Pero HUWAG munang bumili ng seventy-five. Sa three-meter na width, seven and a half tiles ang kasya. May puputulin, at may puwedeng mabasag.",
  "Top view. Seven full tiles fit and the eighth is cut at the wall. One tile cracks.","3 m ÷ 0.4 m = 7.5","Calculation"),
 ("EXTRA","MAGDAGDAG","[confidently] Ayon sa mga pag-aaral, two point five to eight percent ng tiles ang karaniwang nasasayang sa construction. Kaya ten percent extra ang karaniwang payo: eighty-three tiles. Kung diagonal, fifteen to twenty percent.",
  "Five bars, one for each place studied, stay under a line at 10%. Then the counter moves from 75 to 83. A small diagonal layout shows 87 to 90.","SAYANG: 2.5% to 8% | EXTRA: 10% = 83 tiles | DIAGONAL: 15% to 20%","Sources 1, 2, 3"),

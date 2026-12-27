@@ -42,7 +42,7 @@ Basis: Calculation. Grout lines are ignored; with a 3 mm line the exact figure i
 5. CUTS
 ==================================================
 Section title: MAY PUPUTULIN
-Narration: Pero HUWAG munang bumili ng seventy-five. Sa three-meter na lapad, seven and a half tiles ang kasya. May puputulin, at may puwedeng mabasag.
+Narration: Pero HUWAG munang bumili ng seventy-five. Sa three-meter na width, seven and a half tiles ang kasya. May puputulin, at may puwedeng mabasag.
 Visual: Top view. Seven full tiles fit and the eighth is cut at the wall. One tile cracks.
 Text on screen: 3 m ÷ 0.4 m = 7.5
 Basis: Calculation
