@@ -1,0 +1,117 @@
+﻿ARKI-BOY: FLOOR TILES REEL, VERSION 3 SCRIPT
+Ilang tiles ang kailangan sa kuwarto mo?
+
+Voice: Ramon - Steady and Heartfelt, chosen by the owner on 2026-12-27. Taglish; figures, numbers, units and operations in English.
+
+==================================================
+1. HOOK
+==================================================
+Narration: Four meters by three meters na kuwarto. Ilang tiles ang kailangan? Kung twelve ang sagot mo, kulang ka ng seventy-one tiles.
+Visual: The room is drawn in lines. Twelve tiles cover one corner, a red cross appears, and the counter runs from 12 to 83.
+Text on screen: 12 TILES? ✕
+Basis: Calculation: 83 - 12 = 71
+
+==================================================
+2. FLOOR AREA
+==================================================
+Section title: SUKAT NG SAHIG
+Narration: Sukatin muna ang sahig. Haba: four meters. Lapad: three meters. Four times three: twelve square meters.
+Visual: Dimension lines run along both sides, then twelve one-metre squares fill the floor.
+Text on screen: 4 m × 3 m = 12 m²
+Basis: Calculation
+
+==================================================
+3. TILE AREA
+==================================================
+Section title: SUKAT NG TILE
+Narration: Ngayon, ang tile. Forty by forty centimeters. I-convert sa meters: zero point four times zero point four. Zero point one six square meter lang bawat tile.
+Visual: One tile beside a one-metre square. The labels change from 40 cm to 0.4 m.
+Text on screen: 0.4 m × 0.4 m = 0.16 m²
+Basis: Calculation
+
+==================================================
+4. HOW MANY
+==================================================
+Section title: ILANG TILES?
+Narration: I-divide ang sukat ng sahig sa sukat ng tile. Twelve divided by zero point one six: seventy-five tiles.
+Visual: Tiles sweep across the floor, row by row, as the counter climbs to 75.
+Text on screen: 12 ÷ 0.16 = 75
+Basis: Calculation. Grout lines are ignored; with a 3 mm line the exact figure is 73.9, so 75 is on the safe side
+
+==================================================
+5. CUTS
+==================================================
+Section title: MAY PUPUTULIN
+Narration: Pero HUWAG munang bumili ng seventy-five. Sa lapad na three meters, seven and a half tiles ang kasya. May puputulin, at may puwedeng mabasag.
+Visual: Top view. Seven full tiles fit and the eighth is cut at the wall. One tile cracks.
+Text on screen: 3 m ÷ 0.4 m = 7.5
+Basis: Calculation
+
+==================================================
+6. EXTRA
+==================================================
+Section title: MAGDAGDAG
+Narration: Ayon sa mga pag-aaral, two point five to eight percent ng tiles ang karaniwang nasasayang sa construction. Kaya ang karaniwang payo, plus ten percent: eighty-three tiles. Kung diagonal, fifteen to twenty percent.
+Visual: Five bars, one for each place studied, stay under a line at 10%. Then the counter moves from 75 to 83. A small diagonal layout shows 87 to 90.
+Text on screen: SAYANG: 2.5% to 8% | +10% = 83 tiles | DIAGONAL: 15% to 20%
+Basis: Sources 1, 2, 3
+
+==================================================
+7. BOXES
+==================================================
+Section title: ILANG BOXES?
+Narration: Kung six tiles ang laman ng box: eighty-three divided by six. Fourteen boxes. Laging i-round up.
+Visual: Tiles drop into boxes of six. The fourteenth box closes.
+Text on screen: 83 ÷ 6 = 13.8 → 14 boxes
+Basis: Calculation. Six in a box: source 4
+
+==================================================
+8. LABEL
+==================================================
+Section title: TINGNAN ANG BOX
+Narration: Bilhin nang sabay-sabay, at pareho dapat ang batch number. Baka magkaiba ang kulay. Hanapin din ang PS mark o ICC sticker. Kailangan iyan, ayon sa DTI.
+Visual: A box turns to show its label: size, number of tiles, batch number. A plain round stamp marks where to look for the PS mark or ICC sticker (we do not redraw the official marks).
+Text on screen: BATCH NO. ✓  PS MARK / ICC STICKER ✓
+Basis: Sources 5, 6
+
+==================================================
+9. LIST
+==================================================
+Section title: ANG LISTAHAN
+Narration: I-save mo ito bago pumunta sa tindahan. Gaano kalaki ang kuwarto mo? I-comment ang haba at lapad. Kuwentahin natin!
+Visual: The drawing becomes a real room. The list stays on screen.
+Text on screen: 12 m² | 75 tiles | +10% = 83 tiles | 14 boxes
+Basis: Calculation
+
+==================================================
+SOURCES (opened and read on 2026-12-27)
+==================================================
+1. Measured tile waste
+   Average tile waste on site: USA 6.5%, UK 5.0%, Brazil 8.0%, Seoul 2.5%, Hong Kong 6.3%. Table A in Mehmet Baytan, Origins and Magnitude of Waste in the Turkish Construction Industry, METU, 2007, taken from Chen et al., 2002.
+   https://open.metu.edu.tr/bitstream/handle/11511/16839/index.pdf
+   Limit: Read the thesis, not the 2002 paper it quotes. Older figures, and none are from the Philippines.
+
+2. 10% extra; up to 20% for diagonal
+   Bob Vila: 10 percent more than calculated, up to 20 percent for a diagonal or herringbone pattern.
+   https://www.bobvila.com/articles/how-much-tile-do-i-need/
+   Limit: Trade advice, not a law or a standard.
+
+3. 10% extra; 15% for diagonal
+   cle tile: 10% more, 15% for diagonal layouts (another part of the same page says up to 25%).
+   https://www.cletile.com/blogs/cle-education/how-much-extra-tile-to-buy
+   Limit: Trade advice. For comparison, Wilcon recommends at least 7%.
+
+4. Six 40 x 40 cm tiles in a box
+   Wilcon product page: size 40x40cm, packaging 6 pc/box, and at least 7% extra recommended.
+   https://shop.wilcon.com.ph/outdoor-floor-tile-283700000005.html
+   Limit: One product. Other brands can differ, so the script says 'kung'.
+
+5. Same batch, same colour
+   Marazzi: slight variations in shade are normal from one production run to the next; buy the same shade.
+   https://www.marazziusa.com/consumer-assets/faqs
+   Limit: Manufacturer's guidance.
+
+6. PS mark or ICC sticker; batch number and number of tiles on the box
+   DTI Department Administrative Order 20-09, series of 2020: Rule 10 lists the box markings; Rule 25.8 says only tiles bearing a valid PS Mark or ICC Sticker shall be distributed in the local market. Ceramic tiles are on the current BPS mandatory list.
+   https://bps.dti.gov.ph/product-certification/list-of-products-under-mandatory-certification
+   Limit: Read the full order. Later circulars (MC 21-02, 21-12, 21-29, 22-01) are listed by BPS but were not opened.

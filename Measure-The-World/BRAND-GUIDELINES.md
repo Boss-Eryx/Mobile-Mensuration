@@ -16,6 +16,7 @@ Used so far for the floor tiles Reel. Episodes 1 to 10 still carry the Anong Suk
 - **Music:** Patak (chosen by the owner, 2026-12-27): single water drops and a very low tone, almost silent, no beat. Drops fall in the pauses between sentences and one deep drop lands on the reveal. `tools/arki/ocean.py`. The first Reel uses older slow thinking music.
 - **Animation sound:** coins that drop with a different note on every movement (owner's request, 2026-12-27; preview waiting for the owner's OK). Counting climbs up the notes, a mistake falls two low notes, a correct answer rises two notes, furniture lands with a bounce, and one coin settles under the page name at the end. `tools/arki/coin_score.py`.
 - **Language:** Taglish video, not full English. Tagalog sentences, with English only for figures, numbers, units and operations ("Kulang ka ng seventy-one tiles", "eighty-three divided by six"). Labels and captions on screen follow the same rule (owner, 2026-12-27).
+- **Voice:** Ramon - Steady and Heartfelt (owner, 2026-12-27).
 - **Facts:** research-based. Open and read the source, list it with its limits in the script, and name trade advice as advice.
 - **Voice:** same narrator, firmer and more like a teacher.
 - **People:** no host or avatar. The page should not call itself an architect or offer architectural services unless a licensed architect is behind it (Republic Act 9266; exact section still to be checked in the official text).

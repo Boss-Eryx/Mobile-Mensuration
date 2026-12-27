@@ -1,0 +1,51 @@
+ARKI-BOY: FLOOR TILES REEL (VOICE: RAMON)
+
+VIDEO FILE
+PRACTICAL-01-Floor-Tiles-ArkiBoy-v3-Ramon.mp4
+
+REEL TITLE
+Ilang tiles ang kailangan sa kuwarto mo?
+
+DESCRIPTION AND HASHTAGS (copy everything between the lines)
+--------------------------------------------------
+Kung 12 square meters ang kuwarto mo, 12 tiles ba ang kailangan? Hindi!
+
+Panoorin mula drawing hanggang matapos ang kuwarto. 📐🏠
+
+✅ Sukatin ang sahig: haba × lapad, in meters
+✅ I-divide sa sukat ng tile
+✅ Plus 10% para sa putol at basag (15% to 20% kung diagonal)
+✅ I-divide sa laman ng box, tapos i-round up
+✅ Hanapin ang PS mark o ICC sticker
+
+I-save mo ito bago pumunta sa tindahan. Gaano kalaki ang kuwarto mo? I-comment ang haba at lapad, at kuwentahin natin!
+
+#ArkiBoy #TilesPH #BahayTips #HomeRenovationPH #FloorTiles #MathTagalog #TipidTips #KuwentahinNatin
+--------------------------------------------------
+
+PINNED COMMENT
+Paalala: iba-iba ang laman ng box depende sa brand, kaya tingnan muna ang nakasulat sa box. 📦
+Halimbawa lang ang 6 tiles per box sa video. I-comment ang haba at lapad ng kuwarto mo, pati ang sukat ng tile. Kuwentahin natin! 👇
+
+HOW TO ANSWER COMMENTS
+1. Haba × lapad (meters) = sukat ng sahig
+2. Sukat ng sahig ÷ sukat ng tile = ilang tiles
+   40 × 40 cm = 0.16 | 60 × 60 cm = 0.36 | 30 × 30 cm = 0.09
+3. × 1.10 (× 1.15 hanggang × 1.20 kung diagonal), tapos i-round up
+4. ÷ laman ng box, tapos i-round up
+
+Halimbawa: 5 m × 4 m na sala, 60 × 60 cm na tile
+20 ÷ 0.36 = 55.6, × 1.10 = 61.1, kaya 62 tiles. Kung 4 tiles ang laman ng box: 16 boxes.
+
+SOURCES (kung may magtanong)
+- Nasasayang na tiles, 2.5% to 8%: Chen et al. (2002), binanggit sa METU thesis (2007). Mula sa USA, UK, Brazil, Seoul, at Hong Kong; walang datos mula sa Pilipinas.
+  https://open.metu.edu.tr/bitstream/handle/11511/16839/index.pdf
+- Dagdag na 10%, at 15% to 20% kung diagonal: payo ng Bob Vila at clé tile, hindi batas.
+  https://www.bobvila.com/articles/how-much-tile-do-i-need/
+  https://www.cletile.com/blogs/cle-education/how-much-extra-tile-to-buy
+- 6 tiles per box (40 × 40 cm): isang produkto sa Wilcon.
+  https://shop.wilcon.com.ph/outdoor-floor-tile-283700000005.html
+- Kulay na nag-iiba bawat batch: Marazzi.
+  https://www.marazziusa.com/consumer-assets/faqs
+- PS mark o ICC sticker: DTI DAO 20-09, at listahan ng DTI-BPS.
+  https://bps.dti.gov.ph/product-certification/list-of-products-under-mandatory-certification
