@@ -64,4 +64,5 @@ FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Th
 - Changed claims: diagonal extra is now 15 to 20 percent (was 15); added measured site waste of 2.5 to 8 percent; added the PS mark / ICC sticker check from DTI DAO 20-09.
 - New theme written with the sound kit, no credits used. Sample sent. Nobody has listened to it yet.
 - Free quote for one voice take: 646 credits. Nothing recorded; no credits spent on version 2.
+- Owner asked for at least five music options. Six written with no credits (`tools/arki/music_options.py`): 1 Pulso 112 bpm, 2 Grid 126, 3 Head Nod 100, 4 Blueprint 132, 5 Solve It 108, 6 Gong at Kawayan 104. Comparison video sent; choice WAITING FOR APPROVAL. Levels, balance and timing measured; nobody has listened yet.
 
