@@ -41,3 +41,7 @@ FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Th
 - Free estimates: EP17 331.5 credits, EP18 275; all ten are 6,003 characters, about 3,002 credits for one take. No credits spent.
 - Balance read 8,408 of 31,790 used (23,382 left). That is 808 more than after Batch 2; no generation for this project was run in between.
 - Weaker sources: EP12 stopping distances and Usain Bolt's speed, EP11's minus 40 point (also recomputed).
+
+### Practical test Reel (floor tiles)
+- 2026-12-27: At the owner's request, reviewed the public Reels tab of Sukat ni Ymat (home planning, 186,578 followers) for format ideas. Its figure, colours and tagline are not to be copied.
+- Script written: `episodes/PRACTICAL-01-Floor-Tiles/SCRIPT.txt`, from `tools/practical01.py`. Waiting for approval. No credits spent. EP11 to EP20 are still waiting for approval.

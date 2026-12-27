@@ -1,0 +1,107 @@
+﻿ANONG SUKAT: TEST REEL SCRIPT
+Ilang tiles ang kailangan sa kuwarto mo?
+
+==================================================
+1. HOOK (0 to 10 s)
+==================================================
+Narration: Four by three meters na kuwarto. Ilang tiles ang kailangan? Kung labindalawa ang sagot mo, kulang ka ng pitumpu't isa!
+Visual: An empty room drops in. Twelve tiles land on the floor and cover only a small corner. A red X appears, and the counter jumps from 12 to 83.
+Text on screen: 12 TILES? ✕
+
+==================================================
+2. SAHIG (10 to 20 s)
+==================================================
+Section title: SUKAT NG SAHIG
+Narration: Sukatin muna ang sahig. Haba, apat na metro. Lapad, tatlo. Apat times tatlo: labindalawang square meters.
+Visual: A tape runs along each side. The floor fills with twelve one-metre squares, counted one by one.
+Text on screen: 4 m × 3 m = 12 m²
+
+==================================================
+3. TILE (20 to 34 s)
+==================================================
+Section title: SUKAT NG TILE
+Narration: Ngayon, ang tile. Forty by forty centimeters. Gawin munang metro: zero point four times zero point four. Zero point one six square meter lang bawat isa!
+Visual: One tile lifts up beside a one-metre square. Its labels flip from 40 cm to 0.4 m.
+Text on screen: 0.4 m × 0.4 m = 0.16 m²
+
+==================================================
+4. HATIIN (34 to 42 s)
+==================================================
+Section title: ILANG TILES?
+Narration: Hatiin ang sahig sa sukat ng tile. Twelve divided by zero point one six: pitumpu't lima!
+Visual: The one-metre squares fade. Tiles sweep across the floor, row by row, as the counter climbs to 75.
+Text on screen: 12 ÷ 0.16 = 75
+
+==================================================
+5. PUTOL (42 to 54 s)
+==================================================
+Section title: MAY PUPUTULIN
+Narration: Pero huwag munang bumili ng pitumpu't lima! Sa lapad na tatlong metro, pito't kalahating tile ang kasya. May puputulin, at may puwedeng mabasag.
+Visual: Top view. Seven full tiles fit, and the eighth is cut in half at the wall. One tile cracks, leaving a red gap.
+Text on screen: 3 m ÷ 0.4 m = 7.5
+
+==================================================
+6. DAGDAG (54 to 65 s)
+==================================================
+Section title: DAGDAG NA 10%
+Narration: Kaya magdagdag ng mga sampung porsiyento: walumpu't tatlong tiles! Kung diagonal ang latag, mga labinlimang porsiyento.
+Visual: Eight spare tiles slide onto a stack. The floor pattern turns diagonal, and the stack grows a little.
+Text on screen: 75 + 10% = 83 · DIAGONAL: +15%
+
+==================================================
+7. KAHON (65 to 73 s)
+==================================================
+Section title: ILANG KAHON?
+Narration: Kung anim ang laman ng kahon: eighty-three divided by six. Labing-apat na kahon! Laging pataas ang bilang.
+Visual: Tiles pack into boxes of six. The fourteenth box is almost full. A green check appears.
+Text on screen: 83 ÷ 6 = 13.8 → 14 KAHON
+
+==================================================
+8. BATCH (73 to 81 s)
+==================================================
+Section title: SABAY-SABAY BILHIN
+Narration: Bilhin nang sabay-sabay, at tingnan kung pareho ang batch number. Baka magkaiba ang kulay!
+Visual: Two boxes open. Their batch labels differ, and one tile is slightly darker. Swapped for a matching box.
+Text on screen: PAREHONG BATCH ✓
+
+==================================================
+9. LISTAHAN (81 to 94 s)
+==================================================
+Narration: I-save mo ito bago pumunta sa tindahan. Gaano kalaki ang kuwarto mo? I-comment ang haba at lapad. Kuwentahin natin!
+Visual: The finished floor turns slowly behind a summary card. The card holds for two extra seconds so people can save it.
+Text on screen: Summary card (below) · KUWENTAHIN NATIN!
+
+==================================================
+SUMMARY CARD
+==================================================
+Sahig: 4 × 3 m = 12 m²
+Isang tile (40 × 40 cm): 0.16 m²
+Eksaktong bilang: 75
+May dagdag na 10%: 83
+Kahon (6 piraso): 14
+Kung 60 × 60 cm: 37 tiles, 10 kahon (4 piraso)
+
+==================================================
+FACEBOOK CAPTION
+==================================================
+Kung 12 square meters ang kuwarto mo, 12 tiles ba ang kailangan? Hindi!
+
+✅ Sukatin ang haba at lapad sa metro
+✅ Hatiin sa sukat ng isang tile
+✅ Magdagdag ng mga 10% para sa putol at basag
+✅ Hatiin sa laman ng kahon, tapos i-round up
+
+I-save mo ito bago pumunta sa tindahan. Gaano kalaki ang kuwarto mo? I-comment ang haba at lapad, at kuwentahin natin!
+
+#AnongSukat #TilesPH #BahayTips #HomeRenovationPH #FloorTiles #MathTagalog #TipidTips #KuwentahinNatin
+
+==================================================
+FACTS AND SOURCES
+==================================================
+- Tile counts, spare tiles and boxes: Arithmetic, recomputed by tools/practical01.py. Grout lines are ignored, which makes the count slightly safe.
+- About 10% extra is common advice: Porcelain Superstore, What is batching; also other retailers https://help.porcelainsuperstore.co.uk/hc/en-gb/articles/30878419777821-What-is-batching
+- About 15% extra for a diagonal layout (some say 15 to 20%): Tile Mountain and similar retailer guides https://www.tilemountain.co.uk/blog/how-many-tiles-do-i-need/
+- Colour can shift between production batches: Jacobsen, Why are tiles batched? https://connect.jacobsen.co.nz/knowledge/why-are-tiles-batched
+- 40 × 40 cm tiles come in boxes of 6: Wilcon listing https://shop.wilcon.com.ph/glossy-floor-tile-0059.html
+- 60 × 60 cm tiles come in boxes of 4: Wilcon listing https://shop.wilcon.com.ph/polished-porcelain-floor-tile-0041.html
+Checked through search extracts; the full pages could not be opened. Box contents vary by brand, so check the box in the store.
