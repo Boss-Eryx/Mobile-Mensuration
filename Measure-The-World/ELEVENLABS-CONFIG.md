@@ -25,6 +25,7 @@ Batch 1 narration: 2,936 characters for one take. Allowing for samples and retak
 | 2026-12-24 | EP10 | one take | 320 quoted | Owner, up to 2,000 for EP06 to EP10 |
 | 2026-12-27 | PRACTICAL-01 floor tiles | 1,053 | 526 charged | Owner, up to 1,100 for this Reel |
 | 2026-12-27 | PRACTICAL-01 firm retake (Arki-Boy) | 1,141 with delivery tags | 570.5 charged | Same 1,100 limit; 1,096.5 used in all |
+| 2026-12-27 | PRACTICAL-01 version 2 (Taglish, English numbers) | 1,292 with delivery tags | 646 charged | Owner, up to 1,300 for this version; 654 unused |
 
 Batch 2 moved the balance by 1,536 credits (7,600 of 31,790 used).
 

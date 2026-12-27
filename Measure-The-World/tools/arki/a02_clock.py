@@ -1,8 +1,7 @@
 """One clock for picture and sound of the floor tiles Reel, version 2 (English numbers and units). Writes ../render/a02.json.
-Before the recording exists the length of each phrase is estimated from its syllables; afterwards give the real cuts: python a02_clock.py cuts.json
-cuts.json = list of [start, end] in the recording, one for each phrase below."""
+The spoken pieces and their measured start and end in the recording are in narration/full-english-cuts.json."""
 import json,math,re,sys,os
-H=os.path.dirname(os.path.abspath(__file__));BPM=84;B=60/BPM;RATE=4.58 # vowel groups a second in the firm recording
+H=os.path.dirname(os.path.abspath(__file__));BPM=84;B=60/BPM;TRIM=.45 # the reading already breathes, so only part of each planned pause is added
 # (spoken phrase, caption on screen, pause after it)
 S=[[("Four meters by three meters na kuwarto.","4 meters by 3 meters na kuwarto.",.35),("Ilang tiles ang kailangan?","Ilang tiles ang kailangan?",.3),("Kung twelve ang sagot mo, kulang ka ng seventy-one tiles.","Kung 12 ang sagot mo, |kulang ka ng 71 tiles.",.9)],
  [("Sukatin muna ang sahig.","Sukatin muna ang sahig.",.3),("Length: four meters.","Length: 4 meters.",.4),("Width: three meters.","Width: 3 meters.",.45),("Four times three: twelve square meters.","4 times 3: |12 square meters.",.7)],
@@ -21,20 +20,35 @@ M={2.3:(1,'',0),3.95:(2,'',0),4.3:(2,'ang',0),5.68:(2,'kulang',0),9.5:(4,'',0),9
  'study':(17,'two',0),43.4:(18,'ten',0),45.2:(18,'eighty',0),45.3:(18,'eighty',.1),47.17:(19,'',-.03),47.2:(19,'',0),48.7:(19,'fifteen',0),51.9:(20,'laman',0),52.2:(20,'box',0),54.3:(21,'',0),55.3:(21,'',0),56.1:(22,'',0),56.12:(22,'',.02),57.0:(22,'round',0),
  59.4:(23,'pareho',0),60.6:(23,'batch',0),61.55:(24,'',-.05),61.6:(24,'',0),62.8:(25,'',-.55),'ps':(25,'PS',0),'icc':(25,'ICC',0),'dti':(26,'',0),65.7:(28,'',0)}
 vg=lambda s:len(re.findall('[aeiou]+',s.lower()));F=[c for s in S for c in s]
-cut=json.load(open(sys.argv[1])) if len(sys.argv)>1 else None
-if cut:assert len(cut)==len(F)
+CUT=json.load(open(H+'/../../episodes/PRACTICAL-01-Floor-Tiles/narration/full-english-cuts.json'));PH=[];n=0
+for p,_,_ in F:                                    # pieces that make up each phrase, checked word for word
+    g=[]
+    while ' '.join(c[0] for c in g)!=p:
+        g.append(CUT[n]);n+=1;assert p.startswith(' '.join(c[0] for c in g)),(p,g)
+    PH.append(g)
+assert n==len(CUT)
 up=lambda v:math.ceil(v/B-1e-6)*B
-t=.30;q=0.;cues=[];sc=[];i=0;end=[]
+t=.30;cues=[];sc=[];i=0;end=[]
 for k,s in enumerate(S):
     if k==8:build=up(t-.1);t=build+12*B+.25;sc.append(build+12*B)
     elif k==9:pass
     elif k:c=up(t-.12);sc.append(c);t=c+.25
     else:sc.append(0.)
     for p,cap,g in s:
-        a,b=cut[i] if cut else (q,q+vg(p)/RATE);q=b;cues.append([round(a,3),round(b,3),round(t,3)]);t+=b-a;end.append(t);t+=g;i+=1
-def when(p,w,d):
-    a,b,u=cues[p];s=F[p][0];x=(vg(s[:s.index(w)])/vg(s)) if w else 0;return round(u+(b-a)*x+d,3)
+        a=max(0,PH[i][0][1]-.05);b=PH[i+1][0][1]-.05 if i+1<len(F) else PH[i][-1][2]+.16;cues.append([round(a,3),round(b,3),round(t,3)]);t+=b-a;end.append(t);t+=g*TRIM;i+=1
+def said(i,c):                                     # time in the film at which character c of phrase i is spoken
+    q=0
+    for a,b,e in PH[i]:
+        if c<=q+len(a) or a is PH[i][-1][0]:x=vg(a[:max(0,c-q)])/vg(a);return cues[i][2]+b-cues[i][0]+(e-b)*x
+        q+=len(a)+1
+when=lambda p,w,d:round(said(p,F[p][0].index(w) if w else 0)+d,3)
+BR={2:['kulang'],6:['twelve'],9:['zero'],12:['seventy'],14:['seven'],17:['two','karaniwang'],18:['eighty'],19:['fifteen'],20:['eighty'],23:['at pareho'],25:['o ICC']} # word that opens each new line of the caption
+cp=[[0,'']]
+for i,(p,cap,g) in enumerate(F[:-1]):
+    q=cap.split('|');w=['']+BR.get(i,[]);assert len(q)==len(w),(i,cap)
+    cp+=[[when(i,v,-.04),c.strip()] for v,c in zip(w,q)];e=cues[i][2]+PH[i][-1][2]-cues[i][0]
+    if cues[i+1][2]-e>.9:cp.append([round(e+.45,3),''])
 REST=12.1333 # reveal to end: the camera move around the finished room is already rendered at this length
 reveal=build+10*B;dur=round((reveal+REST)*30)/30;assert end[-1]<dur-.8,(end[-1],dur)
-J=dict(bpm=BPM,beat=B,dur=dur,scenes=[round(v,4) for v in sc],cues=cues,caps=[c[1] for c in F[:-1]],w={(k if isinstance(k,str) else '%g'%k):when(*v) for k,v in M.items()},build=round(build,4),hits=[round(build+x*B,4) for x in(6,6.5,7,7.5,8,8.5,9)],reveal=round(reveal,4),last=cues[-1][2],estimated=not cut)
-json.dump(J,open(H+'/../render/a02.json','w'));print('estimated' if not cut else 'recorded','| dur',dur,'scenes',[round(v,2) for v in sc],'build',round(build,2),'reveal',J['reveal'],'last',J['last'],'voice end',round(end[-1],2))
+J=dict(bpm=BPM,beat=B,dur=dur,scenes=[round(v,4) for v in sc],cues=cues,cp=cp,w={(k if isinstance(k,str) else '%g'%k):when(*v) for k,v in M.items()},build=round(build,4),hits=[round(build+x*B,4) for x in(6,6.5,7,7.5,8,8.5,9)],reveal=round(reveal,4),last=cues[-1][2])
+json.dump(J,open(H+'/../render/a02.json','w'));print('dur',dur,'scenes',[round(v,2) for v in sc],'build',round(build,2),'reveal',J['reveal'],'last',J['last'],'voice end',round(end[-1],2))
