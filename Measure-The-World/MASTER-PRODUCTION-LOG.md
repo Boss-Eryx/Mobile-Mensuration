@@ -71,4 +71,6 @@ FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Th
 - Owner approved the recording (up to 1,300 credits). One take recorded: 646 credits, balance 17,404. The 42 spoken pieces match the script in order and length; nobody has listened to it yet.
 - Owner clarified: Taglish video, not full English; English only for figures, numbers, units and operations. The narration already follows this. Screen labels that were too English changed to Taglish.
 - Clock rebuilt from the measured recording (102.1 s). Sound mixed with Patak and coins (`tools/arki/coin_score2.py`): phrases placed within 3 ms, voice 11 to 19 dB over the coins, -14.3 LUFS. Full video IN PROGRESS (rendering).
+- Version 2 rendered: `renders/finals/PRACTICAL-01-Floor-Tiles-ArkiBoy-v2.mp4`, 1440x2560, 30 fps, 102.1 s, H.264/AAC, -14.3 LUFS, no black or frozen parts; frames checked by eye across the whole length. Thumbnail of version 1 still fits and is reused. Audio not listened to.
+- Owner wrote "im ok with the second to the last mp3 version". By date that is `full-firm.mp3`, which still says most numbers in Tagalog; the newest is `full-english.mp3`. Both sent for comparison; voice choice WAITING FOR APPROVAL. Version 2 uses the newest.
 
