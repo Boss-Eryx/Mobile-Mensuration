@@ -57,3 +57,11 @@ FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Th
 - The earlier Anong Sukat version is kept unchanged.
 - Thumbnail: `renders/thumbnails/PRACTICAL-01-Floor-Tiles-ArkiBoy.jpg`. Upload text: `exports/captions/Arki-Boy-Floor-Tiles-Reel.txt`.
 - EP11 to EP20 are still waiting for approval.
+
+## Arki-Boy floor tiles Reel, version 2 (2026-12-27)
+- Owner asked for English numbers and units, upbeat but serious music, and research-based facts.
+- Script written: `episodes/PRACTICAL-01-Floor-Tiles/SCRIPT-ArkiBoy-v2.txt` (sums checked by `tools/arki/script_v2.py`). WAITING FOR APPROVAL.
+- Changed claims: diagonal extra is now 15 to 20 percent (was 15); added measured site waste of 2.5 to 8 percent; added the PS mark / ICC sticker check from DTI DAO 20-09.
+- New theme written with the sound kit, no credits used. Sample sent. Nobody has listened to it yet.
+- Free quote for one voice take: 646 credits. Nothing recorded; no credits spent on version 2.
+
