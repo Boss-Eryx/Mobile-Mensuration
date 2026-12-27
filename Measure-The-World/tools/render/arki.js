@@ -1,0 +1,50 @@
+// Arki-Boy look: a black CAD drawing sheet. Everything is drawn on one 2D canvas from 3D points.
+export const PI=Math.PI,C={bg:'#06080A',w:'#E9F2F3',c:'#35D0FF',y:'#FFC82E',g:'#4BE08A',r:'#FF5240',d:'#8699A3',lo:'#2B3D47'};
+document.head.insertAdjacentHTML('beforeend',`<style>@font-face{font-family:K;font-weight:700;src:url(node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-700-normal.woff2)}@font-face{font-family:K;font-weight:600;src:url(node_modules/@fontsource/chakra-petch/files/chakra-petch-latin-600-normal.woff2)}@font-face{font-family:J;font-weight:500;src:url(node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2)}*{margin:0}body{background:#000;overflow:hidden}canvas{width:720px;height:1280px;display:block}</style>`);
+export const cv=document.createElement('canvas');cv.width=1440;cv.height=2560;document.body.append(cv);export const x=cv.getContext('2d',{alpha:false,willReadFrequently:true});
+export const cl=v=>Math.min(1,Math.max(0,v)),ez=v=>{v=cl(v);return v*v*(3-2*v)},eo=v=>1-(1-cl(v))**3,bk=v=>{v=cl(v);return Math.max(.001,1+2.7*(v-1)**3+1.7*(v-1)**2)},mix=(a,b,k)=>a+(b-a)*k,mx=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),at=(L,t)=>L.filter(q=>q[0]<=t).pop();
+await Promise.all(['700 20px K','600 20px K','500 20px J'].map(f=>document.fonts.load(f)));
+// camera: az, el, distance, target. Same maths as tools/arki/room.py, so drawings and renders line up.
+let B,F=640/Math.tan(16*PI/180);
+export const cam=([az,el,R,tx,ty,tz])=>{const s=Math.sin(az),k=Math.cos(az),a=Math.sin(el),c=Math.cos(el),f=[s*c,a,k*c];B={r:[k,0,-s],u:[-s*a,c,-k*a],f,p:[tx+f[0]*R,ty+f[1]*R,tz+f[2]*R]}};
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+export const P=p=>{const d=[p[0]-B.p[0],p[1]-B.p[1],p[2]-B.p[2]],z=-dot(d,B.f),q=F/z;return[360+dot(d,B.r)*q,640-dot(d,B.u)*q,z,q]};
+const rgba=(h,a)=>`rgba(${parseInt(h.slice(1,3),16)},${parseInt(h.slice(3,5),16)},${parseInt(h.slice(5,7),16)},${a})`;
+export const alpha=(a,f)=>{if(a<=.003)return;const o=x.globalAlpha;x.globalAlpha=o*a;f();x.globalAlpha=o};
+// glowing stroke of the current path
+export const ink=(c=C.w,w=2,glow=1,dash)=>{const a=x.globalAlpha;x.lineJoin=x.lineCap='round';x.strokeStyle=c;x.setLineDash(dash||[]);if(glow){x.globalCompositeOperation='lighter';x.globalAlpha=a*.09*glow;x.lineWidth=w*8;x.stroke();x.globalAlpha=a*.17*glow;x.lineWidth=w*3.4;x.stroke();x.globalCompositeOperation='source-over'}x.globalAlpha=a;x.lineWidth=w;x.stroke();x.setLineDash([])};
+// list of [a,b] segments that draw themselves one after another as k goes 0 to 1
+export const segs=(L,k=1,{c=C.w,w=2,glow=1,dash,st=.25,head=1}={})=>{if(k<=0)return;const T=1+(L.length-1)*st,H=[];x.beginPath();L.forEach(([a,b],i)=>{const q=ez(k>=1?1:k*T-i*st);if(q<=0)return;const A=P(a),E=P(q<1?mx(a,b,q):b);x.moveTo(A[0],A[1]);x.lineTo(E[0],E[1]);if(q<1)H.push(E)});ink(c,w,glow,dash);if(head){x.fillStyle='#fff';for(const e of H)x.fillRect(e[0]-3.5,e[1]-3.5,7,7)}};
+export const path=(pts,close=1)=>{x.beginPath();pts.forEach((p,i)=>{const q=P(p);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});if(close)x.closePath()};
+export const poly=(pts,{fill,fa=.14,c,w=2,glow=1,dash}={})=>{path(pts);if(fill){x.fillStyle=rgba(fill,fa);x.fill()}if(c)ink(c,w,glow,dash)};
+export const rectY=(x0,z0,x1,z1,y=0)=>[[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1]];
+export const loop=p=>p.map((a,i)=>[a,p[(i+1)%p.length]]);
+export const boxE=([x0,y0,z0],[x1,y1,z1])=>{const b=rectY(x0,z0,x1,z1,y0),t=rectY(x0,z0,x1,z1,y1);return[...loop(b),...b.map((q,i)=>[q,t[i]]),...loop(t)]};
+// solid black box with drawn edges, for stacks (front, right and top faces seen)
+export const solid=([x0,y0,z0],[x1,y1,z1],{c=C.w,fill='#0B1115',w=2,glow=.6}={})=>{for(const f of[[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],B.p[0]>=x1?[[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]]:B.p[0]<=x0?[[x0,y0,z1],[x0,y0,z0],[x0,y1,z0],[x0,y1,z1]]:null,[[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]]])if(f)poly(f,{fill,fa:1,c,w,glow})};
+// hatch lines inside a shape
+export const hatch=(pts,c,a=.5,step=11,w=1.2)=>{x.save();path(pts);x.clip();const q=pts.map(P),X=q.map(v=>v[0]),Y=q.map(v=>v[1]),x0=Math.min(...X),x1=Math.max(...X),y0=Math.min(...Y),y1=Math.max(...Y);x.beginPath();for(let s=Math.floor((x0+y0)/step)*step;s<x1+y1;s+=step){x.moveTo(s-y0,y0);x.lineTo(s-y1,y1)}alpha(a,()=>ink(c,w,0));x.restore()};
+// text: f 'K' headline, 'J' technical. out = dark outline that keeps lines from touching the letters
+export const txt=(s,X,Y,{f='K',s:z=30,c=C.w,al='center',k=1,out=0,box=0,wt}={})=>{if(k<=0)return 0;s=String(s);x.save();x.translate(X,Y);const q=bk(k);x.scale(q,q);x.font=`${wt||(f=='J'?500:700)} ${z}px ${f}`;x.textAlign=al;x.textBaseline='middle';const w=x.measureText(s).width;if(box){const l=al=='center'?-w/2:al=='right'?-w:0;x.fillStyle=C.bg;x.fillRect(l-10,-z*.66,w+20,z*1.24);if(box!=1){x.strokeStyle=box;x.lineWidth=1.5;x.strokeRect(l-10,-z*.66,w+20,z*1.24)}}if(out){x.lineJoin='round';x.strokeStyle=C.bg;x.lineWidth=out;x.strokeText(s,0,0)}x.fillStyle=c;x.fillText(s,0,0);x.restore();return w};
+export const lab=(s,p,k=1,o={})=>{const q=P(p);txt(s,q[0]+(o.dx||0),q[1]+(o.dy||0),{out:12,k,...o})};
+// CAD dimension: extension lines, arrows and a value that sits on the line
+export const dim=(a,b,off,s,k,{c=C.g,z=30,w=2}={})=>{if(k<=0)return;const add=(p,q,m)=>p.map((v,i)=>v+q[i]*m),e=ez(k/.35),l=ez((k-.25)/.5),A=add(a,off,1),D=add(b,off,1),m=mx(A,D,.5);segs([[add(a,off,.12),add(a,off,mix(.12,1.14,e))],[add(b,off,.12),add(b,off,mix(.12,1.14,e))]],1,{c,w:w*.7,glow:.4});if(l<=0)return;const p=mx(m,A,l),q=mx(m,D,l);segs([[p,q]],1,{c,w,glow:.8});const h=(u,v)=>{const U=P(u),g=P(v),an=Math.atan2(g[1]-U[1],g[0]-U[0]);x.fillStyle=c;x.beginPath();x.moveTo(U[0],U[1]);for(const d of[-.24,.24])x.lineTo(U[0]+17*Math.cos(an+d),U[1]+17*Math.sin(an+d));x.fill()};h(p,q);h(q,p);if(s)lab(s,m,(k-.6)/.4,{s:z,c,out:0,box:1})};
+export const mark=(ok,X,Y,R,k)=>{if(k<=0)return;const c=ok?C.g:C.r,q=bk(k)*R;x.fillStyle=C.bg;x.beginPath();x.arc(X,Y,q*1.12,0,7);x.fill();x.beginPath();x.arc(X,Y,q,0,7);ink(c,R*.1,1);x.beginPath();if(ok){x.moveTo(X-q*.45,Y+q*.02);x.lineTo(X-q*.1,Y+q*.36);x.lineTo(X+q*.48,Y-q*.34)}else{x.moveTo(X-q*.36,Y-q*.36);x.lineTo(X+q*.36,Y+q*.36);x.moveTo(X+q*.36,Y-q*.36);x.lineTo(X-q*.36,Y+q*.36)}ink(c,R*.17,1)};
+// height above the resting place of something let go at height h, t seconds ago (real gravity, one or more bounces; after physics.py of the Blender Motion Graphics Skill, MIT)
+export const fallT=h=>Math.sqrt(2*h/9.81),fall=(t,h,b=.15)=>{if(t<=0)return h;let v=Math.sqrt(2*h*9.81),T=fallT(h);if(t<T)return h-4.905*t*t;t-=T;while((v*=b)>.05){const d=2*v/9.81;if(t<d)return v*t-4.905*t*t;t-=d}return 0};
+// ground grid with red and green axes, fading out into black
+export const grid=(y=0,a=1,cx=0,cz=0,fade=[260,760])=>{const L=(n,s,c,w)=>{x.beginPath();for(let i=-n;i<=n;i++){const v=i*s;for(const[p,q]of[[[v,y,-n*s],[v,y,n*s]],[[-n*s,y,v],[n*s,y,v]]]){const A=P(p),E=P(q);if(A[2]<1||E[2]<1)continue;x.moveTo(A[0],A[1]);x.lineTo(E[0],E[1])}}x.strokeStyle=c;x.lineWidth=w;x.stroke()};
+ alpha(a,()=>{L(28,.5,'#111C22',1.2);L(14,1,'#1D2E38',1.6);segs([[[-14,y,1.5],[14,y,1.5]]],1,{c:'#6E2A26',w:1.6,glow:0});segs([[[-2,y,-14],[-2,y,14]]],1,{c:'#245A3B',w:1.6,glow:0})});
+ const q=P([cx,y,cz]),g=x.createRadialGradient(360,q[1],fade[0],360,q[1],fade[1]);g.addColorStop(0,'rgba(6,8,10,0)');g.addColorStop(1,'rgba(6,8,10,1)');x.fillStyle=g;x.fillRect(0,0,720,1280)};
+export const cross=(X,Y,a=1)=>alpha(a,()=>{x.strokeStyle='#5F7884';x.lineWidth=1.3;x.globalAlpha*=.55;x.beginPath();x.moveTo(0,Y);x.lineTo(720,Y);x.moveTo(X,232);x.lineTo(X,905);x.stroke();x.globalAlpha/=.55;x.strokeStyle='#fff';x.lineWidth=2;x.strokeRect(X-8,Y-8,16,16)});
+const wrap=(s,f,w)=>{x.font=f;const W=s.split(' ');if(x.measureText(s).width<=w)return[s];let b=null;for(let i=1;i<W.length;i++){const p=W.slice(0,i).join(' '),q=W.slice(i).join(' '),m=Math.max(x.measureText(p).width,x.measureText(q).width);if(!b||m<b[0])b=[m,[p,q]]}return b[1]};
+// drawing sheet: name, view label, ruler that shows progress, title, note, command line, caption
+export const hud=(t,{HD,NT,VW,CM,CP,SC,end,cmdA=1,capY=1012})=>{
+ txt('ARKI-BOY',60,60,{s:27,c:C.y,al:'left'});txt(at(VW,t)[1],660,61,{f:'J',s:19,c:C.d,al:'right'});
+ x.strokeStyle=C.lo;x.lineWidth=2;x.beginPath();x.moveTo(60,86);x.lineTo(660,86);for(let i=0;i<=54;i++){const X=60+i*600/54;x.moveTo(X,86);x.lineTo(X,86+(i%6?5:11))}x.stroke();x.fillStyle=C.y;const px=60+600*cl(t/end);x.fillRect(60,84.5,px-60,3);x.beginPath();x.moveTo(px,90);x.lineTo(px-7,101);x.lineTo(px+7,101);x.fill();
+ const h=at(HD,t),e=eo((t-h[0])/.28);x.font='700 64px K';const z=Math.min(64,64*600/x.measureText(h[1]).width);x.save();x.beginPath();x.rect(0,112,720,72);x.clip();txt(h[1],60,152+60*(1-e),{s:z,al:'left',c:h[2]||C.w});x.restore();
+ const n=at(NT,t)[1];if(n)txt(n,60,204,{f:'J',s:24,c:C.d,al:'left'});
+ alpha(cmdA,()=>{const m=at(CM,t);x.fillStyle='#0C1216';x.strokeStyle=C.lo;x.lineWidth=1.5;x.fillRect(60,924,600,42);x.strokeRect(60,924,600,42);const s=m[1].slice(0,m[1].startsWith('INSERT ')?7+Math.floor((t-m[0])*60):Math.floor((t-m[0])*42)),w=txt('>',76,946,{f:'J',s:23,c:C.y,al:'left'});const v=txt(s,100,946,{f:'J',s:23,c:m[2]||C.w,al:'left'});if(s.length<m[1].length||t%1<.55){x.fillStyle=C.y;x.fillRect(104+v,934,11,23)}});
+ const c=at(CP,t)[1];if(c){const f='600 41px K';wrap(c,f,600).forEach((l,i)=>{x.font=f;x.textAlign='left';x.textBaseline='middle';let X=60;const sp=x.measureText(' ').width;for(const w of l.split(' ')){x.fillStyle=/[\d½]/.test(w)?C.y:C.w;x.fillText(w,X,capY+i*49);X+=x.measureText(w).width+sp}})}};
+export const caps=(K,text)=>{const L=[[0,'']];K.cues.slice(0,-1).forEach(([a,b,p],i)=>{let t=p;const n=text[i].length;for(const q of text[i].split('|')){L.push([t,q]);t+=(b-a)*q.length/n}const nx=K.cues[i+1][2];if(nx-(p+b-a)>.8)L.push([p+b-a+.4,''])});if(text.length!=K.cues.length-1)throw Error('caption count '+text.length);return L};
+export const img=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(Error('missing '+u));i.src=u});

@@ -7,3 +7,14 @@
 - **Accuracy:** label exaggerated visuals as illustrations; show units with every number
 - **Hashtags:** #AnongSukat #MeasureTheWorld #ExploreDiscoverBeAmazed #AmazingFacts #ScienceForEveryone #EducationalReels #LearnSomethingNew
 - **Colors:** yellow #FFC91F, ink #17211C, red #D8321F, white. **Fonts:** Archivo Black, Archivo.
+
+## ARKI-BOY (new page name and look, chosen by the owner on 2026-12-27)
+Used so far for the floor tiles Reel. Episodes 1 to 10 still carry the Anong Sukat look above.
+
+- **Look:** near-black drawing space with a perspective grid, glowing CAD lines, dimension lines, a crosshair and a command line. The object is drawn first, then built, then shown as a realistic 3D render.
+- **Colors:** background #06080A, lines #E9F2F3, yellow #FFC82E for the brand and highlights, cyan #35D0FF for glass and tiles, green #4BE08A for correct answers and dimensions, red #FF5240 for mistakes. **Fonts:** Chakra Petch, JetBrains Mono.
+- **Music:** serious thinking music: slow felt piano, low pad and a soft clock tick, 84 beats a minute. One silence before the reveal.
+- **Voice:** same narrator, firmer and more like a teacher.
+- **People:** no host or avatar. The page should not call itself an architect or offer architectural services unless a licensed architect is behind it (Republic Act 9266; exact section still to be checked in the official text).
+- **Closing line:** Kuwentahin natin! **Hashtag:** #ArkiBoy
+- **How it is made:** `tools/render/a01.html` (drawing), `tools/arki/room.py` (Blender room), `tools/arki/orbit.py` (camera move), `tools/arki/a01_score.py` (voice, music, sounds). Uses the Blender Motion Graphics Skill by Seif Hashish (MIT) in `.claude/skills/blender-motion-graphics`.

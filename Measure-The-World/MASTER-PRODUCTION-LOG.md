@@ -49,3 +49,11 @@ FFmpeg with H.264 and AAC is available. Blender is not. Proposed alternative: Th
 - Final: `renders/finals/PRACTICAL-01-Floor-Tiles.mp4`, 95.4 s, 1440 x 2560, 30 fps, H.264 and AAC, -15.8 LUFS, peak -4.2 dBFS. No black frames, no freeze of 2 s or more. Frames sampled across the whole video and at every join were viewed. Nobody has listened to the audio yet.
 - Thumbnail in `renders/thumbnails`, upload text in `exports/captions/Anong-Sukat-Floor-Tiles-Reel.txt`.
 - EP11 to EP20 are still waiting for approval.
+
+### Arki-Boy version of the floor tiles Reel
+- 2026-12-27: Owner chose a new page name (Arki-Boy) and look: black CAD-style 3D drawing that turns realistic once it is built, serious thinking music, firmer teaching voice. Owner also asked to install and use the Blender Motion Graphics Skill (Seif Hashish, MIT, commit 59b40dd). Its scripts were read first: no network access, no credentials, nothing runs by itself, no hidden characters. Installed in `.claude/skills/blender-motion-graphics`.
+- Narration retaken with the approved words and new delivery tags: 570.5 credits. Total for this Reel 1,096.5 of the 1,100 approved.
+- Final: `renders/finals/PRACTICAL-01-Floor-Tiles-ArkiBoy.mp4`, 97.1 s, 1440 x 2560, 30 fps, H.264 and AAC, -14.6 LUFS, true peak under -1 dBTP. No black stretch, nothing still for over a second, no unwanted flashes. The skill's checker marks the first frame as dark; that is the black theme. Frames across the whole video, the ending and the joins were viewed. Nobody has listened to the audio yet.
+- The earlier Anong Sukat version is kept unchanged.
+- Thumbnail: `renders/thumbnails/PRACTICAL-01-Floor-Tiles-ArkiBoy.jpg`. Upload text: `exports/captions/Arki-Boy-Floor-Tiles-Reel.txt`.
+- EP11 to EP20 are still waiting for approval.

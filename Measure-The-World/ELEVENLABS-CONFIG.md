@@ -24,7 +24,11 @@ Batch 1 narration: 2,936 characters for one take. Allowing for samples and retak
 | 2026-12-24 | EP09 | one take | 304 quoted | Owner, up to 2,000 for EP06 to EP10 |
 | 2026-12-24 | EP10 | one take | 320 quoted | Owner, up to 2,000 for EP06 to EP10 |
 | 2026-12-27 | PRACTICAL-01 floor tiles | 1,053 | 526 charged | Owner, up to 1,100 for this Reel |
+| 2026-12-27 | PRACTICAL-01 firm retake (Arki-Boy) | 1,141 with delivery tags | 570.5 charged | Same 1,100 limit; 1,096.5 used in all |
 
 Batch 2 moved the balance by 1,536 credits (7,600 of 31,790 used).
 
 After PRACTICAL-01 the balance read 13,170 of 31,790 used (18,620 left). This project's recording explains 526 of the 4,762 used since the last reading. The account also holds completed recordings of other Filipino scripts dated 2026-12-25 that were not made by this project; the owner has been told.
+
+## Arki-Boy reading
+Same voice and model as before. The firmer, teaching tone comes from delivery tags in the script (`tools/arki/narration-firm.py`); the spoken words match the approved script.
