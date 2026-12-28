@@ -1,0 +1,84 @@
+﻿ARKI-BOY: ROOM PAINT REEL, SCRIPT
+Ilang litro ng pintura ang kailangan sa kuwarto mo?
+Hook > Problem > Solution > Problem > Solution > What if > Solution > The house you wanted
+
+Status: FOR APPROVAL. Not recorded yet. Voice: Ramon - Steady and Heartfelt.
+
+==================================================
+1. HOOK
+==================================================
+Narration: Magpipintura ka ng kuwarto? Huwag muna! Baka kulang ka ng ten liters.
+Visual: Paint cans are drawn in lines. A red stop mark lands and '10 L' fills the screen.
+Text on screen: KULANG NG 10 LITERS?
+
+==================================================
+2. PROBLEM 1
+==================================================
+Narration: Four meters by three meters ang kuwarto mo. Twelve square meters. Kaya one can lang ang binili mo, four liters. Mali!
+Visual: The floor lights up as 12 m² and one can lands beside it. Red cross.
+Text on screen: 12 m² = 1 can? ✕
+
+==================================================
+3. SOLUTION 1
+==================================================
+Narration: Sahig ang twelve square meters. Pader ang pipinturahan! Paikot ng kuwarto, fourteen meters. Times two point four meters na taas: thirty-three point six square meters. Minus ang pinto at bintana: mga thirty square meters.
+Visual: The four walls fold out flat into one long strip, 14 m by 2.4 m. The door and window are cut out.
+Text on screen: 14 × 2.4 = 33.6 m² | − pinto at bintana = 30.4 m² ✓
+
+==================================================
+4. PROBLEM 2
+==================================================
+Narration: Kaya ng one can ang mga thirty square meters. Pero kulang pa rin! One coat pa lang iyan.
+Visual: One can rolls across the strip, but the gray wall still shows through.
+Text on screen: 1 coat lang? ✕
+
+==================================================
+5. SOLUTION 2
+==================================================
+Narration: Sa bagong pader: one coat ng primer, plus two coats ng pintura. Five liters ng primer, nine liters ng pintura. Fourteen liters lahat!
+Visual: Three layers slide onto the wall one after another. The cans line up: 5 L and 9 L.
+Text on screen: PRIMER 5 L + PINTURA 9 L = 14 L ✓ | Small: 30.4 ÷ 25 × 4 = 4.9 → 5 | 30.4 × 2 ÷ 30 × 4 = 8.1 → 9
+
+==================================================
+6. WHAT IF
+==================================================
+Narration: Paano kung bago pa ang semento, at pininturahan mo agad? Puwedeng bumula at matuklap ang pintura!
+Visual: The fresh wall is dark and damp. Paint goes on, bubbles rise, and a strip peels off.
+Text on screen: PAANO KUNG BASA PA ANG PADER?
+
+==================================================
+7. SOLUTION 3
+==================================================
+Narration: Patuyuin muna nang fourteen to twenty-eight days. Dapat malinis at tuyo ang pader bago magpintura.
+Visual: A calendar runs from day 1 to day 28 while the wall turns from dark to light gray. Green check.
+Text on screen: 14 TO 28 DAYS ✓ | MALINIS AT TUYO ✓
+
+==================================================
+8. THE HOUSE
+==================================================
+Narration: At ito na, ang bahay na gusto mo! Sakto ang pintura, at ikaw ang pumili ng kulay. Anong kulay ang gusto mo? I-comment pati ang haba, lapad, at taas ng kuwarto. Kuwentahin natin!
+Visual: No voice at first: walls, roof, paint and furniture build up from the drawing, then the lights come on in a finished, realistic house. The walls change through several colours.
+Text on screen: 5 L PRIMER | 9 L PINTURA | ARKI-BOY
+
+==================================================
+SOURCES
+==================================================
+1. One 4-liter can covers about 25 to 30 sq m as primer and 30 to 35 sq m as topcoat, for each coat
+   Boysen, Permacoat Latex product page, Theoretical Coverage. Read in full on 2026-12-28.
+   https://www.boysen.com.ph/products/boysen-permacoat-latex
+   Limit: One product, and a theoretical figure. Rough walls need more. The script uses the low end and names no brand.
+
+2. New concrete: one primer coat, then a 2nd and 3rd coat of paint
+   Same page, painting schedule for new concrete.
+   https://www.boysen.com.ph/products/boysen-permacoat-latex
+   Limit: Repainting an old wall can need less.
+
+3. Let new concrete dry 14 to 28 days; the wall must be clean and dry
+   Same page: 14-28 days under normal weather conditions. A neutralizer is not needed if the concrete has cured for more than 28 days.
+   https://www.boysen.com.ph/products/boysen-permacoat-latex
+   Limit: If painting before 28 days, follow the maker's advice on the neutralizer. Rainy weather can take longer.
+
+4. Paint on a damp wall can bubble and peel
+   Bob Vila (read): trapped moisture makes water-filled bubbles in paint. Benjamin Moore lists painting a damp surface as a cause of blistering; Sherwin-Williams links moisture and new cement to blistering and peeling.
+   https://www.bobvila.com/articles/paint-bubbling/
+   Limit: The Benjamin Moore and Sherwin-Williams pages were seen only as search extracts, so the script says 'puwedeng'.
