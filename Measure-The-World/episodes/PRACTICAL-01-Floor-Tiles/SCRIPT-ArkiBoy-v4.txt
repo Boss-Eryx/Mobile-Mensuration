@@ -1,0 +1,93 @@
+﻿ARKI-BOY: FLOOR TILES REEL, VERSION 4 SCRIPT
+Hook > Problem > Solution > Problem > Solution > What if > Solution > The house you wanted
+
+Status: FOR APPROVAL. Not recorded yet. Voice: Ramon - Steady and Heartfelt.
+
+==================================================
+1. HOOK
+==================================================
+Narration: Bibili ka ng tiles? Huwag muna! Baka kulang ka ng seventy-one.
+Visual: Boxes of tiles are drawn in lines. A red stop mark lands and the number 71 fills the screen.
+Text on screen: KULANG NG 71 TILES?
+
+==================================================
+2. PROBLEM 1
+==================================================
+Narration: Four meters by three meters ang kuwarto mo. Twelve square meters. Kaya twelve tiles ang binili mo. Mali!
+Visual: Twelve tiles cover only one corner of the room. Red cross.
+Text on screen: 12 m² = 12 tiles? ✕
+
+==================================================
+3. SOLUTION 1
+==================================================
+Narration: Magkaiba ang square meter at ang tile. Ang forty by forty centimeters na tile, zero point one six square meter lang. Twelve divided by zero point one six: seventy-five tiles.
+Visual: One tile sits inside a one-metre square, then tiles sweep across the floor up to 75.
+Text on screen: 12 ÷ 0.16 = 75 tiles ✓
+
+==================================================
+4. PROBLEM 2
+==================================================
+Narration: Seventy-five na ang binili mo. Pero kulang pa rin! May puputulin sa gilid, at may puwedeng mabasag.
+Visual: Top view: the last column is cut at the wall. One tile cracks.
+Text on screen: 75 tiles, kulang pa rin? ✕
+
+==================================================
+5. SOLUTION 2
+==================================================
+Narration: Plus ten percent: eighty-three tiles. Kung six tiles ang laman ng box, fourteen boxes. Laging i-round up.
+Visual: Eight spare tiles drop on the pile, then the tiles pack into boxes. Small line: Karaniwang nasasayang: 2.5% to 8% (Chen et al., 2002).
+Text on screen: 75 + 10% = 83 tiles | 83 ÷ 6 = 14 boxes ✓
+
+==================================================
+6. WHAT IF
+==================================================
+Narration: Paano kung maubusan ka habang nagkakabit? Bumalik ka sa tindahan, pero ibang batch na. Puwedeng magkaiba ang kulay!
+Visual: The floor is almost done, with a hole left. New tiles of a different shade drop in.
+Text on screen: PAANO KUNG MAUBUSAN KA?
+
+==================================================
+7. SOLUTION 3
+==================================================
+Narration: Bilhin nang sabay-sabay ang fourteen boxes. Pareho dapat ang batch number. Hanapin din ang PS mark o ICC sticker.
+Visual: All the boxes line up with the same batch number, and the two tags appear.
+Text on screen: SAME BATCH ✓ | PS MARK o ICC STICKER ✓
+
+==================================================
+8. THE HOUSE
+==================================================
+Narration: At ito na, ang bahay na gusto mo! Sakto ang tiles, at pareho ang kulay. Gaano kalaki ang kuwarto mo? I-comment ang haba at lapad. Kuwentahin natin!
+Visual: No voice at first: walls, roof, paint and furniture build up from the drawing, then the lights come on in a finished, realistic house. The camera moves in to the tiled room.
+Text on screen: 83 TILES | 14 BOXES | ARKI-BOY
+
+==================================================
+SOURCES (opened and read on 2026-12-27)
+==================================================
+1. Measured tile waste
+   Average tile waste on site: USA 6.5%, UK 5.0%, Brazil 8.0%, Seoul 2.5%, Hong Kong 6.3%. Table A in Mehmet Baytan, Origins and Magnitude of Waste in the Turkish Construction Industry, METU, 2007, taken from Chen et al., 2002.
+   https://open.metu.edu.tr/bitstream/handle/11511/16839/index.pdf
+   Limit: Read the thesis, not the 2002 paper it quotes. Older figures, and none are from the Philippines.
+
+2. 10% extra; up to 20% for diagonal
+   Bob Vila: 10 percent more than calculated, up to 20 percent for a diagonal or herringbone pattern.
+   https://www.bobvila.com/articles/how-much-tile-do-i-need/
+   Limit: Trade advice, not a law or a standard.
+
+3. 10% extra; 15% for diagonal
+   cle tile: 10% more, 15% for diagonal layouts (another part of the same page says up to 25%).
+   https://www.cletile.com/blogs/cle-education/how-much-extra-tile-to-buy
+   Limit: Trade advice. For comparison, Wilcon recommends at least 7%.
+
+4. Six 40 x 40 cm tiles in a box
+   Wilcon product page: size 40x40cm, packaging 6 pc/box, and at least 7% extra recommended.
+   https://shop.wilcon.com.ph/outdoor-floor-tile-283700000005.html
+   Limit: One product. Other brands can differ, so the script says 'kung'.
+
+5. Same batch, same colour
+   Marazzi: slight variations in shade are normal from one production run to the next; buy the same shade.
+   https://www.marazziusa.com/consumer-assets/faqs
+   Limit: Manufacturer's guidance.
+
+6. PS mark or ICC sticker; batch number and number of tiles on the box
+   DTI Department Administrative Order 20-09, series of 2020: Rule 10 lists the box markings; Rule 25.8 says only tiles bearing a valid PS Mark or ICC Sticker shall be distributed in the local market. Ceramic tiles are on the current BPS mandatory list.
+   https://bps.dti.gov.ph/product-certification/list-of-products-under-mandatory-certification
+   Limit: Read the full order. Later circulars (MC 21-02, 21-12, 21-29, 22-01) are listed by BPS but were not opened.
