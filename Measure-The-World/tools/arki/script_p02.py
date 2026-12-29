@@ -23,7 +23,7 @@ T="\n\n".join(s[1] for s in S);P=re.sub(r'\[.*?\] ?','',T)
 assert not re.findall(FIL,P.lower()),re.findall(FIL,P.lower())
 if __name__=='__main__':
     vg=len(re.findall('[aeiou]+',P.lower()));cuts=json.load(open('episodes/PRACTICAL-01-Floor-Tiles/narration/full-ramon-cuts.json'));rate=sum(len(re.findall('[aeiou]+',c[0].lower())) for c in cuts)/cuts[-1][2]
-    o=["ARKI-BOY: ROOM PAINT REEL, SCRIPT","Ilang litro ng pintura ang kailangan sa kuwarto mo?","Hook > Problem > Solution > Problem > Solution > What if > Solution > The house you wanted","","Status: FOR APPROVAL. Not recorded yet. Voice: Ramon - Steady and Heartfelt.",""]
+    o=["ARKI-BOY: ROOM PAINT REEL, SCRIPT","Ilang litro ng pintura ang kailangan sa kuwarto mo?","Hook > Problem > Solution > Problem > Solution > What if > Solution > The house you wanted","","Status: APPROVED by the owner on 2026-12-28 and recorded. Voice: Ramon - Steady and Heartfelt.",""]
     for i,(k,v,vis,tx) in enumerate(S,1):o+=["="*50,f"{i}. {k}","="*50,"Narration: "+re.sub(r'\[.*?\] ?','',v),"Visual: "+vis,"Text on screen: "+tx,""]
     o+=["="*50,"SOURCES","="*50]
     for i,(c,w,u,x) in enumerate(SRC,1):o+=[f"{i}. {c}","   "+w,"   "+u,"   Limit: "+x,""]
