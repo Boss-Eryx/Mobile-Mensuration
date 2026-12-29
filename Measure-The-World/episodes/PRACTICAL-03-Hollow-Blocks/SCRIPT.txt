@@ -1,0 +1,84 @@
+﻿ARKI-BOY: HOLLOW BLOCKS REEL, SCRIPT
+Ilang hollow blocks ang kailangan sa kuwarto mo?
+Hook > Problem > Solution > Problem > Solution > What if > Solution > The house you wanted
+
+Status: FOR APPROVAL. Not recorded yet. Voice: Ramon - Steady and Heartfelt.
+
+==================================================
+1. HOOK
+==================================================
+Narration: Magpapatayo ka ng kuwarto? Huwag muna! Baka kulang ka ng two hundred fifty hollow blocks.
+Visual: A few hollow blocks are drawn in lines. A red stop mark lands and the number 250 fills the screen.
+Text on screen: KULANG NG 250?
+
+==================================================
+2. PROBLEM 1
+==================================================
+Narration: Four meters by three meters ang kuwarto mo. Twelve square meters. Kaya one hundred fifty hollow blocks ang binili mo. Mali!
+Visual: The floor lights up as 12 m² and 150 blocks land beside it. Red cross.
+Text on screen: 12 m² × 12.5 = 150? ✕
+
+==================================================
+3. SOLUTION 1
+==================================================
+Narration: Sahig ang twelve square meters. Pader ang itatayo! Paikot, fourteen meters. Times two point four meters na taas, minus ang pinto at bintana: mga thirty square meters. Twelve point five blocks bawat square meter: three hundred eighty-one hollow blocks.
+Visual: The four walls fold out into one strip and the door and window are cut out. Blocks then fill it row by row while the counter climbs to 381.
+Text on screen: 33.6 − pinto at bintana = 30.42 m² | 30.42 × 12.5 = 380.25 → 381 ✓
+
+==================================================
+4. PROBLEM 2
+==================================================
+Narration: Three hundred eighty-one na ang binili mo. Pero kulang pa rin! May mababasag, at may puputulin sa kanto.
+Visual: One block cracks as it lands. Another is cut in half at the corner.
+Text on screen: 381, kulang pa rin? ✕
+
+==================================================
+5. SOLUTION 2
+==================================================
+Narration: Plus five percent: four hundred hollow blocks!
+Visual: Extra blocks drop on the pile and the counter stops at 400.
+Text on screen: 381 + 5% = 400 ✓
+
+==================================================
+6. WHAT IF
+==================================================
+Narration: Paano kung lumindol, at four-inch na blocks at manipis na bakal ang ginamit mo? Sa actual test, gumuho ang ganitong bahay!
+Visual: The drawn house shakes. Cracks run along the joints and the walls fall.
+Text on screen: PAANO KUNG LUMINDOL? | Small: Imai et al., 15WCEE (2012)
+
+==================================================
+7. SOLUTION 3
+==================================================
+Narration: Six-inch na hollow blocks ang gamitin. Ten millimeter na bakal: patayo, bawat forty centimeters. Pahiga, bawat sixty centimeters. At magpagawa ng plano sa engineer.
+Visual: A see-through wall shows the steel bars sliding in, upright and across, with their spacing. Green check.
+Text on screen: 6-INCH ✓ | 10 mm: 40 cm patayo, 60 cm pahiga ✓
+
+==================================================
+8. THE HOUSE
+==================================================
+Narration: At ito na, ang bahay na gusto mo! Sakto ang hollow blocks, at tama ang bakal. Gaano kalaki ang kuwarto mo? I-comment ang haba, lapad, at taas. Kuwentahin natin!
+Visual: No voice at first: the walls rise block by block, then plaster, roof, paint and furniture, until the lights come on in a finished, realistic house.
+Text on screen: 30.42 m² | 400 BLOCKS | ARKI-BOY
+
+==================================================
+SOURCES (opened and read on 2026-12-29)
+==================================================
+1. 12.5 blocks for each square meter
+   Arithmetic: one block face is 40 × 20 cm, or 0.08 sq m, and 1 ÷ 0.08 = 12.5. The AEDO Construction estimating page gives the same figure.
+   https://aedoconstruction.com/blog/chb-quantity-estimator-philippines/
+   Limit: For 40 × 20 cm blocks, joints included. One room only: inside walls of the house, columns and beams are not counted.
+
+2. Plus 5 percent for waste and breakage
+   CMHA (US concrete masonry association) TEK 04-02A: a 5 percent allowance for waste and breakage. AEDO: 5% for a regular wall, 8 to 10% with many corners or cuts.
+   https://www.cmha.org/resource/tek-04-02a/
+   Limit: A rule of thumb. Weak blocks or a complicated plan need more.
+
+3. A house of 4-inch blocks with thin bars collapsed in a real shaking test
+   15th World Conference on Earthquake Engineering, paper 0832 (2012): Model B, 4-inch blocks with 6 mm bars, collapsed completely; Model A, 6-inch blocks with 10 mm bars, survived strong shaking with minor damage.
+   https://wcee.nicee.org/wcee/article/WCEE2012_0832.pdf
+   Limit: Two full-size test houses, repeated very strong shaking. Block size and bars were not the only differences between them.
+
+4. 6-inch blocks; 10 mm bars every 40 cm upright and every 60 cm across
+   Rappler on the PHIVOLCS and JICA house checklist, and the same test paper (Model A).
+   https://www.rappler.com/moveph/50984-checklist-earthquake-ready-house/
+   Limit: General guidance for small houses of hollow blocks, not a design. The script tells people to have an engineer make the plan.
