@@ -169,4 +169,5 @@ if MASK:
         t=m.node_tree;t.nodes.clear() if m.name!='glass' else None
         if m.name=='glass':continue
         o=t.nodes.new('ShaderNodeOutputMaterial');e=t.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(1,1,1,1) if m.name=='ext' else (0,0,0,1);t.links.new(e.outputs[0],o.inputs[0])
+tail=tail.replace('math.radians(32)','2*math.atan(math.tan(math.radians(16))/float(os.environ.get("ZOOM",1)))')   # ZOOM=.7 is a wider lens from the same spot
 exec('r=S.render'+tail.split('r=S.render',1)[1].replace("c.max_bounces=6","c.max_bounces=5;c.transparent_max_bounces=12").replace('S.view_settings.exposure=.45','S.view_settings.exposure=.45').replace("'AgX - Medium High Contrast'","'AgX - Medium High Contrast'") if not MASK else 'r=S.render'+tail.split('r=S.render',1)[1].replace('c.use_denoising=True','c.use_denoising=False').replace("S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=.45","S.view_settings.view_transform='Raw'"))
