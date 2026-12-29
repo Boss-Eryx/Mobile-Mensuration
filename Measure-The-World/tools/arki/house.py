@@ -1,10 +1,10 @@
 """The whole house for the end of the Arki-Boy Reels: an 8 x 6 m Filipino bungalow whose front right room is the 4 x 3 m bedroom of the lessons.
 python house.py OUT STAGE WIDTH SPP CAM...   (same cameras and axes as room.py)
-STAGE: slab | block:C (first C courses; 24 for all) | plaster | h:K   K 0 paint, floor, doors and windows; 1 sala; 2 kitchen; 3 bedrooms and bath; 4 roof; 5 garden; 6 lights on | mask:K (white where the outside paint shows)
+STAGE: bare:K (the block walls standing in the finished garden) | slab | block:C (first C courses; 24 for all) | plaster | h:K   K 0 paint, floor, doors and windows; 1 sala; 2 kitchen; 3 bedrooms and bath; 4 roof; 5 garden; 6 lights on | mask:K (white where the outside paint shows)
 The outside paint is rendered white; orbit_house.py and the page tint it, so one render serves every colour."""
 import sys,os
 src=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'room.py')).read();a,b=src.index('H=2.4;T=.12'),src.index('# light: sun');exec(src[:a])
-MASK=stage=='mask';K={'slab':-3,'block':-2,'plaster':-1,'h':KN,'mask':KN}[stage];HC=.2*KN if stage=='block' and KN<8*3 else 99
+MASK=stage=='mask';K={'slab':-3,'block':-2,'plaster':-1,'h':KN,'mask':KN,'bare':KN}[stage];BARE=stage=='bare';HC=.2*KN if stage=='block' and KN<8*3 else 99
 H=2.7;X0,X1,Y0,Y1=-4,4,-3,3;t2=.075;R=random.Random(7)
 E=lambda m,c,s:(m.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].__setattr__('default_value',(*c,1)),m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].__setattr__('default_value',s))
 def wall(ax,at0,at1,a0,a1,m,ops=(),h=H,z0=0):
@@ -14,11 +14,11 @@ def wall(ax,at0,at1,a0,a1,m,ops=(),h=H,z0=0):
     for p,q,z,w in sorted(ops):put(c,p,z0,h);put(p,q,z0,z);put(p,q,w,h);c=q
     put(c,a1,z0,h)
 con=mat('conc',(.5,.5,.5),.88,noiseM('85888a','a3a4a2',7,.3,.005))
-if stage=='block':ex=mat('bx',(.5,.5,.5),.92,chbM(0));ey=mat('by',(.5,.5,.5),.92,chbM(1));ix,iy=ex,ey
+if stage in('block','bare'):ex=mat('bx',(.5,.5,.5),.92,chbM(0));ey=mat('by',(.5,.5,.5),.92,chbM(1));ix,iy=ex,ey
 elif stage=='plaster':ex=ey=ix=iy=plaster('palitada','#b9b8b3','#a3a29d','#8d8c87')
 elif os.environ.get('EXT'):ex=ey=plaster('ext',*os.environ['EXT'].split(','))   # a fixed outside colour, for Reels that do not repaint
 else:ex=ey=plaster('ext','#d9d9d9','#cfcfcf','#c2c2c2')
-if stage not in('block','plaster'):ix=iy=plaster('int','#eee6d8','#e6dccb','#d8ccb8')
+if stage not in('block','plaster','bare'):ix=iy=plaster('int','#eee6d8','#e6dccb','#d8ccb8')
 FRONT=[(-1.25,-.3,0,2.1),(-3.35,-1.75,.85,2.1),(1.05,2.95,.85,2.1)];RIGHT=[(-2.2,-.8,.85,2.1),(.95,2.2,.95,2.1)];LEFT=[(-2.1,-.7,.85,2.1),(1.2,2.2,1.1,2.1)];BACK=[(-3.2,-1.5,1.1,2.1),(.6,1.2,1.5,2.1),(2.3,3.4,.95,2.1)]
 SL=math.tan(math.radians(21));RZ=H+3*SL
 box((X0-.12,Y0-.12,-.32),(X1+.12,Y1+.12,-.01),con);box((-3.7,-4.75,-.32),(.15,-3.1,-.03),con)
@@ -28,7 +28,7 @@ if K>=-2:
     wall('y',-.06,.06,Y0+2*t2,Y1-2*t2,iy,[(-.95,-.15,0,2.1),(.35,1.05,0,2.1)]);wall('x',-.06,.06,.06,X1-2*t2,ix,[(1.9,2.7,0,2.1)]);wall('y',1.65,1.75,.06,Y1-2*t2,iy)
     for x0,x1 in((X1-.15,X1),(X0,X0+.15)) if HC>H else ():   # gable ends
         v=[(x,y,z) for x in(x0,x1) for y,z in((Y0,H),(Y1,H),(0,RZ))];o=mesh(v,[(0,2,1),(3,4,5),(0,1,4,3),(1,2,5,4),(2,0,3,5)],ey,'gable',False)
-if K>=0:
+if K>=0 and not BARE:
     alu=mat('alu',lin('1d2023'),.35,Metallic=.6);oak=oakS('oak','#ad7f52','#7c5631');dk=oakS('walnut','#6d4830','#4a2e1c');wh=mat('white',lin('f3f0e9'),.4);narra=oakS('narra','#8a5432','#5f3620')
     # floor of 40 cm tiles
     box((X0+.1,Y0+.1,-.012),(X1-.1,Y1-.1,-.002),mat('grout',lin('57534d'),.9));tm=mat('tile',(.8,.8,.78),.13,tileM,Coat_Weight=.35,Coat_Roughness=.05)
@@ -63,7 +63,7 @@ if K>=0:
     base=mat('base',lin('54585a'),.9,noiseM('4c5052','5f6365',14,.4,.006))
     for a_,b_ in(((X0-.02,Y0-.022,-.01),(-1.32,Y0,.32)),((-.23,Y0-.022,-.01),(X1+.02,Y0,.32)),((X1,Y0-.02,-.01),(X1+.022,Y1+.02,.32))):box(a_,b_,base)
 gr=lambda c,q=.6:mat('m'+c,lin(c),q)
-if K>=1:   # sala
+if K>=1 and not BARE:   # sala
     sofa=cloth('sofa','#6d7f86','#56666d');rug=cloth('rug','#d8c7a6','#bfa986');cus=cloth('cus','#d08a4a','#bb7236')
     box((-3.3,-2.35,.006),(-.95,-.75,.02),rug,.006);soft((-3.78,-2.5,.12),(-2.95,-.6,.45),sofa,2,.05);soft((-3.8,-2.55,.12),(-3.52,-.55,.85),sofa,2,.05)
     for y in(-2.62,-.62):soft((-3.78,y,.12),(-2.95,y+.17,.62),sofa,2,.05)
@@ -72,7 +72,7 @@ if K>=1:   # sala
     for x in(-2.45,-1.85):
         for y in(-1.85,-1.2):box((x,y,0),(x+.05,y+.05,.3),alu)
     board((-.5,-2.5,.08),(-.1,-1.05,.5),dk,.008,'y');box((-.2,-2.35,.75),(-.14,-1.2,1.42),gr('0b0d0f',.15),.006)
-if K>=2:   # kitchen and dining
+if K>=2 and not BARE:   # kitchen and dining
     top=mat('top',lin('3b3d40'),.25,noiseM('33363a','4c4f52',30,.1,.002))
     box((-3.82,2.2,.02),(-1.0,2.82,.86),wh,.004);box((-3.84,2.16,.86),(-.98,2.84,.9),top,.004);box((-3.82,.95,.02),(-3.22,2.2,.86),wh,.004);box((-3.84,.93,.86),(-3.2,2.2,.9),top,.004);box((-2.6,2.3,.895),(-1.95,2.68,.905),alu,.02);box((-3.7,1.3,.9),(-3.3,1.85,.915),gr('0c0d0f',.1),.01)
     box((-.85,2.12,.02),(-.2,2.8,1.75),mat('ref',lin('b9bec2'),.25,Metallic=.8),.02);box((-2.55,.35,.71),(-1.15,1.2,.76),oak,.012)
@@ -82,7 +82,7 @@ if K>=2:   # kitchen and dining
         box((x-.2,y-.02 if y<0 else y,.42),(x+.2,y+.36 if y<0 else y+.38,.46),dk,.01);yb=y-.04 if y<0 else y+.36;box((x-.2,yb,.46),(x+.2,yb+.035,.9),dk,.01)
         for p in(x-.18,x+.14):
             for q in(y,y+.31):box((p,q,0),(p+.04,q+.04,.42),dk)
-if K>=3:   # bedrooms and bath
+if K>=3 and not BARE:   # bedrooms and bath
     sh=cloth('sheet','#ece7dc','#dcd5c7');pil=cloth('pillow','#f5f1e8','#e6dfd2')
     def bed(x0,y0,x1,y1,c):
         bl=mat('bl'+c,lin(c),.92,noiseM(c,c,70,.5,.003));box((x0-.02,y0-.02,.08),(x1+.02,y1,.3),oak,.012);box((x0-.04,y1,0),(x1+.04,y1+.06,.95),oak,.012);soft((x0,y0,.27),(x1,y1-.01,.52),sh,2,.06);soft((x0-.025,y0-.02,.36),(x1+.025,y0+(y1-y0)*.62,.55),bl,2,.05);w=(x1-x0)
@@ -91,7 +91,7 @@ if K>=3:   # bedrooms and bath
     for x in(1.0,3.02):box((x,-.55,.02),(x+.4,-.12,.48),dk,.006)
     board((.09,-2.8,.05),(.62,-1.1,2.0),dk,.006);box((1.84,2.2,.02),(2.4,2.8,1.7),dk,.006)
     cer=mat('ceramic',lin('f7f7f5'),.12);box((.95,2.35,0),(1.35,2.8,.4),cer,.05);box((.95,2.65,.4),(1.35,2.82,.8),cer,.03);box((.12,1.9,.55),(.5,2.45,.85),cer,.04)
-if K>=4:   # roof: ribbed long-span sheets on steel, white ceiling and fascia, and the porch
+if K>=4 and not BARE:   # roof: ribbed long-span sheets on steel, white ceiling and fascia, and the porch
     rf=mat('roof',lin('3a4046'),.42,noiseM('343a40','434a51',5,.05,.002),Metallic=.35);ov=.62;ry=3+ov;zl=RZ-ry*SL
     for sg in(-1,1):
         v=[];f=[];n_=0;xs=[];x=X0-ov

@@ -1,0 +1,49 @@
+ARKI-BOY: HOLLOW BLOCKS REEL (VOICE: RAMON)
+
+VIDEO FILE
+PRACTICAL-03-Hollow-Blocks-ArkiBoy.mp4
+
+REEL TITLE
+Ilang hollow blocks ang kailangan sa kuwarto mo?
+
+DESCRIPTION AND HASHTAGS (copy everything between the lines)
+--------------------------------------------------
+Magpapatayo ka ng kuwarto? Huwag muna! Baka kulang ka ng 250 hollow blocks. 😱
+
+Panoorin mula drawing hanggang matapos ang buong bahay. 📐🏠
+
+✅ Sukatin ang pader, hindi ang sahig: paikot × taas
+✅ Minus ang pinto at bintana
+✅ × 12.5 hollow blocks bawat square meter
+✅ Plus 5% para sa basag at putol, tapos i-round up
+✅ 6-inch na hollow blocks at 10 mm na bakal
+✅ Magpagawa ng plano sa engineer
+
+I-save mo ito bago magpatayo. Gaano kalaki ang kuwarto mo? I-comment ang haba, lapad, at taas, at kuwentahin natin!
+
+#ArkiBoy #HollowBlocks #CHB #BahayTips #PagpapatayoNgBahay #EarthquakeReady #MathTagalog #KuwentahinNatin
+--------------------------------------------------
+
+PINNED COMMENT
+Paalala: gabay lang ito, hindi plano. Kailangan pa rin ang haligi, biga, at pundasyon, at engineer ang magsasabi ng tamang bakal para sa bahay mo. 🏠
+Halimbawa sa video: isang kuwarto, 4 m × 3 m, 2.4 m ang taas, may isang pinto at isang bintana. Kung maraming kanto, plus 8% to 10%. I-comment ang haba, lapad, at taas ng kuwarto mo. Kuwentahin natin! 👇
+
+HOW TO ANSWER COMMENTS
+1. (Haba + lapad) × 2 = paikot
+2. Paikot × taas = sukat ng pader
+3. Minus ang pinto at bintana (halimbawa: pinto 1.64, bintana 1.54)
+4. × 12.5 = ilang hollow blocks
+5. × 1.05, tapos i-round up
+
+Halimbawa: 5 m × 4 m na kuwarto, 2.4 m ang taas, 1 pinto, 1 bintana
+18 × 2.4 = 43.2, minus 3.18 = 40.02, × 12.5 = 500.25, × 1.05 = 525.3, kaya 526 hollow blocks.
+(Pareho ang bilang sa 4-inch at 6-inch: 40 cm × 20 cm ang mukha ng dalawa.)
+
+SOURCES (kung may magtanong)
+- Bahay na gumuho sa shake test: 15WCEE 2012, paper 0832. 4-inch blocks at 6 mm na bakal ang gumuho. Ang kasama nitong bahay, 6-inch blocks at 10 mm na bakal (patayo 40 cm, pahiga 60 cm), ay nakatayo pa rin at kaunti ang sira. May iba pang pagkakaiba ang dalawang bahay, kaya huwag sabihing blocks at bakal lang ang dahilan.
+  https://wcee.nicee.org/wcee/article/WCEE2012_0832.pdf
+- 6-inch blocks, 10 mm na bakal, 40 cm at 60 cm: PHIVOLCS house checklist, ayon sa Rappler.
+  https://www.rappler.com/moveph/50984-checklist-earthquake-ready-house/
+- Plus 5%: CMHA TEK 04-02A (USA) at AEDO Construction (Pilipinas; 8% to 10% kung maraming kanto).
+  https://www.cmha.org/resource/tek-04-02a/
+  https://aedoconstruction.com/blog/chb-quantity-estimator-philippines/

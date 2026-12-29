@@ -29,6 +29,7 @@ Batch 1 narration: 2,936 characters for one take. Allowing for samples and retak
 | 2026-12-27 | PRACTICAL-01 version 3 (voice: Ramon) | 1,303 with delivery tags | 652 charged | Same 1,300 limit; 1,298 used in all |
 | 2026-12-28 | PRACTICAL-02 room paint, voice Ramon, one take | 1,136 with delivery tags | 568 charged | Owner, up to 1,140; 572 unused |
 | 2026-12-29 | PRACTICAL-01 version 4, voice Ramon, one take | 1,056 with delivery tags | 528 charged | Owner, up to 1,060; 532 unused |
+| 2026-12-29 | PRACTICAL-03 hollow blocks, voice Ramon, one take | 1,196 with delivery tags | 598 charged | Owner, up to 1,200; 602 unused |
 
 Batch 2 moved the balance by 1,536 credits (7,600 of 31,790 used).
 
