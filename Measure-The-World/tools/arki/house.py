@@ -16,7 +16,9 @@ def wall(ax,at0,at1,a0,a1,m,ops=(),h=H,z0=0):
 con=mat('conc',(.5,.5,.5),.88,noiseM('85888a','a3a4a2',7,.3,.005))
 if stage=='block':ex=mat('bx',(.5,.5,.5),.92,chbM(0));ey=mat('by',(.5,.5,.5),.92,chbM(1));ix,iy=ex,ey
 elif stage=='plaster':ex=ey=ix=iy=plaster('palitada','#b9b8b3','#a3a29d','#8d8c87')
-else:ex=ey=plaster('ext','#d9d9d9','#cfcfcf','#c2c2c2');ix=iy=plaster('int','#eee6d8','#e6dccb','#d8ccb8')
+elif os.environ.get('EXT'):ex=ey=plaster('ext',*os.environ['EXT'].split(','))   # a fixed outside colour, for Reels that do not repaint
+else:ex=ey=plaster('ext','#d9d9d9','#cfcfcf','#c2c2c2')
+if stage not in('block','plaster'):ix=iy=plaster('int','#eee6d8','#e6dccb','#d8ccb8')
 FRONT=[(-1.25,-.3,0,2.1),(-3.35,-1.75,.85,2.1),(1.05,2.95,.85,2.1)];RIGHT=[(-2.2,-.8,.85,2.1),(.95,2.2,.95,2.1)];LEFT=[(-2.1,-.7,.85,2.1),(1.2,2.2,1.1,2.1)];BACK=[(-3.2,-1.5,1.1,2.1),(.6,1.2,1.5,2.1),(2.3,3.4,.95,2.1)]
 SL=math.tan(math.radians(21));RZ=H+3*SL
 box((X0-.12,Y0-.12,-.32),(X1+.12,Y1+.12,-.01),con);box((-3.7,-4.75,-.32),(.15,-3.1,-.03),con)

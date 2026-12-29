@@ -1,0 +1,148 @@
+<!doctype html><meta charset=utf8><body><script type=module>
+import{PI,C,x,cl,ez,eo,bk,mix,mx,at,cam,P,alpha,ink,segs,path,poly,rectY,loop,boxE,solid,hatch,txt,lab,dim,mark,grid,cross,hud,img,fall,fallT}from"./arki.js";
+// Floor tiles Reel, version 4: hook, problem, solution, problem, solution, what if, solution, then the finished house and its tiled room.
+const K=await(await fetch('a04.json')).json(),SC=K.scenes,w=K.w,LAST=K.last,BT=K.beat,B0=K.build,ORB=K.reveal,HIT=K.hits,[P0,P1]=K.push,Q=new URLSearchParams(location.search),orbN=+(Q.get('orb')||0);
+const REAL='/real/',R={};for(const n of['slab','block4','block8','block11','block24','plaster','h0','h1','h2','h3','h4','h5'])R[n]=await img(REAL+n+'.png').catch(()=>null);const iF=await img(REAL+'floor.png');
+const H=2.4;
+// ---- cameras: [start, seconds, view]
+const A=[.52,.62,18.6,0,.3,0],PLAN=[-PI/2,PI/2,15.6,-.29,0,.05],BX=[.42,.34,15.6,0,1.05,0],VB=[.5,.92,42,-.1,.1,.5],tp=w.putol-1.15,D2=w.div-.15,D4=w.six-.55;
+const KF=[[-9,1,[.30,.30,13.6,0,1.05,0]],[.1,3.4,BX],[SC[1]-.1,.9,A],[SC[2]-.1,1.1,[.5,.78,5.5,.5,.05,0]],[D2-.1,1,A],[tp,1.1,PLAN],[SC[4]-.2,1.1,A],[D4-.2,.9,BX],[SC[5]-.15,1,A],[SC[6]-.15,.9,BX],[B0-.6,1.2,VB]];
+// ---- the room in lines
+const fl=loop(rectY(-2,-1.5,2,1.5)),slab=[[[-2.12,-.12,1.5],[2,-.12,1.5]],[[2,-.12,1.5],[2,-.12,-1.62]],[[2,0,1.5],[2,-.12,1.5]],[[-2.12,0,1.5],[-2.12,-.12,1.5]],[[2,0,-1.62],[2,-.12,-1.62]]];
+const wl=[[[-2,0,-1.5],[-2,H,-1.5]],[[2,0,-1.5],[2,H,-1.5]],[[-2,0,1.5],[-2,H,1.5]],[[-2,H,-1.5],[2,H,-1.5]],[[-2,H,-1.5],[-2,H,1.5]],[[-2.12,0,1.5],[-2.12,H,1.5]],[[2,0,-1.62],[2,H,-1.62]],[[-2.12,H,-1.62],[2,H,-1.62]],[[-2.12,H,-1.62],[-2.12,H,1.5]],[[2,H,-1.5],[2,H,-1.62]],[[-2,H,1.5],[-2.12,H,1.5]],[[2,0,-1.5],[2,0,-1.62]],[[-2,0,1.5],[-2.12,0,1.5]]];
+const zr=(a,b,z)=>loop([[a[0],a[1],z],[b[0],a[1],z],[b[0],b[1],z],[a[0],b[1],z]]),xr=(a,b,X)=>loop([[X,a[1],a[0]],[X,a[1],b[0]],[X,b[1],b[0]],[X,b[1],a[0]]]);
+const win=[...zr([-.1,.95],[1.3,2.05],-1.5),...zr([-.03,1.02],[.57,1.98],-1.56),...zr([.63,1.02],[1.23,1.98],-1.56)],door=[...xr([.15,0],[.95,2.05],-2),...xr([.2,.05],[.9,2.0],-2.03),[[-1.97,1,.24],[-1.97,1,.38]]];
+const arc=[];for(let i=0;i<24;i++){const f=a=>[-2+.8*Math.sin(a),0,.95-.8*Math.cos(a)];arc.push([f(i*PI/48),f((i+1)*PI/48)])}
+const ext=[];for(const[X,Z]of[[-2,-1.5],[2,-1.5],[2,1.5],[-2,1.5]]){const s=Math.sign(X),z=Math.sign(Z);ext.push([[X,0,Z],[X+s*.55,0,Z]],[[X,0,Z],[X,0,Z+z*.55]])}ext.push([[-2,H,-1.5],[-2,H+.45,-1.5]],[[2,H,-1.5],[2,H+.45,-1.5]]);
+const room=(a,k=1,g=1)=>alpha(a,()=>{segs(ext,cl(k*1.6-.3),{c:'#55707D',w:1.1,glow:0,head:0,dash:[7,6]});segs(slab,cl(k*2.2-.2),{w:1.5,glow:.4,c:'#A9B9BF'});segs(fl,cl(k*2.4),{w:2.6,glow:g});segs(wl,cl(k*1.9-.45),{w:2,glow:g*.7,st:.12});segs(win,cl(k*2.6-1.4),{c:C.c,w:2,glow:g*.8,st:.1});segs(door,cl(k*2.6-1.5),{c:C.y,w:2,glow:g*.8,st:.1});segs(arc,cl(k*3-1.9),{c:C.y,w:1.4,glow:0,st:.5,head:0,dash:[5,6]})});
+// ---- tiles: 7.5 x 10 grid of 40 cm squares
+const TL=[];for(let j=0;j<8;j++)for(let i=0;i<10;i++)TL.push({i,j,h:j==7,n:j*10+i,q:rectY(-2+.4*i,-1.5+.4*j,-1.6+.4*i,Math.min(1.5,-1.1+.4*j),.006)});
+const SQ=[];for(let j=0;j<3;j++)for(let i=0;i<4;i++)SQ.push(rectY(-1.97+i,-1.47+j,-1.03+i,-.53+j,.004));
+const lift=(q,y)=>q.map(p=>[p[0],p[1]+y,p[2]]);
+const signed=q=>q.reduce((s,p,i)=>{const n=q[(i+1)%q.length];return s+p[0]*n[1]-n[0]*p[1]},0);
+const onto=(im,shapes)=>{x.save();if(shapes){x.beginPath();for(const s of shapes){let q=s.map(P);if(signed(q)<0)q=q.reverse();q.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath()}x.clip()}x.drawImage(im,0,0,720,1280);x.restore()};
+const hole=o=>o.i>=5&&o.i<=8&&(o.j==4||o.j==5),HO=TL.filter(hole),LAID=TL.filter(o=>!hole(o));
+// ---- boxes of tiles
+const BW=1.5,BH=.34,kahon=(cx,y,k,o={})=>{const h=bk(k),w=BW/2*h,d=.55*h;solid([cx-w,y,-d],[cx+w,y+(BH-.015)*h,d],{glow:.45,...o});if(k>=1&&o.txt!==0){segs([[[cx-.5,y,d],[cx-.5,y+BH-.015,d]],[[cx-.5,y+BH-.015,d],[cx-.5,y+BH-.015,-d]],[[cx-.36,y,d],[cx-.36,y+BH-.015,d]],[[cx-.36,y+BH-.015,d],[cx-.36,y+BH-.015,-d]]],1,{c:'#4C626E',w:1.3,glow:0});face(o.say||'6 PIECES',[cx+.19,y+BH/2,d],.0042,o.tc||C.y)}};
+const face=(s,p,z,c,wt=700)=>{const o=P(p),a=P([p[0]+.1,p[1],p[2]]),b=P([p[0],p[1]-.1,p[2]]);x.save();const u=10*z;x.transform((a[0]-o[0])*u,(a[1]-o[1])*u,(b[0]-o[0])*u,(b[1]-o[1])*u,o[0],o[1]);x.font=wt+' 40px K';x.textAlign='center';x.textBaseline='middle';x.fillStyle=c;x.fillText(s,0,2);x.restore()};
+const slabs=(cx,y,n,k=()=>1,c=C.c,w=.65,d=.47,h=.045,g=.05)=>{for(let i=0;i<n;i++){const q=cl(k(i));if(q>0)alpha(cl(q*2),()=>solid([cx-w,y+i*g+(1-ez(q))*.9,-d],[cx+w,y+i*g+h+(1-ez(q))*.9,d],{c,w:1.6,glow:.35}))}};
+// ---- house in lines, in the picture's axes (z towards the viewer)
+const hull=q=>{q=[...q].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const c=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),h=l=>{const s=[];for(const p of l){while(s.length>1&&c(s[s.length-2],s[s.length-1],p)<=0)s.pop();s.push(p)}s.pop();return s};return[...h(q),...h([...q].reverse())]};
+const line=(q,close=1)=>{x.beginPath();q.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));if(close)x.closePath()};
+const HH=2.7,RZ=2.7+3*Math.tan(21*PI/180),OV=.62,SL=Math.tan(21*PI/180),oy=y=>-y;
+const hw=(y0,y1)=>boxE([-4,y0,-3],[4,y1,3]),gab=[-4,4].flatMap(X=>[[[X,HH,3],[X,RZ,0]],[[X,RZ,0],[X,HH,-3]]]);
+const inn=[[[0,HH,3],[0,HH,-3]],[[0,HH,0],[4,HH,0]],[[1.7,HH,0],[1.7,HH,-3]],[[0,0,3],[0,0,-3]],[[0,0,0],[4,0,0]],[[1.7,0,0],[1.7,0,-3]]];
+const zy=(a,b,z,v)=>loop([[a,z,3],[b,z,3],[b,v,3],[a,v,3]]),xy=(a,b,z,v)=>loop([[4,z,-a],[4,z,-b],[4,v,-b],[4,v,-a]]);
+const ops=[...zy(-1.25,-.3,0,2.1),...zy(-3.35,-1.75,.85,2.1),...zy(1.05,2.95,.85,2.1),...xy(-2.2,-.8,.85,2.1),...xy(.95,2.2,.95,2.1)];
+const slabL=[...loop(rectY(-4.12,-3.12,4.12,3.12,-.01)),...loop(rectY(-3.7,3.1,.15,4.75,-.03))];
+const zl=RZ-(3+OV)*SL,roofL=[[[-4-OV,RZ+.1,0],[4+OV,RZ+.1,0]],...[1,-1].flatMap(s=>[[[-4-OV,zl+.1,s*(3+OV)],[4+OV,zl+.1,s*(3+OV)]],[[-4-OV,zl+.1,s*(3+OV)],[-4-OV,RZ+.1,0]],[[4+OV,zl+.1,s*(3+OV)],[4+OV,RZ+.1,0]]]),...[...Array(17)].map((_,i)=>[[-4.2+i*.525,zl+.1,3+OV],[-4.2+i*.525,RZ+.1,0]]),...boxE([-3.75,2.34,3],[.2,2.5,4.7])];
+const bx=(a,b)=>boxE([a[0],a[2],-b[1]],[b[0],b[2],-a[1]]),FUR=[[...bx([-3.8,-2.6,.05],[-2.95,-.45,.5]),...bx([-2.5,-1.9,0],[-1.75,-1.1,.35]),...bx([-.5,-2.5,.05],[-.1,-1.05,.5])],[...bx([-3.84,2.16,0],[-.98,2.84,.9]),...bx([-3.84,.93,0],[-3.2,2.2,.9]),...bx([-.85,2.12,0],[-.2,2.8,1.75]),...bx([-2.55,.35,.05],[-1.15,1.2,.76])],[...bx([1.48,-2.37,.05],[2.92,-.1,.55]),...bx([.09,-2.8,.05],[.62,-1.1,2]),...bx([2.68,.73,.05],[3.67,2.72,.55]),...bx([1.84,2.2,0],[2.4,2.8,1.7]),...bx([.95,2.35,0],[1.35,2.82,.8])]];
+const lotL=[...loop(rectY(-5.5,-4.3,5.5,6.3,-.32)),...loop(rectY(-5.5,-4.3,5.5,6.3,-.74)),...[[-5.5,6.3],[5.5,6.3],[5.5,-4.3]].map(([a,b])=>[[a,-.32,b],[a,-.74,b]])];
+const upto=X=>{const q=[];for(const a of[-5.2,X])for(const y of[-.4,2.5])for(const z of[-3.2,4.8])q.push(P([a,y,z]));for(const a of[-5.2,X])q.push(P([a,RZ+.1,0]),P([a,HH,-3.1]),P([a,HH,3.1]));return hull(q)};
+const show=(im,cp)=>{if(!im)return;x.save();if(cp){line(cp);x.clip()}x.beginPath();x.rect(-40,222,800,740);x.clip();x.drawImage(im,0,0,720,1280);x.restore()};
+const ZM=.82,pull=t=>{const g=t>B0?ez((t-HIT[3]-.1)/.8):0,z=mix(1,ZM,g);x.translate(360+16*g,640-133*g);x.scale(z,z);x.translate(-360,-640)};
+const edge=X=>{if(X>-4&&X<4)segs([[[X,0,3],[X,HH,3]],[[X,HH,3],[X,RZ,0]],[[X,RZ,0],[X,HH,-3]]],1,{c:C.y,w:4,glow:1.6})};
+const rr=(X,Y,W,Z,r)=>{x.beginPath();x.roundRect(X,Y,W,Z,r)};
+const chip=(s,X,Y,k,c=C.g,W=0)=>{if(k<=0)return;const q=bk(k);x.save();x.translate(X,Y);x.scale(q,q);x.font='700 34px K';const m=W||x.measureText(s).width+44;rr(-m/2,-30,m,60,10);x.fillStyle=C.bg;x.fill();ink(c,2.6,.9);txt(s,0,2,{s:34});x.restore()};
+// ---- headline, notes, view label, command line
+const HD=[[-9,'Bibili ka ng tiles?'],[w.huwag,'Huwag muna!',C.r],[w.n71-.1,'Kulang ng 71 tiles?',C.r],[SC[1],'4 × 3 meters'],[w.sqm,'12 square meters'],[w.tiles12-.2,'12 tiles?'],[w.mali,'Mali!',C.r],[SC[2],'Square meter ≠ tile'],[w.forty-.2,'40 × 40 cm na tile'],[w.m16,'0.16 m² bawat tile'],[D2,'12 ÷ 0.16'],[w.n75,'= 75 tiles',C.g],[SC[3],'75 tiles na?'],[w.rin,'Kulang pa rin!',C.r],[w.putol,'May puputulin'],[w.basag,'Baka mabasag',C.r],[SC[4],'Plus 10%'],[w.n83,'83 tiles!',C.g],[D4,'6 tiles bawat box'],[w.n14,'14 boxes!',C.g],[w.round-.25,'Laging i-round up'],[SC[5],'Paano kung maubusan?'],[w.store,'Balik sa tindahan'],[w.iba,'Ibang batch na!',C.r],[w.kulay,'Magkaiba ang kulay!',C.r],[SC[6],'Bilhin nang sabay-sabay'],[w.same,'Parehong batch number',C.g],[w.ps-.2,'PS mark o ICC sticker',C.g],[B0,'Itayo na natin!'],[ORB,'Ang bahay na gusto mo!',C.g],[w.sakto,'Sakto ang tiles!',C.g],[w.pareho,'Pareho ang kulay!',C.g],[w.gaano,'Gaano kalaki?',C.y],[w.comment,'I-comment ang sukat'],[LAST,'Kuwentahin natin!',C.y]];
+const NT=[[-9,'4 m × 3 m na kuwarto'],[SC[1],'Halimbawa: 4 m × 3 m na kuwarto'],[SC[2],'1 tile sa loob ng 1 square meter'],[D2,'Sukat ng sahig ÷ sukat ng tile'],[SC[3],'Halimbawa: 40 × 40 cm na tile'],[SC[4],'Nasasayang: 2.5% to 8% (Chen et al. 2002)'],[D4,'Nag-iiba ang laman depende sa brand'],[SC[5],'Kulang ng ilang tiles sa dulo'],[SC[6],'Tingnan ang nakasulat sa box'],[w.ps-.2,'Source: DTI DAO 20-09, Rules 10 at 25.8'],[B0,'1  Slab'],[B0+BT,'2  Hollow blocks'],[B0+3*BT,'3  Palitada'],[B0+4.2*BT,'4  Tiles, pintura, pinto, at bintana'],[HIT[0]-.3,'5  Mga gamit'],[HIT[3]-.45,'6  Bubong'],[HIT[4]-.2,'7  Hardin'],[ORB,'Mula drawing hanggang totoong bahay'],[w.pareho,'4 m × 3 m na kuwarto, 83 tiles']];
+const VW=[[-9,'[Front Isometric][Hidden]'],[SC[1],'[SW Isometric][Wireframe]'],[SC[2],'[Zoom Window][Wireframe]'],[D2,'[SW Isometric][Shaded]'],[tp,'[Top][Wireframe]'],[SC[4],'[SW Isometric][Wireframe]'],[D4,'[Front Isometric][Hidden]'],[SC[5],'[SW Isometric][Shaded]'],[SC[6],'[Front Isometric][Hidden]'],[B0,'[SW Isometric][Wireframe]'],[B0+BT,'[SW Isometric][Shaded]'],[B0+4.2*BT,'[SW Isometric][Realistic]'],[ORB,'[3D Orbit][Realistic]'],[P0,'[Zoom Window][Realistic]'],[P1,'[3D Orbit][Realistic]']];
+const CM=[[-1,'INSERT 2 boxes, 12 tiles'],[w.huwag,'CANCEL',C.r],[w.n71-.1,'ERROR: kulang ng 71',C.r],[SC[1],'DIMLINEAR 4.00'],[w.three,'DIMLINEAR 3.00'],[w.sqm,'AREA = 12.00 sq m'],[w.tiles12-.2,'ARRAY 12 tiles'],[w.mali,'ERROR: 83 - 12 = 71 ang kulang',C.r],[SC[2],'COMPARE 1 sq m, 1 tile'],[w.forty-.1,'DIMLINEAR 40 cm = 0.4 m'],[w.m16,'0.4 x 0.4 = 0.16 sq m',C.g],[D2,'HATCH tile 40 x 40'],[w.n75,'12 / 0.16 = 75',C.g],[SC[3],'COUNT = 75'],[w.rin,'ERROR: walang sobra',C.r],[tp,'PLAN'],[w.putol,'TRIM'],[w.basag,'BREAK',C.r],[SC[4],'75 x 10% = 7.5 > 8'],[w.n83,'75 + 8 = 83',C.g],[D4,'BLOCK 6 tiles'],[w.box,'83 / 6 = 13.83'],[w.n14,'ARRAY 14 boxes',C.g],[w.round-.25,'ROUND UP 13.83 > 14',C.g],[SC[5],'ARRAY tiles . . .'],[w.ubos+.4,'ERROR: ubos na ang tiles',C.r],[w.store,'INSERT 1 box'],[w.iba,'ERROR: batch 07, batch 12',C.r],[w.kulay,'ERROR: magkaiba ang kulay',C.r],[SC[6],'INSERT 14 boxes'],[w.same,'MATCHPROP batch 07',C.g],[w.ps-.2,'FIND PS mark / ICC sticker'],[w.icc+.5,'CHECK OK',C.g],[B0,'BUILD'],[B0+BT,'WALL hollow blocks'],[B0+3*BT,'MATERIAL palitada'],[B0+4.2*BT,'MATERIAL tile 40 x 40'],...['sala','kusina','kuwarto at banyo','bubong','hardin'].map((n,i)=>[HIT[i]-.36,'INSERT '+n]),[ORB-.8*BT,'RENDER . . .'],[ORB,'RENDER 100%',C.g],[P0,'ZOOM kuwarto'],[w.pareho,'CHECK 83 tiles, 14 boxes',C.g],[w.gaano,'Haba x lapad = ?']];
+const CP=[...K.cp,[LAST,'']];
+const im1=async t=>img(`/orb/${String(Math.min(orbN-1,Math.max(0,Math.round((t-ORB)*30)))).padStart(4,'0')}.webp`);
+// one shade darker and warmer: tiles from another batch
+const shade=(shapes,a=1)=>shapes.forEach(q=>{path(q);x.save();x.globalCompositeOperation='multiply';x.fillStyle='#D6B585';x.globalAlpha*=a;x.fill();x.restore();path(q);ink('#6F5C40',1.3,0)});
+const pile=(n,k)=>{for(let l=0;l<7;l++)for(const s of[0,1]){const i=l*2+s;if(i<n)k(i,s?.8:-.8,l)}};
+// ---- cover picture: half drawing, half finished house
+const cover=async()=>{x.setTransform(2,0,0,2,0,0);x.globalAlpha=1;x.fillStyle=C.bg;x.fillRect(0,0,720,1280);cam([.42,.24,44,-.05,1.0,.3]);x.save();x.translate(0,-10);grid(-.74,1,0,0,[260,560]);const im=await img('/orb/0000.webp'),ln=y=>mix(392,322,(y-250)/620);
+ x.save();x.translate(360,600);x.scale(1.13,1.13);x.translate(-360,-600);x.save();line([[ln(0),0],[760,0],[760,1280],[ln(1280),1280]]);x.clip();x.drawImage(im,0,0,720,1280);x.restore();x.save();line([[-60,0],[ln(0),0],[ln(1280),1280],[-60,1280]]);x.clip();for(const[L,o]of[[lotL,{c:C.g,w:2}],[slabL,{w:1.8,c:'#A9B9BF',glow:.5}],[hw(0,HH),{w:2.4}],[gab,{w:2.2}],[ops,{c:C.c,w:2.2}],[roofL,{w:1.8,glow:.6}]])segs(L,1,{head:0,...o});x.restore();x.beginPath();x.moveTo(ln(322),322);x.lineTo(ln(872),872);ink(C.y,6,.35);x.restore();x.restore();
+ txt('Ilang tiles',60,112,{s:104,al:'left'});txt('ang kailangan?',60,206,{s:78,al:'left',c:C.y});txt('4 × 3 m',60,985,{s:92,al:'left',c:C.g});txt('na kuwarto',60,1062,{s:56,al:'left'});txt('ARKI-BOY',660,1064,{s:42,al:'right',c:C.y})};
+window.draw=async t=>{
+ if(t<-50)return cover();
+ let c=KF[0][2];for(const k of KF.slice(1))c=mx(c,k[2],ez((t-k[0])/k[1]));c=[...c];
+ // a slow drift wherever the drawing would otherwise stand still
+ const dr=(a,b)=>cl((t-a)/(b-a))*(1-ez((t-b)/.9));c[0]+=.07*dr(SC[1]+.8,SC[2]-.1)-.14*dr(SC[2]+1,D2-.1)+.06*dr(D2+.9,tp)+.05*dr(SC[4]+.9,D4-.2)+.10*dr(D4+.7,SC[5]-.15)+.08*dr(SC[5]+.9,SC[6]-.15)-.10*dr(SC[6]+.8,B0-.6);c[2]-=.6*dr(tp+1.1,SC[4]-.2);cam(c);
+ x.setTransform(2,0,0,2,0,0);x.globalAlpha=1;x.fillStyle=C.bg;x.fillRect(0,0,720,1280);
+ const jolt=t>B0&&t<ORB?HIT.reduce((s,h,i)=>t>h?s+[3,3,3,8,4][i]*Math.exp(-(t-h)*13)*Math.cos((t-h)*46):s,0):0,pl=ez((t-tp)/1.1)*(1-ez((t-SC[4]+.2)/1.1)),far=t<SC[1]||t>D4&&t<SC[5]||t>SC[6]&&t<B0-.3;
+ x.save();x.translate(0,jolt);if(t<ORB){x.save();pull(t);grid(t>B0-.3?-.74:0,1,0,0,far?[200,640]:pl>.5?[380,820]:[250,720]);x.restore()}
+ // ---- 1: two boxes are not enough; the missing ones appear as red outlines, then the number
+ if(t<SC[1]+.35)alpha(1-ez((t-SC[1]+.05)/.3),()=>{const g=ez((t-w.kulang+.1)/.35),big=(t-w.n71)/.28;alpha(big>0?1-.62*ez(big):1,()=>{pile(2,(i,X)=>{const y=fall(t+.55-i*.38,.8,.14);if(t>-.6+i*.38)kahon(X,y,1)});
+   pile(14,(i,X,l)=>{if(i<2)return;const k=(t-w.kulang+.12-(i-2)*.045)/.2;if(k>0)alpha(eo(k),()=>segs(boxE([X-.74,l*BH,-.54],[X+.74,l*BH+BH-.02,.54]),1,{c:C.r,w:1.8,glow:.5,dash:[9,7]}))})});
+  if(t<w.huwag)lab('12 TILES',[0,1.2,0],(t-.75)/.25,{s:72,c:C.c,out:14});if(t>w.huwag)alpha(1-g,()=>{const m=P([0,1.25,0]);mark(0,m[0],m[1],96,(t-w.huwag)/.28)});
+  if(big>0){txt('71',360,540,{s:330,c:C.r,out:26,k:big});txt('TILES ANG KULANG',360,742,{s:58,c:C.w,out:14,k:(t-w.n71-.4)/.25})}});
+ // ---- 2: twelve square metres is not twelve tiles
+ if(t>SC[1]-.05&&t<SC[2]+.5){const a=ez((t-SC[1])/.3)*(1-ez((t-SC[2])/.45)),bad=t>w.mali;room(a,(t-SC[1]+.7)/1.5);alpha(a,()=>{const f=1-.75*ez((t-w.tiles12+.1)/.3);
+   alpha(f,()=>SQ.forEach((q,i)=>{const k=(t-w.sqm-i*.07)/.25;if(k>0){poly(q,{fill:C.y,fa:.18*eo(k),c:C.y,w:2});if(k<3)poly(q,{fill:C.y,fa:.35*(1-cl(k/3))})}}));dim([-2,0,1.5],[2,0,1.5],[0,0,.6],'4 m',(t-w.four+.05)/.9,{z:42});dim([2,0,1.5],[2,0,-1.5],[.6,0,0],'3 m',(t-w.three)/.8,{z:42});
+   const n=SQ.filter((q,i)=>t>w.sqm+i*.07).length;if(n&&t<w.tiles12)lab(n<12?n:'12 m²',[0,0,.05],n<12?1:(t-w.sqm-.85)/.25,{s:n<12?96:118,c:n<12?C.y:C.w,out:16});
+   for(const o of TL)if(o.i<4&&o.j<3){const k=t-w.tiles12-(o.i+o.j*4)*.055;if(k>0)poly(lift(o.q,fall(k,.8,.14)),{fill:bad?C.r:C.c,fa:.42,c:bad?C.r:C.c,w:2.2})}
+   if(t>w.tiles12+.75)lab('12 TILES',[-1.2,0,-.9],(t-w.tiles12-.75)/.25,{s:60,c:bad?C.r:C.w,out:14});if(bad){const m=P([.75,0,.45]);mark(0,m[0],m[1],84,(t-w.mali)/.28)}})}
+ // ---- 3: one tile on one square metre
+ if(t>SC[2]&&t<D2+.35)alpha(ez((t-SC[2]-.15)/.4)*(1-ez((t-D2)/.3)),()=>{const l=w.m16,e=ez((t-l+.1)/.55),k0=ez((t-w.tile+.15)/.4);
+  const g=[];for(let i=1;i<10;i++)g.push([[i/10,0,-.5],[i/10,0,.5]],[[0,0,-.5+i/10],[1,0,-.5+i/10]]);segs(g,(t-SC[2]-.3)/.8,{c:'#2C444F',w:1.1,glow:0,head:0,st:.05});const hot=t>w.sq&&t<w.tile;poly(rectY(0,-.5,1,.5),{fill:C.y,fa:hot?.16:.06,c:C.y,w:3});if(t<w.forty-.1)alpha(1-ez((t-w.forty+.5)/.35),()=>lab('1 SQUARE METER',[.5,0,mix(0,.38,k0)],(t-w.sq)/.25,{s:mix(58,40,k0),c:C.y}));
+  if(k0>0)alpha(k0,()=>{const cx=mix(.5,.2,e),cz=mix(0,.3,e),y=mix(.40,.012,e)+.5*(1-k0),q=rectY(cx-.2,cz-.2,cx+.2,cz+.2,y),dn=lift(q,-.012);
+   if(e<1)alpha(1-e,()=>{segs(q.map(p=>[p,[p[0],0,p[2]]]),1,{c:'#4C7D92',w:1.3,glow:0,dash:[6,6]});poly(q.map(p=>[p[0],0,p[2]]),{c:'#4C7D92',w:1.3,glow:0,dash:[6,6]})});
+   poly(dn,{c:C.c,w:1.6,glow:.4});poly(q,{fill:'#0E3242',fa:.94});poly(q,{fill:C.c,fa:.28,c:C.c,w:3});
+   if(t<l){if(t<w.forty+.3)lab('1 TILE',[cx,y,cz],(t-w.tile-.1)/.25,{s:44,c:C.w});dim(q[3],q[2],[0,0,.13],'40 cm',(t-w.forty)/.6,{z:44});dim(q[2],q[1],[.13,0,0],'40 cm',(t-w.forty2-.25)/.6,{z:44})}
+   else{lab('0.16 m²',[.2,.012,.3],(t-l-.4)/.3,{s:50,out:12});dim([0,0,.5],[1,0,.5],[0,0,.14],'1 m',(t-l-.8)/.5,{z:42});dim([1,0,.5],[1,0,-.5],[.14,0,0],'1 m',(t-l-1.0)/.5,{z:42});lab('1 m²',[.68,0,-.12],(t-l-1.2)/.3,{s:62,c:C.y})}})});
+ // ---- 4: real tiles sweep over the drawing and are counted, up to 75; still not enough
+ if(t>D2+.1&&t<tp+.9){const s0=w.div+.35,s1=w.n75-.05,a=ez((t-D2-.2)/.6);room(a*(1-ez((t-tp)/.6)),1,.8);let n=0;const on=[],rf=1-ez((t-tp+.35)/.35);
+  for(const o of TL){const z=mix(s0,s1,(o.n+1)/80);if(t>=z){n+=o.h?.5:1;on.push(o)}}
+  if(on.length&&rf>0)alpha(rf,()=>{onto(iF,on.map(o=>o.q));if(n>=75)onto(iF)});if(rf<1)alpha(1-rf,()=>TL.forEach(o=>poly(o.q,{c:C.c,w:1.5,glow:0})));
+  for(const o of TL){const z=mix(s0,s1,(o.n+1)/80),k=(t-z+.3)/.3;if(k>0&&k<1)poly(lift(o.q,fall(t-z+.3,.4415,0)),{fill:C.c,fa:.3,c:C.c,w:2});else if(k>=1&&k<2.6)alpha(1-(k-1)/1.6,()=>poly(o.q,{fill:C.c,fa:.5,c:C.c,w:2.4}))}
+  if(n)alpha(1-ez((t-tp+.1)/.25),()=>{const z=w.n75,d=t>z&&t<w.rin;lab(Math.floor(n),[0,0,.05],t<z?1:(t-z)/.3,{s:t<z?104:150,c:d?C.g:t>=w.rin?C.r:C.w,out:18});if(t>w.rin){const m=P([0,0,.05]);mark(0,m[0]+128,m[1]-46,44,(t-w.rin)/.28)}})}
+ // ---- 5: plan view, cutting and breaking
+ if(pl>0&&t>tp+.45&&t<SC[4]+.4){const a=ez((t-tp-.6)/.4)*(1-ez((t-SC[4]+.1)/.35)),cu=w.putol,hk=ez((t-cu+.25)/.25),bi=6,bj=3,br=w.basag+.1;
+  alpha(a,()=>{for(const q of[rectY(-2.12,-1.62,2,-1.5),rectY(-2.12,-1.5,-2,.15),rectY(-2.12,.95,-2,1.5)]){hatch(q,'#9FB2BB',.7,9);poly(q,{c:C.w,w:2.2,glow:.6})}poly(rectY(-.1,-1.62,1.3,-1.5),{fill:C.bg,fa:1,c:C.c,w:2});segs([[[-.1,0,-1.56],[1.3,0,-1.56]]],1,{c:C.c,w:1.5});
+   for(const o of TL){if(o.i==bi&&o.j==bj&&t>br)continue;poly(o.q,o.h&&hk?{fill:C.y,fa:.32*hk,c:C.y,w:1.8,glow:.4}:{fill:C.c,fa:(o.i+o.j)%2?.05:.12,c:C.c,w:1.4,glow:.25})}poly(rectY(-2,-1.5,2,1.5),{c:C.w,w:2.4,glow:.6});segs(arc,1,{c:C.y,w:1.5,glow:0,st:0,head:0,dash:[5,6]});segs([[[-2,0,.95],[-1.2,0,.95]]],1,{c:C.y,w:2,glow:.4});
+   for(let i=0;i<10;i++){const e=ez((t-cu-.3-i*.03)/.6);if(e<1)alpha((1-e)*hk,()=>poly(rectY(-2+.4*i,1.5+e*.6,-1.6+.4*i,1.7+e*.6),{fill:C.r,fa:.2,c:C.r,w:1.6,glow:.4,dash:[7,5]}))}
+   if(t>cu-.1){segs([[[2.1,0,1.5],[-2.1,0,1.5]]],ez((t-cu)/.5),{c:C.r,w:3});if(t<br)lab('PUTOL',[-.2,0,1.12],(t-cu-.1)/.25,{s:48,c:C.y})}
+   if(t>br){const e=eo((t-br)/.25),X=-2+.4*bi,Z=-1.5+.4*bj,m=[X+.2,Z+.2],cr=[[X,Z],[X+.22,Z],[X+.4,Z],[X+.4,Z+.17],[X+.4,Z+.4],[X+.15,Z+.4],[X,Z+.4],[X,Z+.24]],ce=[X+.18,Z+.21];poly(rectY(X,Z,X+.4,Z+.4),{fill:C.bg,fa:1});for(let i=0;i<8;i+=2){const q=[cr[(i+7)%8],cr[i],cr[i+1],ce],g=q.reduce((s,p)=>[s[0]+p[0]/4,s[1]+p[1]/4],[0,0]);poly(q.map(p=>[p[0]+(g[0]-m[0])*.45*e,0,p[1]+(g[1]-m[1])*.45*e]),{fill:C.r,fa:.35,c:C.r,w:2.4})}lab('BASAG',[X-.28,0,Z+.2],(t-br-.25)/.25,{s:48,c:C.r})}})}
+ // ---- 6: eight spare tiles
+ if(t>SC[4]-.2&&t<D4+.35)alpha(ez((t-SC[4]+.1)/.45)*(1-ez((t-D4)/.3)),()=>{room(1,1,.8);const a=w.plus+.25,b=w.n83;TL.forEach(o=>poly(o.q,{fill:C.c,fa:.09,c:C.c,w:1.4,glow:.25}));
+  for(let i=0;i<8;i++){const e=t-a-i*.15+.53;if(e>0){const y=.01+i*.06+fall(e,1.4,.12),s=.2;solid([1.35-s,y,.75-s],[1.35+s,y+.05,.75+s],{c:C.y,w:1.8,glow:.5})}}
+  const n=[...Array(8)].filter((_,i)=>t>a+i*.15).length;if(t<b)lab('75',[-.75,0,.05],(t-SC[4]-.1)/.25,{s:130,c:C.w,out:18});else lab('83',[-.75,0,.05],(t-b)/.28,{s:170,c:C.g,out:18});if(n)lab(n<8?'+'+n:'+8',[1.35,.95,.75],1,{s:64,c:C.y})});
+ // ---- 7: six tiles to a box, fourteen boxes
+ if(t>D4&&t<SC[5]+.2)alpha(ez((t-D4-.1)/.3)*(1-ez((t-SC[5]+.1)/.3)),()=>{const a=D4+.25,q=w.box-.15,b=w.box+.1,e=w.n14+.45,kt=i=>i?mix(b,e,i/13):q;if(t<q+.1)slabs(-.8,.04,6,i=>(t-a-i*.13)/.22);
+  pile(13,(i,X,l)=>{const z=t-kt(i)+.35;if(z>0)alpha(cl(z/.1),()=>kahon(X,l*BH+fall(z,.6,.12),1))});
+  if(t>e){const y=6*BH,k=ez((t-e)/.3);alpha(k,()=>{segs(boxE([.05,y,-.55],[1.55,y+.32,.55]).slice(0,8),1,{w:1.8,glow:.4});slabs(.8,y+.02,5,()=>1,C.c,.66,.46,.04,.045);segs(boxE([.14,y+.255,-.46],[1.46,y+.295,.46]),1,{c:C.r,w:1.8,glow:.5,dash:[8,6]});segs([[[.05,y,.55],[1.55,y,.55]],[[1.55,y,.55],[1.55,y+.32,.55]],[[.05,y,.55],[.05,y+.32,.55]],[[.05,y+.32,.55],[1.55,y+.32,.55]]],1,{w:1.8,glow:.4})})}
+  const n=[...Array(13)].filter((_,i)=>t>kt(i)).length,q1=w.round-.25;if(t<q)t<q-.28&&lab('6 TILES',[-.8,.75,0],(t-w.six-.15)/.25,{s:54,c:C.c});else if(t<e)lab(n,[0,3.4,0],1,{s:100});else if(t<q1)lab('14 BOXES',[0,3.25,0],(t-e)/.3,{s:84,c:C.g});else{lab('13.8',[-.95,3.25,0],(t-q1)/.25,{s:78});lab('14',[.95,3.25,0],(t-w.round-.1)/.3,{s:92,c:C.g});const p=P([-.02,3.25,0]),d=P([.38,3.25,0]),l=ez((t-q1-.15)/.3);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(mix(p[0],d[0],l),mix(p[1],d[1],l));ink(C.y,4,.6);x.beginPath();x.moveTo(d[0]-13,d[1]-13);x.lineTo(d[0],d[1]);x.lineTo(d[0]-13,d[1]+13);alpha(l,()=>ink(C.y,4,.6))}if(t>e)lab('5 tiles lang',[.95,2.68,-.2],(t-e-.45)/.3,{s:32,c:C.r,out:9})});
+ // ---- 8: what if you run out while laying them, and the new box is another batch
+ if(t>SC[5]-.1&&t<SC[6]+.35){const a=ez((t-SC[5]-.05)/.4)*(1-ez((t-SC[6]+.05)/.35)),s0=SC[5]+.25,s1=w.ubos+.55,vh=w.iba+.55,vk=i=>vh+i*.085;room(a,1,.8);alpha(a,()=>{
+  const on=LAID.filter((o,i)=>t>=mix(s0,s1,i/LAID.length));if(on.length)onto(iF,on.map(o=>o.q));LAID.forEach((o,i)=>{const k=(t-mix(s0,s1,i/LAID.length))/.35;if(k>0&&k<1)alpha(1-k,()=>poly(o.q,{fill:C.c,fa:.45,c:C.c,w:2}))});
+  const inn=HO.filter((o,i)=>t>=vk(i)+.29);if(inn.length){onto(iF,inn.map(o=>o.q));shade(inn.map(o=>o.q))}HO.forEach((o,i)=>{const e=t-vk(i);if(e>0&&e<.3)poly(lift(o.q,fall(e,.42,0)),{fill:'#C9A070',fa:.75,c:C.y,w:2})});
+  const hq=rectY(0,.1,1.6,.9,.008),v=(t-s1)/.3;if(v>0&&t<vh+.9)alpha(cl(v)*(1-ez((t-vh-.4)/.4)),()=>{poly(hq,{fill:C.r,fa:.12+.08*Math.sin(t*7),c:C.r,w:3,dash:[10,7]});if(t<vh)lab('KULANG',[.8,0,.5],v,{s:48,c:C.r})});
+  if(t>w.store&&t<vh+.5)alpha(1-ez((t-vh-.1)/.3),()=>{const y=.45+fall(t-w.store-.15,1.6,.1);if(t>w.store+.15){x.save();solid([-1.75,y-.45,-.45],[-.15,y+.05,.6],{glow:.5});const k=t>w.iba;face(k?'BATCH 12':'1 BOX',[-.95,y-.2,.6],.0072,k?C.r:C.y);x.restore()}});
+  if(t>w.iba){const p=P([.75,0,-.95]),q=P([.8,0,1.32]);chip('BATCH 07',p[0],p[1],(t-w.iba)/.25,C.g);if(t>vh+.5)chip('BATCH 12',q[0],q[1]+44,(t-vh-.5)/.25,C.r)}
+  if(t>w.kulay+.5){const m=P([1.62,0,.12]);poly(hq,{c:C.r,w:3});mark(0,m[0],m[1],40,(t-w.kulay-.5)/.28)}})}
+ // ---- 9: all fourteen at once, one batch number, and the two marks
+ if(t>SC[6]-.1&&t<B0+.1)alpha(1-ez((t-B0+.45)/.4),()=>{const s0=SC[6]+.3,s1=w.buy14+.35,kt=i=>mix(s0,s1,i/13),g=w.same+.05;let n=0;pile(14,(i,X,l)=>{const z=t-kt(i)+.35;if(z>.35)n++;const f=t>g+i*.07;if(z>0)alpha(cl(z/.1),()=>kahon(X,l*BH+fall(z,.6,.12),1,f?{say:'BATCH 07',tc:C.g,c:C.g}:{}))});
+  if(n&&t<g)lab(n<14?n:'14 BOXES',[0,3.4,0],n<14?1:(t-s1)/.25,{s:n<14?110:84,c:n<14?C.w:C.g});if(t>g+.3){const m=P([0,3.4,0]);txt('SAME BATCH',m[0]-34,m[1],{s:64,c:C.g,k:(t-g-.3)/.25,out:12});mark(1,m[0]+212,m[1]-2,32,(t-w.batch-.2)/.28)}
+  chip('PS MARK',206,880,(t-w.ps)/.25,C.g,272);txt('o',360,880,{s:34,c:C.d,k:(t-w.icc+.15)/.2});chip('ICC STICKER',514,880,(t-w.icc)/.25,C.g,272)});
+ // ---- 10: the whole house, from lines to paint
+ if(t>B0-.05&&t<ORB){x.save();pull(t);const b=u=>B0+u*BT,sc=(u,d=1.05)=>mix(-4.6,4.6,ez((t-b(u))/(d*BT))),Xp=sc(3),Xc=sc(4.2,1.15),k=(t-B0+.05)/(1.0*BT);
+  if(t<b(5.5)){segs(slabL,cl(k*1.7),{w:2,glow:.6,c:'#A9B9BF'});segs([...hw(0,HH),...gab],cl(k*1.5-.2),{w:2.2,st:.1});segs(inn,cl(k*1.7-.6),{w:1.5,glow:.4,c:'#A9B9BF',st:.1});segs(ops,cl(k*1.8-.75),{c:C.c,w:1.8,glow:.7,st:.06})}
+  if(t>b(.55)&&t<b(1.35))alpha(ez((t-b(.55))/.25),()=>show(R.slab));const cs=[['block4',1.3],['block8',1.75],['block11',2.2],['block24',2.6]];for(let i=0;i<4;i++)if(t>=b(cs[i][1])&&t<(i<3?b(cs[i+1][1])+.12:b(4.3))){alpha(cl((t-b(cs[i][1]))/.09),()=>show(R[cs[i][0]]))}
+  cs.forEach(([n,u],i)=>{const e=t-b(u);if(e>=0&&e<.4)alpha(1-e/.4,()=>segs(loop(rectY(-4,-3,4,3,[.8,1.6,2.2,2.7][i])),1,{c:C.y,w:3.5,glow:1.4}))});
+  if(t>b(3)&&t<b(5.5)){show(R.plaster,Xp>4.5?null:upto(Xp));edge(Xp)}
+  if(t>b(4.2)){show(R.h0,Xc>4.5?null:upto(Xc));edge(Xc)}
+  HIT.forEach((q,i)=>{if(t>=q&&i<5)alpha(cl((t-q+.034)/(i==4?.35:.1)),()=>{if(i<4)show(R['h'+(i+1)]);else if(R.h5){x.save();x.translate(360,640);x.scale(1/ZM,1/ZM);x.drawImage(R.h5,-360,-640,720,1280);x.restore()}})});
+  [...FUR,roofL].forEach((L,i)=>{const q=HIT[i],h=i==3?2.6:1.6,T=fallT(h),e=t-q+T;if(e<-.12||t>q+.45)return;const y=t<q?fall(Math.max(0,e),h,0):0,m=L.map(v=>v.map(p=>[p[0],p[1]+y,p[2]]));alpha(t<q?cl((e+.12)/.14):1-ez((t-q)/.4),()=>segs(m,1,{c:i==3?C.w:[C.y,C.c,C.g][i],w:i==3?2.4:2,glow:t<q?1:1.8,head:0}))});
+  if(t>HIT[4]-.7)alpha(1-ez((t-HIT[4]-.1)/.4),()=>segs(lotL,cl((t-HIT[4]+.7)/.65),{c:C.g,w:2.2}));
+  x.restore();const d=ez((t-ORB+.8*BT)/.42);if(d>0)alpha(.72*d,()=>{x.fillStyle=C.bg;x.fillRect(-40,-40,800,1360)})}
+ if(t>=ORB){if(orbN){const im=await img(`/orb/${String(Math.min(orbN-1,Math.max(0,Math.round((t-ORB)*30)))).padStart(4,'0')}.webp`);x.drawImage(im,0,15.4,676.8,1203.2)}const g=1-ez((t-ORB)/.5);if(g>0){const r=x.createRadialGradient(360,610,0,360,610,420);r.addColorStop(0,'rgba(255,205,130,.40)');r.addColorStop(1,'rgba(255,190,110,0)');x.globalCompositeOperation='lighter';alpha(g,()=>{x.fillStyle=r;x.fillRect(-40,-40,800,1360)});x.globalCompositeOperation='source-over'}}
+ x.restore();
+ // ---- 9: the answer stays on top, the colours to choose from below
+ // ---- 11: the finished house, then in through the window to the tiled room
+ if(t>=ORB){if(orbN){const im=await im1(t),z=ez((t-P0)/.6);x.save();x.beginPath();x.rect(-40,222,800,698);x.clip();x.drawImage(im,mix(15.4,0,0),0,mix(676.8,676.8,0),1203.2);x.restore();
+   // soft top and bottom edges while the picture fills the frame
+   const e=ez((t-P0-.5)/.4)*(1-ez((t-P1+.25)/.3));if(e>0)alpha(e,()=>{for(const[a,b]of[[318,372],[920,872]]){const g=x.createLinearGradient(0,a,0,b);g.addColorStop(0,C.bg);g.addColorStop(1,'rgba(6,8,10,0)');x.fillStyle=g;x.fillRect(0,Math.min(a,b),720,Math.abs(a-b))}for(const[a,b]of[[15,60],[692,647]]){const g=x.createLinearGradient(a,0,b,0);g.addColorStop(0,C.bg);g.addColorStop(1,'rgba(6,8,10,0)');x.fillStyle=g;x.fillRect(Math.min(a,b)-1,222,47,698)}})}
+  const glow=(g,X,Y,r0)=>{if(g<=0)return;const r=x.createRadialGradient(X,Y,0,X,Y,r0);r.addColorStop(0,'rgba(255,205,130,.40)');r.addColorStop(1,'rgba(255,190,110,0)');x.globalCompositeOperation='lighter';alpha(g,()=>{x.fillStyle=r;x.fillRect(-40,222,800,698)});x.globalCompositeOperation='source-over'};glow(1-ez((t-ORB)/.5),360,610,420);const u=(t-P1+.2)/.45;glow(u<0?ez(1+u):1-ez(u*.6),360,600,460)}
+ x.restore();
+ // ---- 12: the answer stays on top
+ if(t>=ORB){const X=60,Y=236,cw=200,h=96,D=[['SAHIG','12 m²'],['TILES','83',1],['BOXES','14',1]],z=ez((t-w.sakto+.35)/.5);if(z>0){alpha(z,()=>{x.fillStyle='rgba(6,8,10,1)';x.fillRect(0,215,720,122);});x.beginPath();for(const[a,b,e,d]of[[0,0,3*cw,0],[0,h,3*cw,h],[0,0,0,h],[cw,0,cw,h],[2*cw,0,2*cw,h],[3*cw,0,3*cw,h]]){x.moveTo(X+a,Y+b);x.lineTo(X+mix(a,e,z),Y+mix(b,d,z))}ink(C.g,2,.5);D.forEach(([a,b,hot],i)=>{const k=(t-w.sakto-i*.2)/.25;if(k<=0)return;if(hot)alpha(cl(k)*.16,()=>{x.fillStyle=C.g;x.fillRect(X+i*cw,Y,cw,h)});txt(a,X+i*cw+16,Y+25,{f:'J',s:20,c:C.d,al:'left',k});txt(b,X+i*cw+16,Y+65,{s:50,c:hot?C.g:C.w,al:'left',k})})}}
+ hud(t,{HD,NT,VW,CM,CP,end:K.dur-.6,cmdA:t<LAST?1:0});
+ if(t>=LAST){const k=eo((t-LAST)/.3);x.fillStyle=C.y;x.fillRect(60,924,600*k,112);alpha(ez((t-LAST-.12)/.2),()=>{txt('I-COMMENT ANG HABA AT LAPAD NG KUWARTO',360,956,{f:'J',s:23,c:'#06080A'});txt('ARKI-BOY',360,1002,{s:52,c:'#06080A'})})}
+ return 1};
+await draw(0);window.K=K;window.ready=1;
+</script>
