@@ -1,0 +1,33 @@
+"""Practical Reel 4: white roof paint for a cooler house. The owner's story shape: hook, problem, solution, problem, solution, what-if problem, solution, then the finished house.
+Taglish; figures, numbers, units and operations in English. Run from Measure-The-World. Writes episodes/PRACTICAL-04-Cool-Roof/SCRIPT.txt."""
+import math,re,json
+from script_v3 import FIL
+up=lambda x:math.ceil(round(x,6))
+floor=8*6;plan=(8+2*.5)*(6+2*.5);roof=plan*1.07      # the 3D house: 8 x 6 m, eaves of 50 cm, roof slope 21 degrees
+assert floor==48 and plan==63 and round(1/math.cos(math.radians(21)),2)==1.07 and round(roof,2)==67.41
+top=lambda a:a*2/30*4;prime=lambda a:a/25*4         # one 4-liter can: 30 sq m a coat as topcoat, 25 as primer (the low end)
+assert up(top(floor))==13 and up(top(roof))==18 and up(prime(roof))==11
+assert round((150-32)/1.8)==66 and round(50/1.8)==28 and round((3*1.74+6.5*1.59)/9.5,1)==1.6
+S=[("HOOK","[serious] Mainit ba sa loob ng bahay mo? Huwag munang bumili ng aircon! [firmly] Tingnan mo muna ang bubong.","A small house is drawn under a strong sun. An air conditioner appears and gets a red stop mark. The roof starts to glow red.","MAINIT ANG BAHAY?"),
+("PROBLEM 1","[confidently] Sa tindi ng araw, puwedeng umabot sa sixty-five degrees Celsius ang bubong. [serious] At bumababa ang init na iyan sa kuwarto mo!","A thermometer on the dark roof climbs to 65°C. Heat waves sink from the roof into the rooms.","65°C ANG BUBONG! | Small: US Department of Energy"),
+("SOLUTION 1","[confidently] Gawing puti! Ang reflective na bubong, puwedeng mas malamig nang twenty-eight degrees. Sa actual test, lumamig din ang loob ng bahay: mga one degree sa araw, at one point six degrees sa gabi.","White paint rolls over the roof and the sun's rays bounce away. Two thermometers compare the bare roof and the white roof.","BUBONG: 28°C MAS MALAMIG | LOOB: −1°C ARAW, −1.6°C GABI ✓ | Small: Malaria Journal 2021, test houses in Gambia"),
+("PROBLEM 2","[curious] Ilang litro ang kailangan? [confidently] Eight by six meters ang bahay mo. Forty-eight square meters. Kaya thirteen liters ang binili mo. [firmly] Mali!","The floor lights up as 48 m² and 13 L of cans land beside it. Red cross.","48 m² = 13 L? ✕"),
+("SOLUTION 2","[confidently] Mas malaki ang bubong kaysa sahig! May sobra sa gilid, kaya nine by seven meters: sixty-three. Nakahilig pa, kaya times one point zero seven: sixty-seven square meters. Two coats: eighteen liters!","The roof lifts off and its shadow shows it is wider than the floor. It tilts to show the slope, and the cans climb to 18 L.","9 × 7 = 63 | 63 × 1.07 = 67 m² | 67 × 2 ÷ 30 × 4 = 18 L ✓"),
+("WHAT IF","[curious] Paano kung may kalawang ang yero, at pininturahan mo agad? [serious] Sayang ang pintura! Puwedeng matuklap!","Close-up of a rusty ribbed roof sheet. White paint goes on, rust stains come through, and the paint peels away.","PAANO KUNG MAY KALAWANG?"),
+("SOLUTION 3","[confidently] Kuskusin muna ang kalawang, hugasan, at patuyuin. Tapos one coat ng metal primer: eleven liters. Saka ang two coats na puti.","A steel brush clears the rust, water rinses it, then three layers slide on: one primer and two white coats. Green check.","1 KUSKOS  2 HUGAS  3 TUYO | PRIMER 11 L + PUTI 18 L ✓"),
+("THE HOUSE","[warmly] At ito na, ang bahay na gusto mo! Maputi ang bubong, at mas presko sa loob. Ano ang kulay ng bubong mo ngayon? I-comment pati ang haba at lapad ng bahay. Kuwentahin natin!","No voice at first: the whole house builds up from the drawing. Its dark roof then turns white in one sweep, and the camera goes around the finished, realistic house.","67 m² | PRIMER 11 L | PUTI 18 L | ARKI-BOY")]
+SRC=[("A roof can reach about 65°C; a reflective roof can stay 28°C cooler","US Department of Energy, Cool Roofs: conventional roofs can reach 150°F or more on a sunny summer afternoon; under the same conditions a reflective roof could stay more than 50°F (28°C) cooler.","https://www.energy.gov/energysaver/cool-roofs","US figures for the roof surface, not the room. The script says 'puwedeng'."),
+("Inside the house: about 1°C cooler by day, 1.6°C at night","Malaria Journal (2021): identical test houses with galvanized metal roofs; white gloss paint against bare metal. Day 33.05 against 33.98°C; night 1.74 and 1.59°C cooler, 1.6 on average.","https://pmc.ncbi.nlm.nih.gov/articles/PMC8555212/","A small pilot study in rural Gambia, compared with bare metal, not a dark painted roof. No Philippine measurements were found. Results change with ceiling, insulation and wind."),
+("One 4-liter can: 30 to 35 sq m a coat on roofs, 25 to 30 as metal primer; 2 topcoats over primer","Boysen Cool Shades and Primeguard product pages.","https://www.boysen.com.ph/products/boysen-cool-shades-heat-reflective-colored-roof-coating","Theoretical figures, so the low end is used. No brand is named in the video. Ribbed sheets have more surface than a flat roof: buy a little more."),
+("Brush off rust, rinse, dry, then prime","Same Cool Shades page: remove rust by wire brushing, treat with metal etching solution, remove all residue and prime right after drying. New GI sheets also need etching.","https://www.boysen.com.ph/products/boysen-cool-shades-heat-reflective-colored-roof-coating","The voice leaves out the etching solution; the pinned comment will say it."),
+("Paint over rust can peel","Bob Vila: the metal keeps shedding loose rust and pushes the dried paint up until it blisters or peels off; rust stains can bleed through.","https://www.bobvila.com/articles/painting-rust/","The script says 'puwedeng'.")]
+T="\n\n".join(s[1] for s in S);P=re.sub(r'\[.*?\] ?','',T)
+assert not re.findall(FIL,P.lower()),re.findall(FIL,P.lower())
+if __name__=='__main__':
+    vg=len(re.findall('[aeiou]+',P.lower()));cuts=json.load(open('episodes/PRACTICAL-03-Hollow-Blocks/narration/full-ramon-cuts.json'));rate=sum(len(re.findall('[aeiou]+',c[0].lower())) for c in cuts)/cuts[-1][2]
+    o=["ARKI-BOY: COOL ROOF REEL, SCRIPT","Mainit ang bahay? Baka bubong ang dahilan!","Hook > Problem > Solution > Problem > Solution > What if > Solution > The house you wanted","","Status: FOR APPROVAL. Not recorded yet. Voice: Ramon - Steady and Heartfelt.",""]
+    for i,(k,v,vis,tx) in enumerate(S,1):o+=["="*50,f"{i}. {k}","="*50,"Narration: "+re.sub(r'\[.*?\] ?','',v),"Visual: "+vis,"Text on screen: "+tx,""]
+    o+=["="*50,"SOURCES (opened and read on 2027-01-02)","="*50]
+    for i,(c,w,u,x) in enumerate(SRC,1):o+=[f"{i}. {c}","   "+w,"   "+u,"   Limit: "+x,""]
+    open('episodes/PRACTICAL-04-Cool-Roof/SCRIPT.txt','w',encoding='utf-8-sig').write("\n".join(o))
+    print(len(T),'characters; voice about',round(vg/rate),"s at Ramon's pace");print(T)
