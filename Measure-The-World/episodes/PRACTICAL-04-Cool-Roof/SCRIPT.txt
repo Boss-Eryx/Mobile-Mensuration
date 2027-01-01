@@ -35,9 +35,9 @@ Text on screen: 48 m² = 13 L? ✕
 ==================================================
 5. SOLUTION 2
 ==================================================
-Narration: Mas malaki ang bubong kaysa sahig! May sobra sa gilid, kaya nine by seven meters: sixty-three. Nakahilig pa, kaya times one point zero seven: sixty-seven square meters. Two coats: eighteen liters!
-Visual: The roof lifts off and its shadow shows it is wider than the floor. It tilts to show the slope, and the cans climb to 18 L.
-Text on screen: 9 × 7 = 63 | 63 × 1.07 = 67 m² | 67 × 2 ÷ 30 × 4 = 18 L ✓
+Narration: Mas malaki ang bubong kaysa sahig! May sobra sa gilid, kaya nine by seven meters: sixty-three. Nakahilig pa, kaya times one point zero seven: sixty-seven square meters. Ilang litro iyan? Basahin ang yield sa lata. Halimbawa, one can, four liters: thirty square meters bawat coat. Sixty-seven times two coats, divided by thirty: four point five cans. Times four: eighteen liters!
+Visual: The roof lifts off and its shadow shows it is wider than the floor. It tilts to show the slope, then a paint can turns to show its yield label. One can covers 30 m² of the roof, the sum is written line by line, and the cans climb to 18 L.
+Text on screen: 9 × 7 = 63 | 63 × 1.07 = 67 m² | YIELD: 1 can (4 L) = 30 m² bawat coat | 67 × 2 ÷ 30 = 4.5 cans | 4.5 × 4 = 18 L ✓
 
 ==================================================
 6. WHAT IF
@@ -49,9 +49,9 @@ Text on screen: PAANO KUNG MAY KALAWANG?
 ==================================================
 7. SOLUTION 3
 ==================================================
-Narration: Kuskusin muna ang kalawang, hugasan, at patuyuin. Tapos one coat ng metal primer: eleven liters. Saka ang two coats na puti.
+Narration: Kuskusin muna ang kalawang, hugasan, at patuyuin. Tapos one coat ng metal primer. Ang yield: twenty-five square meters bawat can. Sixty-seven divided by twenty-five, times four: eleven liters. Saka ang two coats na puti.
 Visual: A steel brush clears the rust, water rinses it, then three layers slide on: one primer and two white coats. Green check.
-Text on screen: 1 KUSKOS  2 HUGAS  3 TUYO | PRIMER 11 L + PUTI 18 L ✓
+Text on screen: 1 KUSKOS  2 HUGAS  3 TUYO | 67 ÷ 25 × 4 = 10.7 → 11 L | PRIMER 11 L + PUTI 18 L ✓
 
 ==================================================
 8. THE HOUSE
