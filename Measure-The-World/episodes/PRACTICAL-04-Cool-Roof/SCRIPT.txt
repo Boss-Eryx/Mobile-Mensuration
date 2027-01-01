@@ -56,9 +56,9 @@ Text on screen: 1 KUSKOS  2 HUGAS  3 TUYO | 67 ÷ 25 × 4 = 10.7 → 11 L | PRIM
 ==================================================
 8. THE HOUSE
 ==================================================
-Narration: At ito na, ang bahay na gusto mo! Maputi ang bubong, at mas presko sa loob. Ano ang kulay ng bubong mo ngayon? I-comment pati ang haba at lapad ng bahay. Kuwentahin natin!
-Visual: No voice at first: the whole house builds up from the drawing. Its dark roof then turns white in one sweep, and the camera goes around the finished, realistic house.
-Text on screen: 67 m² | PRIMER 11 L | PUTI 18 L | ARKI-BOY
+Narration: At ito na, ang bahay na gusto mo! Maputi ang bubong, at mas presko sa loob. Ikaw, ano ang kulay ng bubong mo? I-comment ang kulay, haba, at lapad ng bahay. Kuwentahin natin! I-save ang video na ito bago bumili ng pintura. At i-follow ang Arki-Boy para sa susunod na kuwenta!
+Visual: No voice at first: the whole house builds up from the drawing. Its dark roof then turns white in one sweep, and the camera goes around the finished, realistic house. At the question, the roof tries several colors: red, green, blue, then white. Ending card: a comment bubble types a sample answer, a bookmark fills in, then a big yellow FOLLOW button is pressed beside the ARKI-BOY name.
+Text on screen: 67 m² | PRIMER 11 L | PUTI 18 L | ANONG KULAY NG BUBONG MO? | I-COMMENT, I-SAVE, I-FOLLOW | ARKI-BOY
 
 ==================================================
 SOURCES (opened and read on 2027-01-02)
