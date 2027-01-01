@@ -1,0 +1,54 @@
+ARKI-BOY: COOL ROOF REEL (VOICE: RAMON)
+
+VIDEO FILE
+PRACTICAL-04-Cool-Roof-ArkiBoy.mp4
+
+REEL TITLE
+Mainit ang bahay? Baka bubong ang dahilan!
+
+DESCRIPTION AND HASHTAGS (copy everything between the lines)
+--------------------------------------------------
+Mainit ba sa loob ng bahay mo? Huwag munang bumili ng aircon! Tingnan mo muna ang bubong. ☀️🏠
+
+Panoorin kung ilang litro ng puting pintura ang kailangan, mula drawing hanggang matapos ang buong bahay. 📐
+
+✅ Sukatin ang bubong, hindi ang sahig: isama ang sobra sa gilid
+✅ × 1.07 kung nakahilig (21°)
+✅ Basahin ang yield sa lata
+✅ Bubong × coats ÷ yield × 4 = ilang litro
+✅ Kuskusin ang kalawang, hugasan, at patuyuin
+✅ 1 coat ng metal primer, saka 2 coats na puti
+
+Ano ang kulay ng bubong mo? I-comment ang kulay, haba, at lapad ng bahay, at kuwentahin natin! 👇
+I-save ito bago bumili ng pintura, at i-follow ang Arki-Boy para sa susunod na kuwenta. 💛
+
+#ArkiBoy #CoolRoof #PinturaTips #BubongPH #BahayTips #TipidTips #MathTagalog #KuwentahinNatin
+--------------------------------------------------
+
+PINNED COMMENT
+Ganito basahin ang yield: kung nakasulat sa lata na 30 square meters bawat 4 liters, iyan ang kaya ng 1 can sa 1 coat. 🎨
+Formula: bubong × coats ÷ yield × 4 = litro.
+Paalala: bumili nang kaunting sobra, dahil may mga tupi ang yero. Kung bago o may kalawang ang yero, magtanong din tungkol sa metal etching solution bago mag-primer. At mag-ingat sa pag-akyat: huwag mag-isa, at huwag kapag basa ang bubong! 🙏
+Ano ang kulay ng bubong mo? 👇
+
+HOW TO ANSWER COMMENTS
+1. (Haba + 1) × (lapad + 1) = bubong na patag (kung 0.5 m ang sobra sa bawat gilid)
+2. × 1.07 kung 21° ang hilig (1.04 kung 15°, 1.15 kung 30°)
+3. Puti: × 2 coats ÷ 30 × 4, tapos i-round up
+4. Primer: ÷ 25 × 4, tapos i-round up
+
+Halimbawa: bahay na 10 m × 7 m
+11 × 8 = 88, × 1.07 = 94.2 square meters
+Puti: 94.2 × 2 ÷ 30 × 4 = 25.1, kaya 26 liters
+Primer: 94.2 ÷ 25 × 4 = 15.1, kaya 16 liters
+
+SOURCES (kung may magtanong)
+- 65°C na bubong, at 28°C na mas malamig kung reflective: US Department of Energy. Temperatura ito ng bubong, hindi ng kuwarto.
+  https://www.energy.gov/energysaver/cool-roofs
+- Loob ng bahay, mga 1°C na mas malamig sa araw at 1.6°C sa gabi: Malaria Journal (2021). Maliit na pag-aaral sa test houses sa Gambia: puting pintura kumpara sa yerong walang pintura. Walang nakitang sukat mula sa Pilipinas. Puwedeng iba ang resulta sa bahay mo.
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC8555212/
+- Yield na 30 to 35 square meters (pintura sa bubong) at 25 to 30 (metal primer) bawat 4 liters: Boysen. Theoretical ito, kaya ang mas mababang numero ang ginamit.
+  https://www.boysen.com.ph/products/boysen-cool-shades-heat-reflective-colored-roof-coating
+  https://www.boysen.com.ph/products/boysen-primeguard-water-based-metal-primer
+- Natutuklap ang pintura sa ibabaw ng kalawang: Bob Vila.
+  https://www.bobvila.com/articles/painting-rust/

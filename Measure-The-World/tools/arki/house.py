@@ -92,7 +92,8 @@ if K>=3 and not BARE:   # bedrooms and bath
     board((.09,-2.8,.05),(.62,-1.1,2.0),dk,.006);box((1.84,2.2,.02),(2.4,2.8,1.7),dk,.006)
     cer=mat('ceramic',lin('f7f7f5'),.12);box((.95,2.35,0),(1.35,2.8,.4),cer,.05);box((.95,2.65,.4),(1.35,2.82,.8),cer,.03);box((.12,1.9,.55),(.5,2.45,.85),cer,.04)
 if K>=4 and not BARE:   # roof: ribbed long-span sheets on steel, white ceiling and fascia, and the porch
-    rf=mat('roof',lin('3a4046'),.42,noiseM('343a40','434a51',5,.05,.002),Metallic=.35);ov=.62;ry=3+ov;zl=RZ-ry*SL
+    RC=os.environ.get('ROOF')   # ROOF=f2f2ee paints the roof; OV is the width of the eaves
+    rf=mat('roof',lin(RC),.5,noiseM(RC,RC,5,.05,.002)) if RC else mat('roof',lin('3a4046'),.42,noiseM('343a40','434a51',5,.05,.002),Metallic=.35);ov=float(os.environ.get('OV',.62));ry=3+ov;zl=RZ-ry*SL
     for sg in(-1,1):
         v=[];f=[];n_=0;xs=[];x=X0-ov
         while x<X1+ov-1e-6:xs+=[(x,0),(x+.19,0),(x+.205,.035),(x+.235,.035),(x+.25,0)];x+=.25
